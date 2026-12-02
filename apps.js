@@ -38,7 +38,7 @@ function renderGroup(parent, title, apps) {
       }
       const name = document.createElement("span");
       name.className = "app-name";
-      name.textContent = app.name;
+      name.textContent = app.name.replaceAll("_", " ");
       link.append(name);
       row.append(link);
       list.append(row);
