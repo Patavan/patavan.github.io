@@ -8,8 +8,13 @@
 <link rel="stylesheet" href="/information.css">
 <style>
 body { font: 1rem/1.6 system-ui, sans-serif; }
-.catalog-family { margin-top: 1.4rem; }
-.catalog-family > h2 { margin: 0 0 .85rem; font-size: 1.55rem; }
+.catalog-family { margin-top: 1.4rem; padding: clamp(.85rem, 3vw, 1.4rem); border: 1px solid light-dark(#cbd4e4, #414b65); border-radius: 1rem; }
+.apple-family { background: light-dark(#f4f6ff, #272e46); }
+.android-family { background: light-dark(#f3f8ef, #283a2e); }
+.family-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; margin-bottom: 1rem; }
+.family-heading h2 { margin: 0; font-size: 1.55rem; }
+.android-family .store-link { background: light-dark(#e2f0db, #36543f); }
+.catalog-family .platform:last-child { margin-bottom: 0; }
 .platform {
   --tile: light-dark(#e8edff, #303d68);
   --accent: light-dark(#4664ba, #a5b8ff);
@@ -66,15 +71,20 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
 <main>
 <h1>Alle Apps</h1>
 <p id="catalog-status" role="status">App-Katalog wird geladen …</p>
-<section class="catalog-family" aria-labelledby="apple-heading">
-<h2 id="apple-heading">Apple</h2>
+<section class="catalog-family apple-family" aria-labelledby="apple-heading">
+<div class="family-heading">
+  <h2 id="apple-heading"><span aria-hidden="true"></span> Apple</h2>
+  <a class="store-link" href="https://apps.apple.com/de/developer/michael-orend/id1862457810">MO Apps im Apple App Store</a>
+</div>
 <div id="apple-apps"></div>
 </section>
-<section class="catalog-family" aria-labelledby="android-heading">
-<h2 id="android-heading">Android</h2>
+<section class="catalog-family android-family" aria-labelledby="android-heading">
+<div class="family-heading">
+  <h2 id="android-heading">Android</h2>
+  <a class="store-link" href="https://play.google.com/store/apps?hl=de">Google Play Store für Android</a>
+</div>
 <div id="android-apps"></div>
 </section>
-<p><a class="store-link" href="https://apps.apple.com/de/developer/michael-orend/id1862457810">MO Apps im Apple App Store</a></p>
 </main>
 </body>
 </html>
