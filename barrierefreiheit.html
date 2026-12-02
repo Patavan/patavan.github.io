@@ -8,6 +8,19 @@
 <style>body {font: 1rem/1.6 system-ui,sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem} a {overflow-wrap: anywhere}</style>
 <link rel="stylesheet" href="/site-header.css">
 <link rel="stylesheet" href="/information.css">
+<style>
+main h1 { background: linear-gradient(115deg, light-dark(#e0e9ff, #253451), light-dark(#e3f5ef, #23413d)); }
+.access-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.access-panel { padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid light-dark(#cbd4e4, #586583); border-radius: .9rem; }
+.access-contact { background: light-dark(#edf2ff, #293756); }
+.access-checklist { background: light-dark(#e9f5ef, #293f37); }
+.access-panel h2 { margin: 0 0 .65rem; }
+.access-panel ul { padding-inline-start: 1.3rem; }
+.access-panel p:last-child { margin-bottom: 0; }
+.access-mail { display: inline-block; padding: .65rem 1rem; border-radius: .6rem; background: #254cb2; color: #fff; font-weight: 650; }
+.access-address { margin-top: .4rem; font-size: .9rem; }
+.access-english { margin-top: 1.5rem; border-top: 1px solid light-dark(#dce2ef, #414b65); }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -18,12 +31,27 @@
 <nav class="page-nav" aria-label="Seitennavigation"><a href="/">← Zur Startseite</a></nav>
 <main>
 <h1>Barrierefreiheit bei MO Apps</h1>
-<p>Wenn du bei der Nutzung einer MO-App auf eine Barriere stößt oder Hilfe beim Zugriff auf eine Funktion brauchst, schreib uns an <a href="mailto:moapps-support@proton.me?subject=Barrierefreiheit%20%E2%80%93%20MO%20Apps">moapps-support@proton.me</a>.</p>
-<h2>Eine Barriere melden</h2>
-<p>Nenne nach Möglichkeit den App-Namen, die App-Version, dein Gerät und Betriebssystem sowie die betroffene Funktion. Beschreibe kurz, was du tun wolltest und wo es Schwierigkeiten gab. Wenn du ein Hilfsmittel nutzt, etwa einen Screenreader, kannst du es dazuschreiben.</p>
-<section lang="en">
-<h2>Accessibility feedback</h2>
-<p>If you encounter an accessibility barrier or need help using a feature in a MO app, email <a href="mailto:moapps-support@proton.me?subject=Accessibility%20%E2%80%93%20MO%20Apps">moapps-support@proton.me</a>. If possible, include the app name and version, your device and operating system, and a short description of the issue.</p>
+<div class="access-grid">
+  <section class="access-panel access-contact">
+    <h2>Eine Barriere melden</h2>
+    <p>Wenn du eine Funktion schwer erreichen oder bedienen kannst, schreib uns. Wir helfen dir auch bei Fragen zur Nutzung.</p>
+    <a class="access-mail" href="mailto:moapps-support@proton.me">Barriere per E-Mail melden</a>
+    <p class="access-address">moapps-support@proton.me</p>
+  </section>
+  <section class="access-panel access-checklist">
+    <h2>Was uns bei deiner Meldung hilft</h2>
+    <ul>
+      <li>Name und Version der App</li>
+      <li>Gerät und Betriebssystem</li>
+      <li>Betroffene Funktion und was du tun wolltest</li>
+      <li>Was dabei schwierig war</li>
+    </ul>
+    <p>Wenn du ein Hilfsmittel wie einen Screenreader nutzt, kannst du das dazuschreiben.</p>
+  </section>
+</div>
+<section class="access-english" lang="en">
+  <h2>Accessibility feedback</h2>
+  <p>If you encounter an accessibility barrier or need help using a feature in a MO app, email <a href="mailto:moapps-support@proton.me">moapps-support@proton.me</a>. If possible, include the app name and version, your device and operating system, and a short description of the issue.</p>
 </section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/">← Zur Startseite</a></nav>
