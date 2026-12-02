@@ -21,8 +21,12 @@ ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(
 li { display: flex; }
 li a { display: grid; place-content: center; flex: 1; min-height: 4.5rem; padding: .75rem 1rem; text-align: center; font-size: 1.12rem; background: light-dark(white, #202536); border: 1px solid light-dark(#dce2ef, #414b65); border-radius: .65rem; color: inherit; text-decoration: none; font-weight: 600; }
 @media (max-width: 40rem) { ul { grid-template-columns: 1fr; gap: .6rem; } li a { min-height: 2.75rem; } }
+.link-group li:nth-child(1) a { background: light-dark(#eaf1ff, #253451); }
+.link-group li:nth-child(2) a { background: light-dark(#e8f4ef, #233b37); }
+.link-group li:nth-child(3) a { background: light-dark(#f2ecfa, #382d48); }
 li a:hover { text-decoration: underline; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.site-footer { margin-top: 1.5rem; padding: 1rem 0; border-top: 1px solid light-dark(#cbd4e4, #414b65); text-align: center; font-size: .9rem; }
 </style>
 </head>
 <body>
@@ -49,13 +53,20 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   <section class="link-group">
   <h2>Rechtliche Informationen</h2>
   <ul>
+    <li><a href="/agb.html">Allgemeine Geschäftsbedingungen (AGB)</a></li>
     <li><a href="/datenschutz.html">Datenschutz / Privacy</a></li>
     <li><a href="/impressum.html">Impressum</a></li>
+  </ul>
+  </section>
+  <section class="link-group">
+  <h2>Ideen, Gutscheine und Produkttests</h2>
+  <ul>
     <li><a href="/appwish-teilnahmebedingungen.html">Teilnahmebedingungen</a></li>
   </ul>
   </section>
 </nav>
 </main>
+<footer class="site-footer">© 2026 MO Apps · Erstellt von Michael Orend · Version 1.3.215</footer>
 </div>
 </body>
 </html>
