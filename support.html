@@ -5,11 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>App-Support | MO Apps</title>
-<style>
-body {font: 1rem/1.6 system-ui,sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem}
-</style>
 <link rel="stylesheet" href="/site-header.css">
 <link rel="stylesheet" href="/information.css">
+<style>
+body { font: 1rem/1.6 system-ui, sans-serif; }
+.support-main h1 { background: linear-gradient(115deg, light-dark(#e0e9ff, #253451), light-dark(#e3f5ef, #23413d)); }
+.support-grid, .support-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.support-panel { padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid light-dark(#cbd4e4, #414b65); border-radius: .9rem; }
+.contact-panel { background: light-dark(#edf2ff, #293756); }
+.checklist-panel { background: light-dark(#e9f5ef, #293f37); }
+.support-panel h2 { margin: 0 0 .65rem; }
+.support-panel address { font-style: normal; }
+.support-panel ul { margin: .55rem 0; padding-inline-start: 1.3rem; }
+.support-panel p:last-child { margin-bottom: 0; }
+.mail-link { display: inline-block; margin: .9rem 0 .3rem; padding: .65rem 1rem; border-radius: .6rem; background: #254cb2; color: #fff; font-weight: 650; }
+.mail-address { display: block; font-size: .9rem; }
+.support-links a { display: block; padding: .75rem 1rem; border-radius: .65rem; background: light-dark(#f0eafa, #3b304d); color: inherit; font-weight: 650; }
+.support-en { margin-top: 1.5rem; border-top: 1px solid light-dark(#dce2ef, #414b65); }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -18,13 +31,34 @@ body {font: 1rem/1.6 system-ui,sans-serif; max-width: 44rem; margin: 2rem auto; 
   <a href="/" aria-label="MO Apps – Startseite / Home"><img src="/mo-apps-logo.png" alt="MO Apps" width="72" height="72"></a>
 </header>
 <nav class="page-nav" aria-label="Seitennavigation"><a href="/">← Zur Startseite</a></nav>
-<main>
+<main class="support-main">
 <h1>App-Support</h1>
-<address>Michael Orend · MO Apps<br>Germania Straße 8<br>55459 Aspisheim<br>Deutschland<br>
-E-Mail: <a href="mailto:moapps-support@proton.me">moapps-support@proton.me</a></address>
-<p>Bitte nenne den App-Namen, die App-Version, dein Betriebssystem und dein Anliegen. Sende keine Passwörter oder Zahlungsdaten.</p>
-<p><a href="kaeufe.html">Hilfe zu Käufen und Abonnements</a> · <a href="datenschutz.html">Datenschutz</a></p>
-<section lang="en"><h2>App support</h2><p>Please include the app name, version, operating system, and a short description. Keep passwords and payment details private.</p></section>
+<div class="support-grid">
+  <section class="support-panel contact-panel">
+    <h2>Kontakt</h2>
+    <address>Michael Orend · MO Apps<br>Germania Straße 8<br>55459 Aspisheim<br>Deutschland</address>
+    <a class="mail-link" href="mailto:moapps-support@proton.me">Support-E-Mail schreiben</a>
+    <span class="mail-address">moapps-support@proton.me</span>
+  </section>
+  <section class="support-panel checklist-panel">
+    <h2>Was wir für deine Anfrage brauchen</h2>
+    <ul>
+      <li>Name und Version der App</li>
+      <li>Betriebssystem und Version</li>
+      <li>Eine kurze Beschreibung deines Anliegens</li>
+    </ul>
+    <p>Bitte sende keine Passwörter oder Zahlungsdaten.</p>
+  </section>
+</div>
+<h2>Weitere Hilfe</h2>
+<nav class="support-links" aria-label="Weitere Hilfe">
+  <a href="/kaeufe.html">Käufe und Abonnements</a>
+  <a href="/datenschutz.html">Datenschutz</a>
+</nav>
+<section class="support-en" lang="en">
+  <h2>App support</h2>
+  <p>Please include the app name and version, your operating system and its version, and a short description of the issue. Keep passwords and payment details private.</p>
+</section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/">← Zur Startseite</a></nav>
 </body>
