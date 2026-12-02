@@ -41,20 +41,25 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .hero { background: linear-gradient(115deg, light-dark(#e0e9ff, #253451), light-dark(#e3f5ef, #23413d)); }
 .hero-apps {
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
   box-sizing: border-box;
-  min-height: 4.5rem;
-  padding: .8rem 1.5rem;
-  min-width: min(100%, 15rem);
-  border: 1px solid light-dark(#a6b8eb, #7892d7);
-  border-radius: .75rem;
-  background: light-dark(#cddcff, #344b88);
-  color: inherit;
-  font-size: 1.12rem;
-  font-weight: 650;
+  width: min(100%, 24rem);
+  min-height: 7rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid light-dark(#344ea8, #859bff);
+  border-radius: 1.15rem;
+  background: linear-gradient(120deg, #293e87, #394fb0);
+  color: #fff;
   text-decoration: none;
+  box-shadow: 0 .45rem 1.2rem #172a6540;
 }
-.hero-apps:hover { text-decoration: underline; }
+.hero-apps strong { display: block; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+.hero-apps small { display: block; margin-top: .35rem; font-size: .93rem; }
+.hero-apps .arrow { font-size: 1.65rem; }
+.hero-apps:hover strong { text-decoration: underline; }
+.hero-apps:focus-visible { outline-color: light-dark(#293e87, #b4c3ff); }
 @media (max-width: 40rem) { .hero-apps { width: 100%; } }
 </style>
 </head>
@@ -71,7 +76,10 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   <h1>MO Apps</h1>
   <p>Apps von Michael Orend</p>
   </div>
-  <a class="hero-apps" href="/apps.html">Alle Apps</a>
+  <a class="hero-apps" href="/apps.html">
+    <span><strong>Alle Apps</strong><small>Übersicht nach Plattform</small></span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
 </section>
 <nav aria-label="Apps, Stores und Informationen">
   <section class="link-group group-store">
