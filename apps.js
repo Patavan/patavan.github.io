@@ -1,0 +1,89 @@
+const source = "https://raw.githubusercontent.com/Patavan/appwish/main/Ideenplattform.json";
+const status = document.getElementById("catalog-status");
+
+async function getApps(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
+  if (!response.ok) throw new Error("Katalog nicht erreichbar");
+  const { apps } = await response.json();
+  if (!Array.isArray(apps)) throw new Error("Ungültiges Katalogformat");
+  return apps;
+}
+
+function renderGroup(parent, title, apps) {
+  const group = document.createElement("section");
+  group.className = "platform";
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+  group.append(heading);
+  if (!apps.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "Derzeit keine Apps im Katalog.";
+    group.append(empty);
+  } else {
+    const list = document.createElement("ul");
+    for (const app of apps) {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = app.url.href;
+      link.textContent = app.name;
+      row.append(link);
+      list.append(row);
+    }
+    group.append(list);
+  }
+  parent.append(group);
+}
+
+async function getAppleApps() {
+  const url = "https://itunes.apple.com/lookup?id=1862457810&entity=software&country=de&limit=200";
+  const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
+  if (!response.ok) return [];
+  const { results } = await response.json();
+  return results.filter(app => app.wrapperType === "software" && app.artistId === 1862457810).map(app => ({
+    id: String(app.trackId),
+    name: app.trackName,
+    storeURL: app.trackViewUrl,
+    platforms: ["iPhone", "iPad"].filter(platform => app.supportedDevices?.some(device => device.startsWith(platform)))
+  }));
+}
+
+async function loadCatalog() {
+  const appleStore = getAppleApps().catch(() => []);
+  let records;
+  try {
+    records = await getApps(source);
+    status.hidden = true;
+  } catch {
+    try {
+      records = await getApps("/app-katalog.json");
+      status.textContent = "Gespeicherter Katalog. Die aktuelle Liste ist gerade nicht erreichbar.";
+    } catch {
+      status.textContent = "Der App-Katalog konnte gerade nicht geladen werden.";
+      return;
+    }
+  }
+
+  const byID = new Map(records.filter(record => record?.id != null).map(record => [String(record.id), record]));
+  for (const app of await appleStore) {
+    if (!byID.has(app.id)) byID.set(app.id, app);
+  }
+  const apps = [];
+  for (const record of byID.values()) {
+    if (typeof record?.name !== "string" || !Array.isArray(record.platforms)) continue;
+    let url;
+    try { url = new URL(record.storeURL); } catch { continue; }
+    if (!url || url.protocol !== "https:" || !["apps.apple.com", "play.google.com"].includes(url.hostname)) continue;
+    apps.push({ name: record.name, url, platforms: record.platforms.map(platform => String(platform).toLowerCase()) });
+  }
+  apps.sort((a, b) => a.name.localeCompare(b.name, "de"));
+  const apple = document.getElementById("apple-apps");
+  for (const [title, platform] of [["Mac", "mac"], ["iPad", "ipad"], ["iPhone", "iphone"]]) {
+    renderGroup(apple, title, apps.filter(app => app.url.hostname === "apps.apple.com" && app.platforms.includes(platform)));
+  }
+  const android = apps.filter(app => app.url.hostname === "play.google.com");
+  const androidParent = document.getElementById("android-apps");
+  renderGroup(androidParent, "Android-Smartphones", android.filter(app => app.platforms.includes("android") || app.platforms.includes("android phone")));
+  renderGroup(androidParent, "Android-Tablets", android.filter(app => app.platforms.includes("android tablet")));
+}
+
+loadCatalog();
