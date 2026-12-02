@@ -21,12 +21,41 @@ ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(
 li { display: flex; }
 li a { display: grid; place-content: center; flex: 1; min-height: 4.5rem; padding: .75rem 1rem; text-align: center; font-size: 1.12rem; background: light-dark(white, #202536); border: 1px solid light-dark(#dce2ef, #414b65); border-radius: .65rem; color: inherit; text-decoration: none; font-weight: 600; }
 @media (max-width: 40rem) { ul { grid-template-columns: 1fr; gap: .6rem; } li a { min-height: 2.75rem; } }
-.link-group li:nth-child(1) a { background: light-dark(#eaf1ff, #253451); }
-.link-group li:nth-child(2) a { background: light-dark(#e8f4ef, #233b37); }
-.link-group li:nth-child(3) a { background: light-dark(#f2ecfa, #382d48); }
 li a:hover { text-decoration: underline; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .site-footer { margin-top: 1.5rem; padding: 1rem 0; border-top: 1px solid light-dark(#cbd4e4, #414b65); text-align: center; font-size: .9rem; }
+.group-store { --accent: #18877d; --tint: light-dark(#dff3ef, #203e3b); }
+.group-help { --accent: #a36722; --tint: light-dark(#fff0db, #483720); }
+.group-legal { --accent: #7751aa; --tint: light-dark(#f1e7fc, #3d2c50); }
+.group-ideas { --accent: #a94d6b; --tint: light-dark(#fde6ec, #492d39); }
+.group-music { --accent: #357b52; --tint: light-dark(#e5f4e8, #264233); }
+.group-ads { --accent: #b45b32; --tint: light-dark(#ffe9dc, #4a3228); }
+.group-links { --accent: #347ca3; --tint: light-dark(#e2f2fa, #253d4d); }
+.link-group {
+  border-inline-start: .3rem solid var(--accent);
+  background: color-mix(in srgb, var(--tint) 48%, transparent);
+}
+.link-group li a { background: var(--tint); }
+.link-group li a:hover { border-color: var(--accent); }
+.link-group li:only-child { grid-column: 1 / -1; }
+.hero { background: linear-gradient(115deg, light-dark(#e0e9ff, #253451), light-dark(#e3f5ef, #23413d)); }
+.hero-apps {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 4.5rem;
+  padding: .8rem 1.5rem;
+  min-width: min(100%, 15rem);
+  border: 1px solid light-dark(#a6b8eb, #7892d7);
+  border-radius: .75rem;
+  background: light-dark(#cddcff, #344b88);
+  color: inherit;
+  font-size: 1.12rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.hero-apps:hover { text-decoration: underline; }
+@media (max-width: 40rem) { .hero-apps { width: 100%; } }
 </style>
 </head>
 <body>
@@ -42,21 +71,17 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   <h1>MO Apps</h1>
   <p>Apps von Michael Orend</p>
   </div>
+  <a class="hero-apps" href="/apps.html">Alle Apps</a>
 </section>
 <nav aria-label="Apps, Stores und Informationen">
-  <section class="link-group">
-  <h2>App-Übersicht</h2>
-  <ul>
-    <li><a href="/apps.html">Alle Apps</a></li>
-  </ul>
-  </section>
-  <section class="link-group">
+  <section class="link-group group-store">
   <h2>Store</h2>
   <ul>
     <li><a href="https://apps.apple.com/de/developer/michael-orend/id1862457810">MO Apps im Apple App Store</a></li>
+    <li><a href="https://play.google.com/store/apps?hl=de">Google Play Store für Android</a></li>
   </ul>
   </section>
-  <section class="link-group">
+  <section class="link-group group-help">
   <h2>Hilfe</h2>
   <ul>
     <li><a href="/support.html">App-Support / App support</a></li>
@@ -64,7 +89,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="/barrierefreiheit.html">Barrierefreiheit / Accessibility</a></li>
   </ul>
   </section>
-  <section class="link-group">
+  <section class="link-group group-legal">
   <h2>Rechtliche Informationen</h2>
   <ul>
     <li><a href="/agb.html">Allgemeine Geschäftsbedingungen (AGB)</a></li>
@@ -72,25 +97,25 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="/impressum.html">Impressum</a></li>
   </ul>
   </section>
-  <section class="link-group">
+  <section class="link-group group-ideas">
   <h2>Ideen, Gutscheine und Produkttests</h2>
   <ul>
     <li><a href="/appwish-teilnahmebedingungen.html">Teilnahmebedingungen</a></li>
   </ul>
   </section>
-  <section class="link-group">
+  <section class="link-group group-music">
   <h2>Musikpartner</h2>
   <ul>
     <li><a href="/aufsmaulwurf.html">AufsMaulWurf – Sound und Beats</a></li>
   </ul>
   </section>
-  <section class="link-group">
+  <section class="link-group group-ads">
   <h2>Werbepartner</h2>
   <ul>
     <li><a href="/werbung.html">Werbung in MO Apps</a></li>
   </ul>
   </section>
-  <section class="link-group">
+  <section class="link-group group-links">
   <h2>Links</h2>
   <ul>
     <li><a href="https://github.com/Patavan">GitHub</a></li>
