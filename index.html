@@ -4,27 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>MO Apps | MO Apps</title>
-<style>
-body {font: 1rem/1.6 system-ui,sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem}
-</style>
+<title>MO Apps</title>
 <link rel="stylesheet" href="/site-header.css">
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; background: light-dark(#f4f6fb, #141722); color: light-dark(#172038, #edf1ff); font: 1rem/1.6 system-ui, sans-serif; }
+.wrap { width: min(54rem, calc(100% - 2rem)); margin: 1.5rem auto 3rem; }
+.hero { padding: clamp(1.25rem, 5vw, 3rem); background: light-dark(#e4ecff, #253451); border-radius: 1.25rem; }
+h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.1; }
+.hero p { margin: .65rem 0 1.25rem; }
+.cta { display: inline-block; padding: .55rem 1rem; border-radius: .6rem; color: white; background: #254cb2; font-weight: 650; }
+h2 { margin: 1.75rem 0 .55rem; font-size: 1.15rem; }
+ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .65rem; }
+li a { display: block; padding: .8rem 1rem; background: light-dark(white, #202536); border: 1px solid light-dark(#dce2ef, #414b65); border-radius: .65rem; color: inherit; text-decoration: none; font-weight: 600; }
+li a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>
 </head>
 <body>
+<div class="wrap">
 <header class="site-header">
   <img src="/template-logo.png" alt="Template" width="72" height="72">
-  <a href="./" aria-label="MO Apps – Startseite / Home"><img src="/mo-apps-logo.png" alt="MO Apps" width="72" height="72"></a>
+  <a href="/" aria-label="MO Apps – Startseite"><img src="/mo-apps-logo.png" alt="MO Apps" width="72" height="72"></a>
 </header>
 <main>
-<h1>MO Apps</h1>
-<p>Apps von Michael Orend</p>
-<ul>
-<li><a href="support.html">App-Support / App support</a></li>
-<li><a href="datenschutz.html">Datenschutz / Privacy</a></li>
-<li><a href="kaeufe.html">Käufe und Abonnements / Purchases and subscriptions</a></li>
-<li><a href="barrierefreiheit.html">Barrierefreiheit / Accessibility</a></li>
-<li><a href="impressum.html">Impressum</a></li>
-</ul>
+<section class="hero">
+  <h1>MO Apps</h1>
+  <p>Apps von Michael Orend</p>
+  <a class="cta" href="https://apps.apple.com/de/developer/michael-orend/id1862457810">Apps im App Store ansehen</a>
+</section>
+<nav aria-label="Hilfe und Informationen">
+  <h2>Hilfe</h2>
+  <ul>
+    <li><a href="/support.html">App-Support / App support</a></li>
+    <li><a href="/kaeufe.html">Käufe und Abonnements / Purchases and subscriptions</a></li>
+    <li><a href="/barrierefreiheit.html">Barrierefreiheit / Accessibility</a></li>
+  </ul>
+  <h2>Rechtliche Informationen</h2>
+  <ul>
+    <li><a href="/datenschutz.html">Datenschutz / Privacy</a></li>
+    <li><a href="/impressum.html">Impressum</a></li>
+    <li><a href="/appwish-teilnahmebedingungen.html">AppWish-Teilnahmebedingungen</a></li>
+  </ul>
+</nav>
 </main>
+</div>
 </body>
 </html>
