@@ -55,11 +55,13 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
   font-weight: 650;
   text-decoration: none;
 }
+.app-icon { display: block; flex: none; width: 2.5rem; height: 2.5rem; object-fit: cover; border-radius: .55rem; }
+.app-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .platform li a::after { content: "↗" / ""; color: var(--accent); }
 .platform li a:hover { border-color: var(--accent); text-decoration: underline; }
 .store-link { display: inline-block; padding: .6rem .9rem; border-radius: .6rem; background: light-dark(#e8edff, #303d68); font-weight: 650; }
 </style>
-<script src="/apps.js" defer></script>
+<script src="/apps.js?icons=1" defer></script>
 </head>
 <body>
 <header class="site-header">

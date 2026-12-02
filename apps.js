@@ -25,7 +25,21 @@ function renderGroup(parent, title, apps) {
       const row = document.createElement("li");
       const link = document.createElement("a");
       link.href = app.url.href;
-      link.textContent = app.name;
+      if (app.icon) {
+        const icon = document.createElement("img");
+        icon.className = "app-icon";
+        icon.alt = "";
+        icon.width = 40;
+        icon.height = 40;
+        icon.loading = "lazy";
+        icon.addEventListener("error", () => icon.remove(), { once: true });
+        icon.src = app.icon.href;
+        link.append(icon);
+      }
+      const name = document.createElement("span");
+      name.className = "app-name";
+      name.textContent = app.name;
+      link.append(name);
       row.append(link);
       list.append(row);
     }
@@ -43,6 +57,7 @@ async function getAppleApps() {
     id: String(app.trackId),
     name: app.trackName,
     storeURL: app.trackViewUrl,
+    iconURL: app.artworkUrl100,
     platforms: ["iPhone", "iPad"].filter(platform => app.supportedDevices?.some(device => device.startsWith(platform)))
   }));
 }
@@ -65,7 +80,8 @@ async function loadCatalog() {
 
   const byID = new Map(records.filter(record => record?.id != null).map(record => [String(record.id), record]));
   for (const app of await appleStore) {
-    if (!byID.has(app.id)) byID.set(app.id, app);
+    const existing = byID.get(app.id);
+    byID.set(app.id, existing ? { ...existing, iconURL: app.iconURL || existing.iconURL } : app);
   }
   const apps = [];
   for (const record of byID.values()) {
@@ -73,7 +89,15 @@ async function loadCatalog() {
     let url;
     try { url = new URL(record.storeURL); } catch { continue; }
     if (!url || url.protocol !== "https:" || !["apps.apple.com", "play.google.com"].includes(url.hostname)) continue;
-    apps.push({ name: record.name, url, platforms: record.platforms.map(platform => String(platform).toLowerCase()) });
+    let icon;
+    try {
+      const candidate = new URL(record.iconURL);
+      const host = candidate.hostname;
+      if (candidate.protocol === "https:" && (host.endsWith(".mzstatic.com") || host === "play-lh.googleusercontent.com")) icon = candidate;
+    } catch {
+      // The catalog can list apps without artwork.
+    }
+    apps.push({ name: record.name, url, icon, platforms: record.platforms.map(platform => String(platform).toLowerCase()) });
   }
   apps.sort((a, b) => a.name.localeCompare(b.name, "de"));
   const apple = document.getElementById("apple-apps");
