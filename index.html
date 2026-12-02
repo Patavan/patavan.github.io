@@ -12,7 +12,10 @@ body { margin: 0; background: light-dark(#f4f6fb, #141722); color: light-dark(#1
 .wrap { width: min(64rem, calc(100% - 2rem)); margin: 1.5rem auto 3rem; }
 .hero { padding: clamp(1.25rem, 5vw, 3rem); background: light-dark(#e4ecff, #253451); border-radius: 1.25rem; }
 h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.1; }
-.hero p { margin: .65rem 0 1.25rem; }
+.hero { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; flex-wrap:wrap; }
+.hero p { margin:.65rem 0 0; }
+.hero-links { display:grid; gap:.55rem; }
+.brand-credit { flex:1; text-align:center; font-size:.85rem; }
 .cta { display: inline-block; padding: .55rem 1rem; border-radius: .6rem; color: white; background: #254cb2; font-weight: 650; }
 .link-group { margin-top: 1.25rem; padding: 1rem; border: 1px solid light-dark(#cbd4e4, #414b65); border-radius: 1rem; }
 .link-group ul { margin: 0; }
@@ -33,13 +36,18 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 <div class="wrap">
 <header class="site-header">
   <img src="/template-logo.png" alt="Template" width="72" height="72">
+  <span class="brand-credit">Sound und Beats by Aufmaulwurf</span>
   <a href="/" aria-label="MO Apps – Startseite"><img src="/mo-apps-logo.png" alt="MO Apps" width="72" height="72"></a>
 </header>
 <main>
 <section class="hero">
+  <div>
   <h1>MO Apps</h1>
   <p>Apps von Michael Orend</p>
+  </div>
+  <nav class="hero-links" aria-label="App-Links">
   <a class="cta" href="https://apps.apple.com/de/developer/michael-orend/id1862457810">Apps im App Store ansehen</a>
+  </nav>
 </section>
 <nav aria-label="Hilfe und Informationen">
   <section class="link-group">
@@ -66,7 +74,10 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   </section>
 </nav>
 </main>
-<footer class="site-footer">© 2026 MO Apps · Erstellt von Michael Orend · Version 1.3.215</footer>
+<footer class="site-footer">© 2025–<span id="copyright-year">2026</span> MO Apps · Designed and Developed by Michael Orend · Version 1.3.215</footer>
 </div>
+<script>
+  document.getElementById("copyright-year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
