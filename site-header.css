@@ -1,0 +1,24 @@
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .8rem 1rem;
+  margin-bottom: 1.75rem;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+.site-header img {
+  display: block;
+  width: clamp(3rem, 11vw, 4.5rem);
+  height: auto;
+  border-radius: .55rem;
+}
+.site-header a {
+  border-radius: .55rem;
+}
+.site-header a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
