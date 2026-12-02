@@ -8,11 +8,51 @@
 <link rel="stylesheet" href="/information.css">
 <style>
 body { font: 1rem/1.6 system-ui, sans-serif; }
-.platform { margin-top: 1.25rem; padding: 1rem; border: 1px solid light-dark(#cbd4e4, #414b65); border-radius: .85rem; }
-.platform h3 { margin: 0 0 .65rem; }
-.platform ul { max-width: none; padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .6rem; }
+.catalog-family { margin-top: 1.4rem; }
+.catalog-family > h2 { margin: 0 0 .85rem; font-size: 1.55rem; }
+.platform {
+  --tile: light-dark(#e8edff, #303d68);
+  --accent: light-dark(#4664ba, #a5b8ff);
+  margin: 0 0 1rem;
+  padding: clamp(.85rem, 2.5vw, 1.25rem);
+  border: 1px solid light-dark(#cbd4e4, #414b65);
+  border-inline-start: .28rem solid var(--accent);
+  border-radius: .9rem;
+  background: color-mix(in srgb, var(--tile) 32%, transparent);
+}
+#apple-apps .platform:nth-child(2) { --tile: light-dark(#e2f4ee, #254239); --accent: light-dark(#28755d, #80ccaf); }
+#apple-apps .platform:nth-child(3) { --tile: light-dark(#f2eafb, #463459); --accent: light-dark(#7853a1, #c9a9ea); }
+#android-apps .platform { --tile: light-dark(#fff0db, #473821); --accent: light-dark(#a36722, #f3ba71); }
+.platform h3 { margin: 0 0 .7rem; font-size: 1.2rem; }
+.platform p { margin: 0; }
+.platform ul {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .65rem;
+}
 .platform li { display: flex; }
-.platform li a { flex: 1; padding: .65rem .85rem; border-radius: .55rem; background: light-dark(#eaf1ff, #253451); overflow-wrap: anywhere; }
+.platform li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: .6rem;
+  min-height: 2.9rem;
+  padding: .5rem .85rem;
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  background: var(--tile);
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+.platform li a::after { content: "↗" / ""; color: var(--accent); }
+.platform li a:hover { border-color: var(--accent); text-decoration: underline; }
+.store-link { display: inline-block; padding: .6rem .9rem; border-radius: .6rem; background: light-dark(#e8edff, #303d68); font-weight: 650; }
 </style>
 <script src="/apps.js" defer></script>
 </head>
@@ -26,11 +66,15 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
 <main>
 <h1>Alle Apps</h1>
 <p id="catalog-status" role="status">App-Katalog wird geladen …</p>
-<h2>Apple</h2>
+<section class="catalog-family" aria-labelledby="apple-heading">
+<h2 id="apple-heading">Apple</h2>
 <div id="apple-apps"></div>
-<h2>Android</h2>
+</section>
+<section class="catalog-family" aria-labelledby="android-heading">
+<h2 id="android-heading">Android</h2>
 <div id="android-apps"></div>
-<p><a href="https://apps.apple.com/de/developer/michael-orend/id1862457810">MO Apps im Apple App Store</a></p>
+</section>
+<p><a class="store-link" href="https://apps.apple.com/de/developer/michael-orend/id1862457810">MO Apps im Apple App Store</a></p>
 </main>
 </body>
 </html>
