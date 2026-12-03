@@ -72,9 +72,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   border-radius: 22%;
   box-shadow: 0 .4rem 1rem #172a6540;
 }
-.group-media { --accent: #6a57a4; --tint: light-dark(#eee9fa, #362e50); }
-.group-media li a::before { display: none; }
-.group-media li img { display: block; justify-self: center; object-fit: contain; margin-bottom: .45rem; }
 .hero-title-card {
   box-sizing: border-box;
   min-width: 0;
@@ -88,6 +85,17 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .hero-title-card h1 { font-size: clamp(2.35rem, 6vw, 3.65rem); letter-spacing: -.035em; }
 .hero-title-card p { color: light-dark(#344667, #dce6ff); font-weight: 550; }
 @media (max-width: 40rem) { .hero-title-card { width: 100%; } }
+.group-images { --accent: #427666; --tint: light-dark(#e4f2eb, #283c34); }
+.group-icons { --accent: #6a57a4; --tint: light-dark(#eee9fa, #362e50); }
+.group-media ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.group-media li figure { width: 100%; margin: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: .75rem; background: light-dark(#fff, #202536); }
+.group-media li a { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; border: 0; border-radius: 0; min-height: 0; gap: .55rem; }
+.group-media li a::before { display: none; }
+.group-media li img { display: block; justify-self: center; object-fit: contain; }
+.group-images li img { width: 100%; height: auto; aspect-ratio: 2 / 1; }
+.group-icons li img { width: 4rem; height: 4rem; }
+.group-media figcaption { padding: .75rem 1rem; text-align: center; font-size: .94rem; }
+@media (max-width: 40rem) { .group-media ul { grid-template-columns: 1fr; } }
 </style>
 <script src="/site-footer.js?v=ideas-1" defer></script>
 </head>
@@ -159,15 +167,20 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="/werbung.html">Werbung in MO Apps</a></li>
   </ul>
   </section>
-  <section class="link-group group-media">
-  <h2>Bilder &amp; Icons</h2>
+  <section class="link-group group-media group-images">
+  <h2>Bilder</h2>
   <ul>
-    <li><a href="/mo-apps-logo.png"><img src="/mo-apps-logo.png" alt="" width="64" height="52" loading="lazy">MO-Apps-Logo</a></li>
-    <li><a href="/template-logo.png"><img src="/template-logo.png" alt="" width="64" height="52" loading="lazy">Template-Logo</a></li>
-    <li><a href="/template-logo-alt.png"><img src="/template-logo-alt.png" alt="" width="64" height="52" loading="lazy">Gelbes Template-Logo</a></li>
-    <li><a href="/aufsmaulwurf-logo.png"><img src="/aufsmaulwurf-logo.png" alt="" width="64" height="52" loading="lazy">AufsMaulWurf</a></li>
-    <li><a href="/ideenpruefung.jpg"><img src="/ideenpruefung.jpg" alt="" width="64" height="52" loading="lazy">Menschenwürde und Verantwortung</a></li>
-    <li><a href="/weltanschauung.png"><img src="/weltanschauung.png" alt="" width="64" height="52" loading="lazy">Unsere Weltanschauung</a></li>
+    <li><figure><a href="/ideenpruefung.jpg"><img src="/ideenpruefung.jpg" alt="" loading="lazy"><strong>Menschenwürde und Verantwortung</strong></a><figcaption>Drei Menschen vor einem Globus mit goldener Kompassrose. Illustration zu den Grundsätzen der Ideenprüfung.</figcaption></figure></li>
+    <li><figure><a href="/weltanschauung.png"><img src="/weltanschauung.png" alt="" loading="lazy"><strong>Unsere Weltanschauung</strong></a><figcaption>Eine leuchtende Weltkarte mit Menschen im Vordergrund. Titelbild der Seite über unser Zusammenleben und unsere Verantwortung.</figcaption></figure></li>
+  </ul>
+  </section>
+  <section class="link-group group-media group-icons">
+  <h2>Icons</h2>
+  <ul>
+    <li><figure><a href="/mo-apps-logo.png"><img src="/mo-apps-logo.png" alt="" loading="lazy"><strong>MO-Apps-Logo</strong></a><figcaption>Markenzeichen von MO Apps, rechts in der Kopfzeile.</figcaption></figure></li>
+    <li><figure><a href="/template-logo.png"><img src="/template-logo.png" alt="" loading="lazy"><strong>Template-Logo</strong></a><figcaption>Logo des iPhone- und iPad-Templates, links in der Kopfzeile.</figcaption></figure></li>
+    <li><figure><a href="/template-logo-alt.png"><img src="/template-logo-alt.png" alt="" loading="lazy"><strong>Gelbes Template-Logo</strong></a><figcaption>Früheres Mac-Template-Logo mit drei leuchtenden Kugeln im Startseitenrahmen.</figcaption></figure></li>
+    <li><figure><a href="/aufsmaulwurf-logo.png"><img src="/aufsmaulwurf-logo.png" alt="" loading="lazy"><strong>AufsMaulWurf</strong></a><figcaption>Maulwurf mit Schaufel als Zeichen für den Musikpartner, mittig in der Kopfzeile.</figcaption></figure></li>
   </ul>
   </section>
   <section class="link-group group-sources">
