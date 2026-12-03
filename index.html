@@ -113,6 +113,25 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-social { --accent: light-dark(#946541, #e1ab7f); --tint: light-dark(#fff0e4, #48352d); }
 .group-social a[href*="instagram.com"] { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%225%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%226.8%22%20r%3D%221%22%20fill%3D%22black%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"); }
 .group-social a[href*="facebook.com"] { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2022v-9h3l.5-4H14V7c0-1%20.4-2%202-2h1.7V2H15c-3%200-5%201.8-5%205v2H7v4h3v9z%22%2F%3E%3C%2Fsvg%3E"); }
+
+.account-preview-bar { display: flex; justify-content: flex-end; margin-block: 1rem; }
+.account-preview-button {
+  font: inherit; font-weight: 650; color: light-dark(#783a15, #ffe2cc);
+  background: light-dark(#fff0e4, #48352d); border: 1px solid light-dark(#b5764c, #e1ab7f);
+  border-radius: .65rem; padding: .6rem 1rem; cursor: pointer;
+}
+.account-preview {
+  box-sizing: border-box; width: min(32rem, calc(100% - 2rem)); padding: clamp(1rem, 5vw, 2rem);
+  border: 1px solid light-dark(#b9c9e8, #62759b); border-radius: 1.15rem;
+  background: light-dark(#fff, #202536); color: light-dark(#152139, #f3f6ff);
+  box-shadow: 0 1rem 3rem #14213d44;
+}
+.account-preview::backdrop { background: #14213d99; }
+.account-preview header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.account-preview h2 { margin: 0; }
+.account-preview dl { padding: 1rem; border-radius: .65rem; background: light-dark(#edf2fc, #2c3851); }
+.account-preview dt { font-weight: 650; }
+.account-preview dd { margin-inline-start: 0; }
 </style>
 <script src="/site-footer.js?v=footer-aligned" defer></script>
 </head>
@@ -135,6 +154,22 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <span class="arrow" aria-hidden="true">→</span>
   </a>
 </section>
+<div class="account-preview-bar">
+  <button type="button" class="account-preview-button" id="account-preview-open" aria-haspopup="dialog"><span aria-hidden="true">♙</span> Mein Konto</button>
+</div>
+<dialog class="account-preview" id="account-preview" aria-labelledby="account-preview-title" aria-describedby="account-preview-note">
+  <header>
+    <h2 id="account-preview-title">Mein Konto</h2>
+    <form method="dialog"><button class="account-preview-button" autofocus>Schließen</button></form>
+  </header>
+  <p id="account-preview-note">Vorschau mit Beispieldaten. Eine Anmeldung ist hier noch nicht verfügbar.</p>
+  <dl><dt>Anzeigename</dt><dd>Demo-Konto</dd></dl>
+</dialog>
+<script>
+  document.getElementById("account-preview-open").addEventListener("click", () => {
+    document.getElementById("account-preview").showModal();
+  });
+</script>
 <nav aria-label="Apps, Stores und Informationen">
   <section class="link-group group-store">
   <h2>Store</h2>
