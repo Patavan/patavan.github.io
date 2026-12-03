@@ -8,7 +8,20 @@
 <link rel="stylesheet" href="/information.css">
 <style>
 body { font: 1rem/1.6 system-ui, sans-serif; }
-.partner-link { display: inline-block; padding: .65rem 1rem; border-radius: .6rem; background: light-dark(#eaf1ff, #253451); font-weight: 650; }
+main h1 { background: linear-gradient(115deg, light-dark(#e0e9ff, #253451), light-dark(#e3f5ef, #23413d)); }
+.ad-lead { font-size: 1.08rem; }
+.ad-panel { margin-top: 1rem; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid light-dark(#cbd4e4, #586583); border-radius: .9rem; }
+.ad-panel h2 { margin: 0 0 .65rem; }
+.ad-panel p:last-child { margin-bottom: 0; }
+.ad-overview { background: light-dark(#edf2ff, #293756); }
+.ad-privacy { background: light-dark(#e9f5ef, #293f37); }
+.ad-help { background: light-dark(#fff0db, #483720); }
+main .ad-formats { max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; list-style: none; padding: 0; }
+.ad-formats li { padding: .85rem 1rem; border-radius: .65rem; background: light-dark(#edf2ff, #293756); }
+.ad-formats li:nth-child(2) { background: light-dark(#e9f5ef, #293f37); }
+.ad-formats li:nth-child(3) { background: light-dark(#f0eafa, #3b304d); }
+.ad-formats strong { display: block; margin-bottom: .3rem; }
+.partner-link { display: inline-block; padding: .65rem 1rem; border-radius: .6rem; background: light-dark(#e4ecff, #253451); font-weight: 650; }
 </style>
 <script src="/site-footer.js" defer></script>
 </head>
@@ -21,26 +34,34 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
 <nav class="page-nav" aria-label="Seitennavigation"><a href="/">← Zur Startseite</a></nav>
 <main>
 <h1>Werbung in MO Apps</h1>
-<p>Einige MO Apps enthalten Werbung. Die Werbeeinnahmen unterstützen die Entwicklung und Pflege der Apps. Welche Anzeigen du siehst und ob du Werbung entfernen kannst, hängt von der jeweiligen App und Edition ab.</p>
+<p class="ad-lead">Einige MO Apps enthalten Werbung. Die Werbeeinnahmen unterstützen die Entwicklung und Pflege der Apps. Welche Anzeigen du siehst und ob du Werbung entfernen kannst, hängt von der jeweiligen App und Edition ab.</p>
 
+<section class="ad-panel ad-overview">
 <h2>Wie Google AdMob eingesetzt wird</h2>
 <p>Google AdMob ist der Dienst, über den teilnehmende MO Apps Anzeigen anfragen und anzeigen. MO Apps legt fest, an welchen Stellen die App Anzeigen anfragen kann. Ob für eine Anfrage eine passende Anzeige verfügbar ist, hängt unter anderem von der Verbindung und der Auslieferung durch den Werbedienst ab.</p>
+</section>
 
+<section class="ad-panel ad-format-panel">
 <h2>Welche Werbung in einer App erscheinen kann</h2>
-<ul>
+<ul class="ad-formats">
   <li><strong>Banner</strong> erscheinen in einem dafür vorgesehenen Bereich der App.</li>
   <li><strong>Vollbildanzeigen</strong> können je nach App an Übergängen erscheinen, etwa nach Abschluss eines Ablaufs.</li>
   <li><strong>Freiwillige Werbevideos</strong> können in einzelnen Apps eine angezeigte Belohnung freischalten. Die App erklärt vor dem Start, was du danach erhältst.</li>
 </ul>
 <p>Welche Formate eine App verwendet, hängt von ihrer Ausstattung ab. <a href="https://support.google.com/admob/answer/6128738?hl=de">Anzeigenformate bei Google AdMob</a></p>
+</section>
 
+<section class="ad-panel ad-privacy">
 <h2>Datenschutz und deine Auswahl</h2>
 <p>Je nach App, Konfiguration und Datenschutzauswahl kann Google technische Daten zur Anzeigenauslieferung, Messung und Erkennung ungültiger Zugriffe verarbeiten. Dazu können die IP-Adresse, Geräteinformationen und Interaktionen mit Anzeigen gehören. Wenn deine App Optionen für Werbedatenschutz anbietet, kannst du deine Auswahl dort einsehen oder ändern. Auch Anzeigen ohne Personalisierung können technische Daten benötigen.</p>
 <p><a href="/datenschutz.html">Datenschutz bei MO Apps</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=de">Wie Google Daten aus Apps verwendet</a></p>
+</section>
 
+<section class="ad-panel ad-help">
 <h2>Werbung entfernen oder eine Anzeige melden</h2>
 <p>Wenn deine App „Werbung entfernen“ oder eine werbefreie Edition anbietet, findest du den Preis und den genauen Leistungsumfang vor dem Kauf in der App oder im Store. Bei Problemen mit einem Kauf hilft unsere Seite zu <a href="/kaeufe.html">Käufen und Abonnements</a>.</p>
 <p>Wenn eine Anzeige eine Funktion verdeckt oder sich nicht schließen lässt, nenne uns den App-Namen, die Version und die Stelle, an der sie erschienen ist. Nutze dafür die Meldefunktion in der Anzeige, sofern vorhanden, oder den <a href="/support.html">App-Support</a>.</p>
+</section>
 
 <p><a class="partner-link" href="https://admob.google.com/intl/de/home/">Zu Google AdMob</a></p>
 </main>
