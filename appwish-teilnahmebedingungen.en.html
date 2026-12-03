@@ -13,6 +13,27 @@ h2 { margin-top: 1.65rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
+
+<style>
+.terms-nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.55rem; margin-bottom:1.4rem; }
+.terms-nav a { padding:.55rem .75rem; text-align:center; border:1px solid light-dark(#afbee0,#6e80ac); border-radius:.65rem; background:light-dark(#eef2fe,#303f64); font-weight:650; }
+.terms-section {
+  --terms-accent:light-dark(#7259ab,#bba8f1);
+  --terms-surface:light-dark(#f6f2fc,#302a42);
+  scroll-margin-block-start:1rem;
+  margin-block:1rem;
+  padding:clamp(1rem,3vw,1.5rem);
+  border:1px solid light-dark(#ccd5e7,#52617d);
+  border-inline-start:.25rem solid var(--terms-accent);
+  border-radius:.85rem;
+  background:var(--terms-surface);
+}
+.terms-section:nth-of-type(2) { --terms-accent:light-dark(#a26529,#e1a966); --terms-surface:light-dark(#fff7e9,#3c3327); }
+.terms-section:nth-of-type(3) { --terms-accent:light-dark(#287465,#8bd1bb); --terms-surface:light-dark(#edf7f3,#263d36); }
+.terms-section:nth-of-type(4) { --terms-accent:light-dark(#4266a1,#a5bfff); --terms-surface:light-dark(#eef4fd,#293650); }
+main .terms-section h2 { margin:0 0 .75rem; }
+main .terms-section p:last-child { margin-bottom:0; }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -23,20 +44,34 @@ h2 { margin-top: 1.65rem; }
 <nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <main>
 <h1>Participation terms for ideas, vouchers and product tests</h1>
+<nav class="terms-nav" aria-label="Sections of the participation terms">
+  <a href="#ideen">Submitting ideas</a>
+  <a href="#gutscheine">Vouchers</a>
+  <a href="#produkttest">Product tests</a>
+  <a href="#kontakt-datenschutz">Contact and privacy</a>
+</nav>
+<section class="terms-section" id="ideen" tabindex="-1">
 <h2>Submitting ideas</h2>
 <p>Submission is free. MO Apps reviews the idea and decides whether, when and how to implement it. For private ideas, MO Apps covers its own development costs if it implements the idea itself. Commercial enquiries are discussed separately. A commission requires a separate agreement.</p>
 <p>Describe your idea in your own words. Do not share someone else's work, confidential information or third-party personal data without authorization. The content criteria shown at submission apply to the review.</p>
 <p>You retain your rights to the content you submit. You allow MO Apps to store and review the description internally and to use the idea described for its own development. Submission creates no entitlement to implementation, revenue sharing, payment or a say in the product. Mandatory statutory rights remain unaffected.</p>
 <p>If MO Apps accepts and implements your private idea, you receive a code as a thank-you for permanently free private use of the highest available version of the resulting app, including later extensions released for it. This requires actual implementation. It does not create an obligation to develop new features or operate the app indefinitely.</p>
 <p>Credit is optional and appears only in the form you choose. Permission to share or sell an idea to partners is separate and voluntary. Contact details are not shared. MO Apps does not share sale proceeds with submitters. Any commitments regarding a partner's implementation require an agreement with that partner.</p>
+</section>
+<section class="terms-section" id="gutscheine" tabindex="-1">
 <h2>Vouchers</h2>
 <p>Requests are free. One successful voucher request per email address is allowed within 24 hours. A request does not reserve a voucher. MO Apps issues vouchers after review and within the published allocation.</p>
 <p>Duration, platforms and redemption terms depend on the offer. The terms shown at redemption also apply to any extension.</p>
+</section>
+<section class="terms-section" id="produkttest" tabindex="-1">
 <h2>Product tests</h2>
 <p>Applications are free. Eligibility, platforms and the number of test places depend on the offer. One successful application per email address is allowed within 24 hours. MO Apps selects participants and informs successful applicants about access and the process. The product test window is separate from the voucher window.</p>
+</section>
+<section class="terms-section" id="kontakt-datenschutz" tabindex="-1">
 <h2>Contact and privacy</h2>
 <p>For ideas, the description and email address are used for review and follow-up. For vouchers and product tests, MO Apps collects your name, mobile number and email to process requests and follow up. Cloudflare Turnstile helps protect the form from abuse. When an offer has a minimum age, the date of birth is checked locally. Only confirmation that the minimum age is met is transmitted. For more information see our <a href="/datenschutz.en.html">privacy policy</a>.</p>
 <p><a href="/impressum.en.html">Legal notice</a></p>
+</section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <footer class="site-footer">

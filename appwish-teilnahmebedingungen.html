@@ -13,6 +13,27 @@ h2 { margin-top: 1.65rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
+
+<style>
+.terms-nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.55rem; margin-bottom:1.4rem; }
+.terms-nav a { padding:.55rem .75rem; text-align:center; border:1px solid light-dark(#afbee0,#6e80ac); border-radius:.65rem; background:light-dark(#eef2fe,#303f64); font-weight:650; }
+.terms-section {
+  --terms-accent:light-dark(#7259ab,#bba8f1);
+  --terms-surface:light-dark(#f6f2fc,#302a42);
+  scroll-margin-block-start:1rem;
+  margin-block:1rem;
+  padding:clamp(1rem,3vw,1.5rem);
+  border:1px solid light-dark(#ccd5e7,#52617d);
+  border-inline-start:.25rem solid var(--terms-accent);
+  border-radius:.85rem;
+  background:var(--terms-surface);
+}
+.terms-section:nth-of-type(2) { --terms-accent:light-dark(#a26529,#e1a966); --terms-surface:light-dark(#fff7e9,#3c3327); }
+.terms-section:nth-of-type(3) { --terms-accent:light-dark(#287465,#8bd1bb); --terms-surface:light-dark(#edf7f3,#263d36); }
+.terms-section:nth-of-type(4) { --terms-accent:light-dark(#4266a1,#a5bfff); --terms-surface:light-dark(#eef4fd,#293650); }
+main .terms-section h2 { margin:0 0 .75rem; }
+main .terms-section p:last-child { margin-bottom:0; }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -23,20 +44,34 @@ h2 { margin-top: 1.65rem; }
 <nav class="page-nav" aria-label="Seitennavigation"><a href="/">← Zur Startseite</a></nav>
 <main>
 <h1>Teilnahmebedingungen für Ideen, Gutscheine und Produkttests</h1>
+<nav class="terms-nav" aria-label="Abschnitte der Teilnahmebedingungen">
+  <a href="#ideen">Ideen einreichen</a>
+  <a href="#gutscheine">Gutscheine</a>
+  <a href="#produkttest">Produkttest</a>
+  <a href="#kontakt-datenschutz">Kontakt und Datenschutz</a>
+</nav>
+<section class="terms-section" id="ideen" tabindex="-1">
 <h2>Ideen einreichen</h2>
 <p>Das Einreichen ist kostenlos. MO Apps prüft die Idee und entscheidet, ob, wann und wie sie umgesetzt wird. Bei privaten Ideen trägt MO Apps die Entwicklungskosten einer eigenen Umsetzung. Gewerbliche Anfragen werden gesondert besprochen. Ein Auftrag entsteht erst durch eine gesonderte Vereinbarung.</p>
 <p>Beschreibe deine Idee in eigenen Worten. Teile keine fremden Werke, vertraulichen Informationen oder personenbezogenen Daten Dritter ohne deren Berechtigung. Die beim Einreichen angezeigten inhaltlichen Auswahlkriterien gelten für die Prüfung.</p>
 <p>Du behältst deine Rechte an den eingesandten Inhalten. Du gestattest MO Apps, die Beschreibung intern zu speichern und zu prüfen sowie die beschriebene Idee zur eigenen Entwicklung zu verwenden. Die Einreichung begründet keinen Anspruch auf Umsetzung, Umsatzbeteiligung, Auszahlung oder Mitentscheidung über ein Produkt. Zwingende gesetzliche Ansprüche bleiben bestehen.</p>
 <p>Wird deine private Idee angenommen und von MO Apps umgesetzt, erhältst du als Dankeschön einen Code für dauerhaft kostenlose private Nutzung der höchsten verfügbaren Version der daraus entstandenen Anwendung, samt später dafür veröffentlichten Erweiterungen. Das Dankeschön setzt die tatsächliche Umsetzung voraus. Es entsteht keine Pflicht, neue Funktionen zu entwickeln oder den Betrieb dauerhaft fortzuführen.</p>
 <p>Eine Namensnennung ist freiwillig und erfolgt nur in der von dir gewählten Form. Die Freigabe für eine Übermittlung oder einen Verkauf an Partner ist separat und freiwillig. Dabei werden keine Kontaktdaten weitergegeben. MO Apps beteiligt Einreichende nicht am Verkaufserlös. Etwaige Zusagen bei einer Partnerumsetzung setzen eine entsprechende Vereinbarung mit dem Partner voraus.</p>
+</section>
+<section class="terms-section" id="gutscheine" tabindex="-1">
 <h2>Gutscheine</h2>
 <p>Die Anfrage ist kostenlos. Pro E-Mail-Adresse ist innerhalb von 24 Stunden eine erfolgreiche Gutscheinanfrage möglich. Eine Anfrage reserviert keinen Gutschein. MO Apps vergibt die Gutscheine nach Prüfung und im Rahmen des veröffentlichten Kontingents.</p>
 <p>Laufzeit, Plattformen und Einlösebedingungen richten sich nach dem jeweiligen Angebot. Die beim Einlösen angezeigten Bedingungen gelten auch für eine mögliche Verlängerung.</p>
+</section>
+<section class="terms-section" id="produkttest" tabindex="-1">
 <h2>Produkttest</h2>
 <p>Die Bewerbung ist kostenlos. Voraussetzungen, Plattformen und Anzahl der Testplätze richten sich nach dem jeweiligen Angebot. Pro E-Mail-Adresse ist innerhalb von 24 Stunden eine erfolgreiche Bewerbung für einen Produkttest möglich. MO Apps entscheidet über die Auswahl und teilt der ausgewählten Person Zugang und Ablauf mit. Die Frist für Produkttests gilt unabhängig von der Frist für Gutscheine.</p>
+</section>
+<section class="terms-section" id="kontakt-datenschutz" tabindex="-1">
 <h2>Kontakt und Datenschutz</h2>
 <p>Für Ideen werden die Beschreibung und die E-Mail-Adresse zur Prüfung und für Rückfragen verwendet. Für Gutscheinanfragen und Produkttests erhebt MO Apps Name, Handynummer und E-Mail-Adresse zur Bearbeitung und für Rückfragen. Cloudflare Turnstile schützt das Formular vor Missbrauch. Wenn für ein Angebot ein Mindestalter festgelegt ist, wird das Geburtsdatum lokal geprüft. Übermittelt wird nur die Bestätigung, dass das Mindestalter erfüllt ist. Informationen zur Verarbeitung findest du in den <a href="/datenschutz.html">Datenschutzhinweisen</a>.</p>
 <p><a href="/impressum.html">Impressum</a></p>
+</section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/">← Zur Startseite</a></nav>
 <footer class="site-footer">
