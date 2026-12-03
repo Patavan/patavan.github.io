@@ -138,6 +138,11 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   font: inherit; font-weight: 400; color: inherit;
   background: light-dark(#fff, #202536); border: 1px solid #8797bc; border-radius: .45rem;
 }
+@media (width < 46rem) {
+  .hero { flex-direction: column; }
+  .hero-title-card, .hero-apps { width: 100%; }
+  .hero-template-logo { align-self: center; }
+}
 </style>
 <script src="/site-footer.js?v=footer-aligned" defer></script>
 </head>
