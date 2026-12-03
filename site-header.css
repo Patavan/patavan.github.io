@@ -42,7 +42,8 @@
   gap: .75rem 1.25rem;
   margin-top: 1.5rem;
   padding: 1rem 0;
-  border-top: 1px solid light-dark(#cbd4e4, #414b65);
+  border-top: 1px solid #cbd4e4;
+  border-top-color: light-dark(#cbd4e4, #414b65);
   text-align: left;
   font-size: .9rem;
 }
@@ -58,4 +59,5 @@
   color: inherit;
   font-weight: 650;
 }
-.site-feedback small { font-weight: 400; }
+.site-feedback { text-decoration: none; }
+.site-feedback:hover { text-decoration: underline; }
