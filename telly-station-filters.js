@@ -91,6 +91,8 @@ const reviewedDirectoryEntries = [
   ["🇨🇭","tv","Kanal 9 / Canal 9","regional","private","unknown",true],
   ["🇨🇭","tv","Schaffhauser Fernsehen","regional","private","unknown",true,"SHf"],
   ["🇩🇪","tv","123.live","shopping","private","free",true,"1-2-3.tv"],
+  ["🇩🇪","tv","Discovery Channel","doku","private","pay",true],
+  ["🇦🇹","radio","ENERGY Österreich","musik","private","free",true,"Energy"],
   ["🇩🇪","tv","Universal TV","film-serien","private","pay",true],
   ["🇩🇪","tv","Rhein-Neckar Fernsehen","regional","private","unknown",true,"RNF"],
   ["🇩🇪","tv","Animal Planet","doku","private","pay",true],
