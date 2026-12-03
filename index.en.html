@@ -76,14 +76,19 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   box-sizing: border-box;
   min-width: 0;
   padding: clamp(1rem, 2.5vw, 1.65rem);
-  border: 1px solid light-dark(#9eafd8, #7890bc);
-  border-inline-start: .3rem solid light-dark(#344ea8, #9fb6ff);
-  border-radius: 1rem;
-  background: light-dark(#f5f8ff, #253451);
-  box-shadow: 0 .35rem .9rem #172a6518;
+  border: 2px solid transparent;
+  border-radius: 1.1rem;
+  background:
+    linear-gradient(135deg, light-dark(#effaff, #172b4d), light-dark(#f5eeff, #30224d) 56%, light-dark(#fff0e3, #47304a)) padding-box,
+    linear-gradient(135deg, #24bce6, #6558ec 42%, #c24cc3 72%, #ff9a54) border-box;
+  box-shadow: 0 .45rem 1.2rem #4c47a825;
 }
-.hero-title-card h1 { font-size: clamp(2.35rem, 6vw, 3.65rem); letter-spacing: -.035em; }
-.hero-title-card p { color: light-dark(#344667, #dce6ff); font-weight: 550; }
+.hero-title-card h1 {
+  font-size: clamp(2.35rem, 6vw, 3.65rem);
+  letter-spacing: -.035em;
+  color: light-dark(#242356, #f8f4ff);
+}
+.hero-title-card p { color: light-dark(#473b73, #e1d9ff); font-weight: 550; }
 @media (max-width: 40rem) { .hero-title-card { width: 100%; } }
 .group-images { --accent: #427666; --tint: light-dark(#e4f2eb, #283c34); }
 .group-icons { --accent: #6a57a4; --tint: light-dark(#eee9fa, #362e50); }
