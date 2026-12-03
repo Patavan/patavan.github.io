@@ -95,10 +95,15 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
 .family-stores .store-link:hover { border-color: currentColor; text-decoration: underline; }
 .family-stores .store-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .windows-family { background: light-dark(#edf5fa, #263748); }
-.windows-empty { margin: 0; }
+.windows-platform { --tile: light-dark(#e1eef7, #304b64); --accent: light-dark(#426f91, #a5cdeb); }
+.catalog-jump { display:flex; flex-wrap:wrap; gap:.75rem; margin-block:1rem; }
+.catalog-jump label { display:grid; gap:.35rem; flex:1 1 13rem; min-width:0; font-weight:650; }
+.catalog-jump select { width:100%; min-width:0; min-height:2.75rem; padding:.45rem .7rem; font:inherit; color:inherit; border:1px solid #8797bc; border-radius:.65rem; background:light-dark(#edf2fc,#303d68); }
+.platform, .platform li a, .windows-family { scroll-margin-block-start:1rem; }
+.platform li a:target { outline:2px solid currentColor; outline-offset:2px; }
 </style>
 <script src="/apps.js?icons=4" defer></script>
-<script src="/site-footer.js?v=footer-aligned" defer></script>
+<script src="/site-footer.js?v=catalog-jumps" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -109,6 +114,15 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
 <nav class="page-nav" aria-label="Seitennavigation"><a href="/">← Zur Startseite</a></nav>
 <main>
 <h1>Alle Apps</h1>
+<div class="catalog-jump">
+  <label>Programme<select id="jump-program" disabled><option value="">Programm auswählen</option></select></label>
+  <label>Systeme<select id="jump-system">
+    <option value="">System auswählen</option>
+    <option value="system-mac" disabled>Mac</option><option value="system-ipad" disabled>iPad</option><option value="system-iphone" disabled>iPhone</option>
+    <option value="system-android-phone" disabled>Android-Smartphones</option><option value="system-android-tablet" disabled>Android-Tablets</option>
+    <option value="system-windows">Windows</option>
+  </select></label>
+</div>
 <p id="catalog-status" role="status">App-Katalog wird geladen …</p>
 <section class="catalog-family apple-family" aria-labelledby="apple-heading">
 <div class="family-heading">
@@ -133,14 +147,17 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
 </div>
 <div id="android-apps"></div>
 </section>
-<section class="catalog-family windows-family" aria-labelledby="windows-heading">
+<section class="catalog-family windows-family" id="system-windows" tabindex="-1" aria-labelledby="windows-heading">
 <div class="family-heading">
   <h2 id="windows-heading">Windows</h2>
   <div class="family-stores">
   <a class="store-link" href="https://apps.microsoft.com/">Microsoft Store</a>
 </div>
 </div>
-<p class="windows-empty">Derzeit keine Apps im Katalog.</p>
+<section class="platform windows-platform" aria-labelledby="windows-pcs-heading">
+  <h3 id="windows-pcs-heading">Windows-PCs</h3>
+  <p>Derzeit keine Apps im Katalog.</p>
+</section>
 </section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/">← Zur Startseite</a></nav>
@@ -152,5 +169,42 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
   <a class="site-feedback" aria-label="Feedback per E-Mail" href="mailto:moapps-support@proton.me?subject=Feedback%20zur%20MO-Apps-Website%20%C2%B7%20Alle%20Apps%20%C2%B7%20MO%20Apps">Feedback</a>
   </div>
 </footer>
+<script>
+(() => {
+  const programs = document.querySelector("#jump-program");
+  const systems = document.querySelector("#jump-system");
+  const platforms = ["mac", "ipad", "iphone", "android-phone", "android-tablet"];
+  const jump = event => {
+    const target = document.getElementById(event.currentTarget.value);
+    if (!target) return;
+    history.replaceState(null, "", "#" + target.id);
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+  };
+  programs.addEventListener("change", jump);
+  systems.addEventListener("change", jump);
+  document.addEventListener("mo-app-catalog-rendered", () => {
+    document.querySelectorAll("#apple-apps .platform, #android-apps .platform").forEach((group, index) => {
+      const platform = platforms[index];
+      if (!platform) return;
+      group.id = "system-" + platform;
+      group.tabIndex = -1;
+      const appLinks = group.querySelectorAll("li a");
+      if (!appLinks.length) return;
+      const options = document.createElement("optgroup");
+      options.label = group.querySelector("h3").textContent;
+      appLinks.forEach((link, index) => {
+        link.id = group.id + "-app-" + (index + 1);
+        options.append(new Option(link.textContent.trim(), link.id));
+      });
+      programs.append(options);
+    });
+    programs.disabled = programs.options.length === 1;
+    systems.querySelectorAll("option[value]").forEach(option => {
+      if (option.value) option.disabled = !document.getElementById(option.value);
+    });
+  }, {once:true});
+})();
+</script>
 </body>
 </html>

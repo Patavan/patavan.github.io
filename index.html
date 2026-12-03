@@ -252,6 +252,18 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .link-group a[href*="holfuy.com"] { --card-icon-color: #28709e; }
 .link-group a[href*="austrocontrol.at"] { --card-icon-color: #c3323e; }
 .group-store a[href*="play.google.com"]::before { background: linear-gradient(140deg, #008dd2 20%, #13885e 46%, #f0ad00 62%, #e63840 82%); }
+
+.group-development { --accent: light-dark(#4e60a1, #a9b8ff); --tint: light-dark(#edf0ff, #2c3555); }
+.group-development li {
+  padding: .85rem;
+  border: 1px solid light-dark(#afbee6, #6778aa);
+  border-radius: .75rem;
+  background: var(--tint);
+  text-align: center;
+}
+.group-development h3 { margin: .25rem 0; font-size: 1rem; }
+.group-development p { margin: 0; font-size: .9rem; }
+.group-development .development-icon { color: var(--accent); font-size: 1.35rem; line-height: 1.25; }
 </style>
 <script src="/site-footer.js?v=footer-aligned" defer></script>
 </head>
@@ -288,6 +300,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <a href="#quellen">Quellen</a>
       <a href="#links">Links</a>
       <a href="#social-media">Social Media</a>
+      <a href="#app-entwicklung">App-Entwicklung</a>
     </nav>
   </details>
   <a href="/bilder.html#patavan"><img class="patavan-banner" src="/patavan-vorschau.png" alt="Patavan" width="640" height="360"></a>
@@ -326,6 +339,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="/support.html">App-Support / App support</a></li>
     <li><a href="/kaeufe.html">Käufe und Abonnements / Purchases and subscriptions</a></li>
     <li><a href="/barrierefreiheit.html">Barrierefreiheit / Accessibility</a></li>
+      <li><a href="/einfuehrung.html">Einführung</a></li>
+    <li><a href="/benutzerhandbuch.html">Benutzerhandbuch</a></li>
+    <li><a href="/glossar.html">Glossar</a></li>
   </ul>
   </section>
   <section class="link-group group-legal" id="rechtliches" tabindex="-1">
@@ -404,6 +420,14 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <li><a href="https://www.producthunt.com/@michael_orend">Product Hunt</a></li>
       <li><a href="https://www.youtube.com/@MOAppsOfficial">YouTube · @MOAppsOfficial</a></li>
       <li><a href="https://www.mixcloud.com/Michael_Orend/">Mixcloud</a></li>
+    </ul>
+  </section>
+  <section class="link-group group-development" id="app-entwicklung" tabindex="-1" aria-labelledby="entwicklung-heading">
+    <h2 id="entwicklung-heading">App-Entwicklung</h2>
+    <ul>
+      <li><span class="development-icon" aria-hidden="true">↻</span><h3>Versionen</h3><p>Website-Version 1.3.215</p></li>
+      <li><span class="development-icon" aria-hidden="true">◇</span><h3>Zukunftsplanung</h3><p>Geplante Funktionen werden hier ergänzt.</p></li>
+      <li><span class="development-icon" aria-hidden="true">✓</span><h3>Aktueller Funktionsumfang</h3><p><a href="/apps.html">Zur App-Übersicht</a></p></li>
     </ul>
   </section>
 </main>

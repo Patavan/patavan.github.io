@@ -215,20 +215,26 @@
 [dir="rtl"] .site-ideas { direction: rtl; }
 .site-footer:has(.site-footer-actions) {
   align-items: stretch;
-  justify-content: center;
+  justify-content: space-between;
   gap: .55rem;
 }
 .site-footer > span {
-  flex: 1 1 max-content;
+  flex: 1 1 0;
   min-width: 0;
   align-content: center;
   font-size: .86rem;
   line-height: 1.4;
 }
-.site-footer-actions { align-items: stretch; justify-content: center; margin: 0; }
+.site-footer-actions { flex: 0 0 auto; align-items: stretch; justify-content: center; margin: 0; }
 .site-footer-actions :is(.site-ideas, .site-feedback, summary) {
   box-sizing: border-box;
   min-height: 2.85rem;
   height: 100%;
   align-items: center;
+}
+
+@media (max-width: 59rem) {
+  .site-footer:has(.site-footer-actions) { justify-content: center; }
+  .site-footer:has(.site-footer-actions) > span { flex-basis: 100%; text-align: center; }
+  .site-footer-actions { flex-basis: auto; max-width: 100%; }
 }
