@@ -36,7 +36,7 @@ function refresh() {
       let listMatches = 0;
       for (const row of rows) {
         const visible = (!selectedMedia || selectedMedia === list.dataset.media)
-          && normalize(row.dataset.name).includes(query)
+          && normalize([row.dataset.name, row.dataset.aliases ?? ""].join(" ")).includes(query)
           && (!type.value || type.value === row.dataset.kind)
           && (!category?.value || category.value === row.dataset.category)
           && (row.dataset.category !== "erwachsene" || category?.value === "erwachsene")

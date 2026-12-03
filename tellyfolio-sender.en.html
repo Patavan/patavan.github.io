@@ -34,7 +34,7 @@ h2 { margin-top: 1.65rem; }
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
 <link rel="stylesheet" href="/telly-station-filters.css?v=categories">
-<script src="/telly-station-filters.js?v=media-taxonomy" defer></script>
+<script src="/telly-station-filters.js?v=sendernamen" defer></script>
 <script src="/directory-times.js" defer></script>
 </head>
 <body>
@@ -46,7 +46,7 @@ h2 { margin-top: 1.65rem; }
 <nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <main>
 <h1 class="telly-title"><img src="/tellyfolio-source-icon.png" alt="" width="36" height="36"><span>TellyFolio – Programme sources</span></h1>
-<p class="directory-times">Data as of <strong><time datetime="2026-12-03T22:29:26+01:00">03.12.2026, 22:29</time></strong><br>Last updated <strong><time data-directory-check="tellyfolio">Awaiting first check</time></strong></p>
+<p class="directory-times">Data as of <strong><time datetime="2026-12-03T22:30:50+01:00">03.12.2026, 22:30</time></strong><br>Last updated <strong><time data-directory-check="tellyfolio">Awaiting first check</time></strong></p>
 <nav class="station-media-nav" aria-label="Browse by category"><a href="tellyfolio-sender.en.html" data-station-media="">All</a><a href="?bereich=fernsehen" data-station-media="fernsehen">TV</a><a href="?bereich=radio" data-station-media="radio">Radio</a><a href="?bereich=mediatheken" data-station-media="mediatheken">Media libraries</a></nav>
 <form class="station-filters" hidden>
 <label>Search stations<input type="search" placeholder="e.g. ZDF"></label>
@@ -484,6 +484,7 @@ h2 { margin-top: 1.65rem; }
       <li data-name="RTL Austria" data-category="allgemein" data-active="1" data-kind="private" data-access="unknown"><div><strong>RTL Austria</strong></div><span class="active">✓ Station listed</span></li>
       <li data-name="VOX Austria" data-category="allgemein" data-active="1" data-kind="private" data-access="unknown"><div><strong>VOX Austria</strong></div><span class="active">✓ Station listed</span></li>
       <li data-name="CANAL+ Action" data-category="film-serien" data-active="1" data-kind="private" data-access="pay"><div><strong>CANAL+ Action</strong></div><span class="active">✓ Station listed</span></li>
+      <li data-name="Comedy Central Austria" data-category="allgemein" data-active="1" data-kind="private" data-access="unknown"><div><strong>Comedy Central Austria</strong></div><span class="active">✓ Station listed</span></li>
 </ul>
 </details>
     </div>
@@ -567,17 +568,20 @@ h2 { margin-top: 1.65rem; }
       <li data-name="Tele Top" data-category="regional" data-active="1" data-kind="private" data-access="unknown"><div><strong>Tele Top</strong></div><span class="active">✓ Station listed</span></li>
       <li data-name="TV Südostschweiz" data-category="regional" data-active="1" data-kind="private" data-access="unknown"><div><strong>TV Südostschweiz</strong></div><span class="active">✓ Station listed</span></li>
       <li data-name="3+" data-category="allgemein" data-active="1" data-kind="private" data-access="free"><div><strong>3+</strong></div><span class="active">✓ Station listed</span></li>
-      <li data-name="3+ Movies" data-category="film-serien" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Movies</strong></div><span class="active">✓ Station listed</span></li>
-      <li data-name="3+ Series" data-category="film-serien" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Series</strong></div><span class="active">✓ Station listed</span></li>
-      <li data-name="3+ Crime" data-category="film-serien" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Crime</strong></div><span class="active">✓ Station listed</span></li>
-      <li data-name="3+ Emotion" data-category="film-serien" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Emotion</strong></div><span class="active">✓ Station listed</span></li>
-      <li data-name="3+ Adrenalin" data-category="sport" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Adrenalin</strong></div><span class="active">✓ Station listed</span></li>
-      <li data-name="3+ Focus" data-category="doku" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Focus</strong></div><span class="active">✓ Station listed</span></li>
-      <li data-name="3+ Family" data-category="kinder" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Family</strong></div><span class="active">✓ Station listed</span></li>
+      <li data-name="3+ Movies" data-aliases="4+" data-category="film-serien" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Movies</strong></div><span class="active">✓ Station listed</span></li>
+      <li data-name="3+ Series" data-aliases="5+" data-category="film-serien" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Series</strong></div><span class="active">✓ Station listed</span></li>
+      <li data-name="3+ Crime" data-aliases="6+" data-category="film-serien" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Crime</strong></div><span class="active">✓ Station listed</span></li>
+      <li data-name="3+ Emotion" data-aliases="TV25" data-category="film-serien" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Emotion</strong></div><span class="active">✓ Station listed</span></li>
+      <li data-name="3+ Adrenalin" data-aliases="TV24" data-category="sport" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Adrenalin</strong></div><span class="active">✓ Station listed</span></li>
+      <li data-name="3+ Focus" data-aliases="S1" data-category="doku" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Focus</strong></div><span class="active">✓ Station listed</span></li>
+      <li data-name="3+ Family" data-aliases="7+ Nickelodeon" data-category="kinder" data-active="1" data-kind="private" data-access="free"><div><strong>3+ Family</strong></div><span class="active">✓ Station listed</span></li>
       <li data-name="RTL Schweiz" data-category="allgemein" data-active="1" data-kind="private" data-access="unknown"><div><strong>RTL Schweiz</strong></div><span class="active">✓ Station listed</span></li>
       <li data-name="VOX Schweiz" data-category="allgemein" data-active="1" data-kind="private" data-access="unknown"><div><strong>VOX Schweiz</strong></div><span class="active">✓ Station listed</span></li>
       <li data-name="RTLZWEI Schweiz" data-category="allgemein" data-active="1" data-kind="private" data-access="unknown"><div><strong>RTLZWEI Schweiz</strong></div><span class="active">✓ Station listed</span></li>
       <li data-name="SUPER RTL Schweiz" data-category="allgemein" data-active="1" data-kind="private" data-access="unknown"><div><strong>SUPER RTL Schweiz</strong></div><span class="active">✓ Station listed</span></li>
+      <li data-name="ProSieben Schweiz" data-category="allgemein" data-active="1" data-kind="private" data-access="unknown"><div><strong>ProSieben Schweiz</strong></div><span class="active">✓ Station listed</span></li>
+      <li data-name="Puls 8" data-category="allgemein" data-active="1" data-kind="private" data-access="unknown"><div><strong>Puls 8</strong></div><span class="active">✓ Station listed</span></li>
+      <li data-name="SWISS1" data-category="allgemein" data-active="1" data-kind="private" data-access="unknown"><div><strong>SWISS1</strong></div><span class="active">✓ Station listed</span></li>
 </ul>
 </details>
     </div>
