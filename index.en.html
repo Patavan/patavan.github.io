@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MO Apps · MO Apps</title>
+<link rel="stylesheet" href="/site-header.css?v=language-1">
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; background: light-dark(#f4f6fb, #141722); color: light-dark(#172038, #edf1ff); font: 1rem/1.6 system-ui, sans-serif; }
+.wrap { width: min(64rem, calc(100% - 2rem)); margin: 1.5rem auto 3rem; }
+.hero { padding: clamp(1.25rem, 5vw, 3rem); background: light-dark(#e4ecff, #253451); border-radius: 1.25rem; }
+h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.1; }
+.hero { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; flex-wrap:wrap; }
+.hero p { margin:.65rem 0 0; }
+.link-group { margin-top: 1.25rem; padding: 1rem; border: 1px solid light-dark(#cbd4e4, #414b65); border-radius: 1rem; }
+.link-group ul { margin: 0; }
+h2 { margin: 0 0 .75rem; font-size: 1.35rem; }
+ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+li { display: flex; }
+li a { display: grid; place-content: center; flex: 1; min-height: 4.5rem; padding: .75rem 1rem; text-align: center; font-size: 1.12rem; background: light-dark(white, #202536); border: 1px solid light-dark(#dce2ef, #414b65); border-radius: .65rem; color: inherit; text-decoration: none; font-weight: 600; }
+@media (max-width: 40rem) { ul { grid-template-columns: 1fr; gap: .6rem; } li a { min-height: 2.75rem; } }
+li a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.group-store { --accent: #18877d; --tint: light-dark(#dff3ef, #203e3b); }
+.group-help { --accent: #a36722; --tint: light-dark(#fff0db, #483720); }
+.group-legal { --accent: #7751aa; --tint: light-dark(#f1e7fc, #3d2c50); }
+.group-ideas { --accent: #a94d6b; --tint: light-dark(#fde6ec, #492d39); }
+.group-music { --accent: #357b52; --tint: light-dark(#e5f4e8, #264233); }
+.group-ads { --accent: #b45b32; --tint: light-dark(#ffe9dc, #4a3228); }
+.group-links { --accent: #347ca3; --tint: light-dark(#e2f2fa, #253d4d); }
+.link-group {
+  border-inline-start: .3rem solid var(--accent);
+  background: color-mix(in srgb, var(--tint) 48%, transparent);
+}
+.link-group li a { background: var(--tint); }
+.link-group li a:hover { border-color: var(--accent); }
+.link-group li:only-child { grid-column: 1 / -1; }
+@media (min-width: 40.001rem) {
+  .link-group ul:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.hero { background: linear-gradient(115deg, light-dark(#e0e9ff, #253451), light-dark(#e3f5ef, #23413d)); }
+.hero-apps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  width: min(100%, 24rem);
+  min-height: 7rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid light-dark(#344ea8, #859bff);
+  border-radius: 1.15rem;
+  background: linear-gradient(120deg, #293e87, #394fb0);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 .45rem 1.2rem #172a6540;
+}
+.hero-apps strong { display: block; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+.hero-apps small { display: block; margin-top: .35rem; font-size: .93rem; }
+.hero-apps .arrow { font-size: 1.65rem; }
+.hero-apps:hover strong { text-decoration: underline; }
+.hero-apps:focus-visible { outline-color: light-dark(#293e87, #b4c3ff); }
+@media (max-width: 40rem) { .hero-apps { width: 100%; } }
+.group-values { --accent: #a26d37; --tint: light-dark(#fff0db, #483720); }
+</style>
+<script src="/site-footer.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-header">
+  <a href="/index.en.html" aria-label="MO Apps home"><img src="/template-logo.png" alt="Template" width="72" height="72"></a>
+  <a class="partner-logo" href="/aufsmaulwurf.en.html"><img src="/aufsmaulwurf-logo.png" alt="AufsMaulWurf – Sound and beats" width="50" height="72"></a>
+  <a href="/index.en.html" aria-label="MO Apps home"><img src="/mo-apps-logo.png" alt="MO Apps" width="72" height="72"></a>
+</header>
+<main>
+<section class="hero">
+  <div>
+  <h1>MO Apps</h1>
+  <p>Apps by Michael Orend</p>
+  </div>
+  <a class="hero-apps" href="/apps.en.html">
+    <span><strong>All apps</strong><small>Browse by platform</small></span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+</section>
+<nav aria-label="Apps, stores and information">
+  <section class="link-group group-store">
+  <h2>Store</h2>
+  <ul>
+    <li><a href="https://apps.apple.com/de/developer/michael-orend/id1862457810">MO Apps on the Apple App Store</a></li>
+    <li><a href="https://play.google.com/store/apps?hl=de">Google Play Store for Android</a></li>
+  </ul>
+  </section>
+  <section class="link-group group-help">
+  <h2>Help</h2>
+  <ul>
+    <li><a href="/support.en.html">App support</a></li>
+    <li><a href="/kaeufe.en.html">Purchases and subscriptions</a></li>
+    <li><a href="/barrierefreiheit.en.html">Accessibility</a></li>
+  </ul>
+  </section>
+  <section class="link-group group-legal">
+  <h2>Legal information</h2>
+  <ul>
+    <li><a href="/agb.en.html">Terms and conditions</a></li>
+    <li><a href="/datenschutz.en.html">Privacy policy</a></li>
+    <li><a href="/impressum.en.html">Legal notice</a></li>
+  </ul>
+  </section>
+  <section class="link-group group-ideas">
+  <h2>Ideas, vouchers and product tests</h2>
+  <ul>
+    <li><a href="/appwish-teilnahmebedingungen.en.html">Participation terms</a></li>
+  </ul>
+  </section>
+  <section class="link-group group-values">
+  <h2>Our values</h2>
+  <ul>
+    <li><a href="/ideenpruefung.en.html">Human dignity and responsibility</a></li>
+  </ul>
+  </section>
+  <section class="link-group group-music">
+  <h2>Music partner</h2>
+  <ul>
+    <li><a href="/aufsmaulwurf.en.html">AufsMaulWurf – Sound and beats</a></li>
+  </ul>
+  </section>
+  <section class="link-group group-ads">
+  <h2>Advertising partners</h2>
+  <ul>
+    <li><a href="/werbung.en.html">Advertising in MO Apps</a></li>
+  </ul>
+  </section>
+  <section class="link-group group-links">
+  <h2>Links</h2>
+  <ul>
+    <li><a href="https://github.com/Patavan">GitHub</a></li>
+    <li><a href="https://admob.google.com/intl/de/home/">Google AdMob</a></li>
+    <li><a href="https://developers.cloudflare.com/turnstile/">Cloudflare Turnstile – Security check</a></li>
+  </ul>
+  <p>The respective providers are responsible for the content and availability of external websites. MO Apps makes no guarantees about these websites. Statutory rights remain unaffected.</p>
+  </section>
+</nav>
+</main>
+<footer class="site-footer">
+  <span>© 2025–<span data-copyright-year>2026</span> MO Apps · Designed and Developed by Michael Orend · Version 1.3.215</span>
+  <details class="site-language"><summary><span aria-hidden="true">🇬🇧</span> English</summary><div class="language-options"><a href="/" lang="de"><span class="flag flag-de" aria-hidden="true"></span> Deutsch</a><a href="/index.en.html" lang="en"><span aria-hidden="true">🇬🇧</span> English</a></div></details>
+  <a class="site-feedback" aria-label="Feedback by email" href="mailto:moapps-support@proton.me?subject=Website%20feedback">Feedback</a>
+</footer>
+
+</div>
+</body>
+</html>

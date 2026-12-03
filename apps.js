@@ -1,3 +1,4 @@
+const english = document.documentElement.lang === "en";
 const source = "https://raw.githubusercontent.com/Patavan/appwish/main/Ideenplattform.json";
 const status = document.getElementById("catalog-status");
 
@@ -17,7 +18,7 @@ function renderGroup(parent, title, apps) {
   group.append(heading);
   if (!apps.length) {
     const empty = document.createElement("p");
-    empty.textContent = "Derzeit keine Apps im Katalog.";
+    empty.textContent = (english ? "No apps currently listed." : "Derzeit keine Apps im Katalog.");
     group.append(empty);
   } else {
     const list = document.createElement("ul");
@@ -71,9 +72,9 @@ async function loadCatalog() {
   } catch {
     try {
       records = await getApps("/app-katalog.json");
-      status.textContent = "Gespeicherter Katalog. Die aktuelle Liste ist gerade nicht erreichbar.";
+      status.textContent = (english ? "Showing the saved catalog. The current list is unavailable." : "Gespeicherter Katalog. Die aktuelle Liste ist gerade nicht erreichbar.");
     } catch {
-      status.textContent = "Der App-Katalog konnte gerade nicht geladen werden.";
+      status.textContent = (english ? "The app catalog could not be loaded." : "Der App-Katalog konnte gerade nicht geladen werden.");
       return;
     }
   }
@@ -106,8 +107,8 @@ async function loadCatalog() {
   }
   const android = apps.filter(app => app.url.hostname === "play.google.com");
   const androidParent = document.getElementById("android-apps");
-  renderGroup(androidParent, "Android-Smartphones", android.filter(app => app.platforms.includes("android") || app.platforms.includes("android phone")));
-  renderGroup(androidParent, "Android-Tablets", android.filter(app => app.platforms.includes("android tablet")));
+  renderGroup(androidParent, (english ? "Android phones" : "Android-Smartphones"), android.filter(app => app.platforms.includes("android") || app.platforms.includes("android phone")));
+  renderGroup(androidParent, (english ? "Android tablets" : "Android-Tablets"), android.filter(app => app.platforms.includes("android tablet")));
 }
 
 loadCatalog();
