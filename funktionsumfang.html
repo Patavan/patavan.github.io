@@ -9,6 +9,26 @@
 <link rel="stylesheet" href="/site-header.css?v=feedback-contrast">
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
+<style>
+.dev-history { list-style: none; padding: 0; display: grid; gap: .65rem; }
+.dev-history li { padding: .65rem .85rem; border-radius: .7rem; background: light-dark(#edf6fd,#25374b); }
+.dev-history li[hidden] { display: none; }
+.dev-history strong { display: block; font-size: .86rem; }
+.dev-search { display: grid; gap: .35rem; }
+.dev-search input { font: inherit; color: inherit; background: Canvas; border: 1px solid #8797b5; border-radius: .55rem; padding: .45rem .7rem; }
+.dev-roadmap { margin-block: 1.15rem; }
+.dev-roadmap h2, .dev-scope h2 { margin: 0 0 .4rem; font-size: 1rem; }
+.dev-roadmap ul { padding: .25rem .8rem; margin: 0; list-style: none; border-radius: .75rem; background: var(--roadmap-tint); }
+.dev-roadmap li { padding: .65rem 0; }
+.dev-roadmap li + li { border-top: 1px solid light-dark(#cbd4e4,#54627a); }
+.dev-roadmap p, .dev-scope p { margin: 0; }
+.dev-roadmap:nth-of-type(1) { --roadmap-tint: light-dark(#edf6fd,#25374b); }
+.dev-roadmap:nth-of-type(2) { --roadmap-tint: light-dark(#f2effe,#362e4c); }
+.dev-roadmap:nth-of-type(3) { --roadmap-tint: light-dark(#fff3e8,#433428); }
+.dev-scope { margin-block: .9rem; }
+.dev-scope h2 { color: light-dark(#245593,#acd0ff); }
+.dev-scope p { background: light-dark(#f0f3f8,#273345); padding: .65rem .85rem; border-radius: .7rem; }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -18,12 +38,11 @@
 </header>
 <nav class="page-nav" aria-label="Seitennavigation"><a href="/">← Zur Startseite</a></nav>
 <main>
-<h1>Aktueller Funktionsumfang</h1>
-<p>Der Funktionsumfang hängt von der jeweiligen App und Edition ab. Die jeweilige Store-Beschreibung nennt die verfügbaren Funktionen und unterstützten Geräte.</p>
+<h1>Aktueller Funktionsumfang</h1><section class="dev-scope"><h2><span aria-hidden="true">◈</span> App-Katalog</h2><p>Apps nach Mac, iPad, iPhone, Android und Windows anzeigen. Per Schnellauswahl zu einem Programm oder System springen.</p></section><section class="dev-scope"><h2><span aria-hidden="true">▤</span> Hilfe</h2><p>Einführung, Benutzerhandbuch, Glossar, App-Support sowie Informationen zu Käufen und Barrierefreiheit öffnen.</p></section><section class="dev-scope"><h2><span aria-hidden="true">◷</span> App-Entwicklung</h2><p>Website-Änderungen nach Version und Build durchsuchen und den Bereich für geplante Funktionen aufrufen.</p></section><section class="dev-scope"><h2><span aria-hidden="true">♧</span> Quellen und Medien</h2><p>Öffentliche Wetter- und Flugquellen sowie die Bilder- und Logo-Galerien aufrufen.</p></section><section class="dev-scope"><h2><span aria-hidden="true">◎</span> Sprache und Kontakt</h2><p>In der Fußzeile die Sprache wählen, Feedback geben oder eine Idee per E-Mail einreichen.</p></section><section class="dev-scope"><h2><span aria-hidden="true">§</span> Rechtliche Informationen</h2><p>Impressum, Datenschutz, AGB, Markenrechte und Teilnahmebedingungen lesen.</p></section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/">← Zur Startseite</a></nav>
 <footer class="site-footer">
-  <span>© 2025–<span data-copyright-year>2026</span> MO Apps · Designed and Developed by Michael Orend · Version 1.2.0 · Build 139</span>
+  <span>© 2025–<span data-copyright-year>2026</span> MO Apps · Designed and Developed by Michael Orend · Version 1.2.0 · Build 140</span>
   <div class="site-footer-actions">
     <a class="site-ideas" href="mailto:moapps-support@proton.me?subject=App-Idee"><strong>Ideen einreichen</strong></a>
   <details class="site-language"><summary><span class="flag flag-de" aria-hidden="true"></span> Deutsch</summary><div class="language-options"><div class="language-group"><p>Europa</p><a href="/funktionsumfang.html" lang="de"><span class="flag flag-de" aria-hidden="true"></span> Deutsch</a><a href="/funktionsumfang.en.html" lang="en"><span aria-hidden="true">🇬🇧</span> English</a><a href="/funktionsumfang.html?lang=de-BE" lang="de-BE">🇧🇪 Deutsch (Belgien)</a><a href="/funktionsumfang.en.html?lang=it" lang="it">🇮🇹 Italiano</a><a href="/funktionsumfang.en.html?lang=es" lang="es">🇪🇸 Español</a><a href="/funktionsumfang.en.html?lang=pt" lang="pt">🇵🇹 Português</a><a href="/funktionsumfang.en.html?lang=fr" lang="fr">🇫🇷 Français</a><a href="/funktionsumfang.en.html?lang=fr-BE" lang="fr-BE">🇧🇪 Français (Belgique)</a><a href="/funktionsumfang.en.html?lang=el" lang="el">🇬🇷 Ελληνικά</a><a href="/funktionsumfang.en.html?lang=nl" lang="nl">🇳🇱 Nederlands</a><a href="/funktionsumfang.en.html?lang=nl-BE" lang="nl-BE">🇧🇪 Nederlands (België)</a><a href="/funktionsumfang.en.html?lang=no" lang="no">🇳🇴 Norsk</a><a href="/funktionsumfang.en.html?lang=ru" lang="ru">🇷🇺 Русский</a></div><div class="language-group"><p>Asien</p><a href="/funktionsumfang.en.html?lang=zh-CN" lang="zh-CN">🇨🇳 简体中文</a><a href="/funktionsumfang.en.html?lang=ja" lang="ja">🇯🇵 日本語</a><a href="/funktionsumfang.en.html?lang=he" lang="he" dir="rtl">🇮🇱 עברית</a></div><div class="language-group"><p>Afrika</p><a href="/funktionsumfang.en.html?lang=ar" lang="ar">العربية</a></div><div class="language-group"><p>Nordamerika</p><a href="/funktionsumfang.en.html?lang=en-US" lang="en-US">🇺🇸 English (US)</a></div></div></details>
