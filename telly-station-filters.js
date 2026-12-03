@@ -60,6 +60,45 @@ function refresh() {
   empty.hidden = matches !== 0;
 }
 
+// Reviewed catalogue additions for the two public directory pages.
+const reviewedDirectoryEntries = [
+  ["🇩🇪", "radio", "BR24live", "nachrichten", "public", "free", false],
+  ["🇩🇪", "radio", "PULS", "musik", "public", "free", false],
+  ["🇩🇪", "radio", "BR Schlager", "musik", "public", "free", false],
+  ["🇩🇪", "radio", "MDR Klassik", "musik", "public", "free", false],
+  ["🇩🇪", "radio", "DASDING vom hr", "kinder", "public", "free", true, "YOU FM"],
+  ["🇩🇪", "radio", "DASDING vom SR", "kinder", "public", "free", true, "UnserDing"],
+  ["🇩🇪", "radio", "Antenne Bayern", "musik", "private", "free", true],
+  ["🇩🇪", "radio", "Schlager Radio", "musik", "private", "free", true],
+  ["🇩🇪", "radio", "ffn", "regional", "private", "free", true],
+  ["🇩🇪", "radio", "FluxFM", "musik", "private", "free", true],
+  ["🇦🇹", "tv", "Kurier TV", "regional", "private", "unknown", true],
+  ["🇦🇹", "tv", "DORFTV", "regional", "private", "free", true],
+  ["🇦🇹", "library", "DORFTV Sendungsarchiv", "regional", "private", "free", true],
+  ["🇨🇭", "radio", "Radio 3FACH", "regional", "private", "free", true],
+];
+
+const verifiedDirectoryEnglish = document.documentElement.lang.startsWith("en");
+for (const [flag, medium, name, categoryKey, kind, access, active, aliases] of reviewedDirectoryEntries) {
+  if (medium === "library" && !location.pathname.split("/").pop().startsWith("telly-daten")) continue;
+  const country = countries.find((section) => section.querySelector("summary")?.textContent.includes(flag));
+  const list = country?.querySelector('.channel-status[data-media="' + medium + '"]');
+  if (!list || Array.from(list.children).some((entry) => normalize(entry.dataset.name) === normalize(name))) continue;
+  const row = document.createElement("li");
+  Object.assign(row.dataset, { name, category: categoryKey, kind, access, active: active ? "1" : "0", aliases: aliases ?? "" });
+  const title = document.createElement("strong");
+  title.textContent = name;
+  const status = document.createElement("span");
+  status.className = active ? "active" : "inactive";
+  status.textContent = active
+    ? (medium === "library" ? (verifiedDirectoryEnglish ? "✓ With the provider" : "✓ Beim Anbieter")
+      : (verifiedDirectoryEnglish ? "✓ Station listed" : "✓ Sender gelistet"))
+    : (verifiedDirectoryEnglish ? "— Discontinued as a station" : "— Als Sender eingestellt");
+  row.append(title, status);
+  list.append(row);
+}
+refresh();
+
 function updateMedia() {
   const section = new URLSearchParams(location.search).get("bereich");
   selectedMedia = mediaTypes.get(section) || "";
