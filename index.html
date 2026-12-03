@@ -229,6 +229,32 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-social a[href*="producthunt.com"]::before { background: light-dark(#da552f, #ff8768); }
 .group-social a[href*="youtube.com"]::before { background: light-dark(#ff0033, #ff5674); }
 .group-social a[href*="mixcloud.com"]::before { background: light-dark(#5000ff, #ad89ff); }
+
+.link-group li a::before {
+  background: light-dark(var(--card-icon-color, color-mix(in srgb, var(--accent) 84%, #172038)), color-mix(in srgb, var(--card-icon-color, var(--accent)) 40%, #f3f6ff));
+}
+.link-group a[href*="apps.apple.com"] { --card-icon-color: #202631; }
+.link-group a[href*="samsung.com"] { --card-icon-color: #1428a0; }
+.link-group a[href*="appgallery.huawei.com"] { --card-icon-color: #cf0a2c; }
+.link-group a[href*="f-droid.org"] { --card-icon-color: #217caf; }
+.link-group a[href*="altstore.io"] { --card-icon-color: #6555bf; }
+.link-group a[href*="setapp.com"] { --card-icon-color: #574986; }
+.link-group a[href*="apps.microsoft.com"] { --card-icon-color: #0078d4; }
+.link-group a[href*="github.com"] { --card-icon-color: #24292f; }
+.link-group a[href*="admob.google.com"] { --card-icon-color: #e32636; }
+.link-group a[href*="developers.cloudflare.com"] { --card-icon-color: #e66d16; }
+.link-group a[href*="appbrain.com"] { --card-icon-color: #527d2a; }
+.link-group a[href*="login.ubuntu.com"] { --card-icon-color: #d4491d; }
+.link-group a[href*="dwd.de"] { --card-icon-color: #005c9e; }
+.link-group a[href*="open-meteo.com"] { --card-icon-color: #107298; }
+.link-group a[href*="geosphere.at"] { --card-icon-color: #087b70; }
+.link-group a[href*="ecmwf.int"] { --card-icon-color: #006ba6; }
+.link-group a[href*="dhv.de"] { --card-icon-color: #ab362c; }
+.link-group a[href*="meteoschweiz.admin.ch"] { --card-icon-color: #c72c31; }
+.link-group a[href*="rainviewer.com"] { --card-icon-color: #6945a8; }
+.link-group a[href*="holfuy.com"] { --card-icon-color: #28709e; }
+.link-group a[href*="austrocontrol.at"] { --card-icon-color: #c3323e; }
+.group-store a[href*="play.google.com"]::before { background: linear-gradient(140deg, #008dd2 20%, #13885e 46%, #f0ad00 62%, #e63840 82%); }
 </style>
 <script src="/site-footer.js?v=footer-aligned" defer></script>
 </head>
