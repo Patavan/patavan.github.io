@@ -9,6 +9,31 @@
 <link rel="stylesheet" href="/site-header.css?v=feedback-contrast">
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
+
+<style>
+.about-intro { font-size: 1.12rem; }
+.about-block { margin-block: 1.6rem; }
+.about-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
+.about-card {
+  padding: .9rem 1rem;
+  border: 1px solid light-dark(#cbd4e4, #536282);
+  border-radius: .8rem;
+  background: light-dark(#edf2fc, #293650);
+}
+.about-card:nth-child(3n + 2) { background: light-dark(#e8f4ef, #293e37); }
+.about-card:nth-child(3n + 3) { background: light-dark(#f2ebfa, #3c304d); }
+main .about-card h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+main .about-card p { margin: 0; }
+.about-links { display: flex; flex-wrap: wrap; gap: .65rem; }
+.about-links a {
+  display: inline-block;
+  padding: .55rem .85rem;
+  border: 1px solid light-dark(#acbddf, #7182a8);
+  border-radius: .6rem;
+  background: light-dark(#e7eeff, #303f64);
+  font-weight: 650;
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -19,16 +44,24 @@
 <nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <main>
 <h1>About MO Apps</h1>
-<p><strong>MO Apps</strong> is the name under which Michael Orend presents his apps. Apps published on the App Store include Ink-Write for writing in your own handwriting, VorratsDepot for managing household supplies, and ParaWeather for weather information when preparing for flights.</p>
-<section>
-<h2>App development principles</h2>
-<p>Michael Orend puts an emphasis on ease of use, privacy and transparency when developing his apps. Users should be able to understand what data an app needs for its features and which settings they can change.</p>
-</section>
-<ul>
-  <li><a href="/apps.en.html">App catalog</a></li>
-  <li><a href="https://apps.apple.com/de/developer/michael-orend/id1862457810">Michael Orend · App Store</a></li>
-  <li><a href="https://www.youtube.com/@MOAppsOfficial">YouTube · @MOAppsOfficial</a></li>
-</ul>
+<p class="about-intro">Michael Orend develops apps for writing, organising and planning under the name <strong>MO Apps</strong>. Each app brings together tools for a specific task.</p>
+<section class="about-block"><h2>Apps and tools</h2><div class="about-cards">
+<article class="about-card"><h3>Ink-Write</h3><p>Create text in your own handwriting and reuse it in a document.</p></article>
+<article class="about-card"><h3>VorratsDepot</h3><p>Keep track of household supplies and plan your shopping.</p></article>
+<article class="about-card"><h3>ParaWeather</h3><p>View forecasts, wind data and maps for flight preparation.</p></article>
+<article class="about-card"><h3>Own Course</h3><p>Prioritise personal goals, record next steps and track progress.</p></article>
+<article class="about-card"><h3>News Glance</h3><p>Read news from selected RSS feeds.</p></article>
+<article class="about-card"><h3>Reaction Tap Duel</h3><p>Play short reaction games.</p></article>
+</div>
+<p class="about-links"><a href="/apps.en.html">Browse all apps by platform</a><a href="https://apps.apple.com/de/developer/michael-orend/id1862457810">Michael Orend · App Store</a></p></section>
+<section class="about-block"><h2>Development and privacy</h2><p>The aim is to make the apps easy to use from the start. Separate pages cover privacy, accessibility and purchases. Available features and settings depend on the app and edition.</p>
+<p class="about-links"><a href="/support.en.html">App support</a><a href="/datenschutz.en.html">Privacy</a><a href="/barrierefreiheit.en.html">Accessibility</a><a href="/kaeufe.en.html">Purchases and subscriptions</a></p></section>
+<section class="about-block"><h2>Public profiles and references</h2><div class="about-cards">
+<article class="about-card"><h3><a href="https://www.appbrain.com/appstore/dev/michael-orend/1862457810">AppBrain</a></h3><p>An external directory lists selected apps by Michael Orend and displays store information.</p></article>
+<article class="about-card"><h3><a href="https://www.youtube.com/@MOAppsOfficial">YouTube · @MOAppsOfficial</a></h3><p>Michael Orend’s own public channel.</p></article>
+<article class="about-card"><h3><a href="https://www.judo-bingen.de/trainer/">ASV 1898 Bingen</a></h3><p>The club lists Michael Orend on its judo coaching page with first dan rank.</p></article>
+<article class="about-card"><h3><a href="https://www.judobund.de/aktuelles/news/detail/taiso-basiskurs-in-koeln">German Judo Federation</a></h3><p>In March 2025, the federation published his report on a Taiso introductory course in Cologne.</p></article>
+</div></section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <footer class="site-footer">
