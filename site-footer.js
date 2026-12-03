@@ -1,3 +1,68 @@
 for (const year of document.querySelectorAll("[data-copyright-year]")) {
   year.textContent = new Date().getFullYear();
 }
+
+const selectedLocale = new URLSearchParams(location.search).get("lang");
+const supportedLocales = new Set(["zh-CN", "ru", "ar", "it", "es", "pt", "fr", "el", "ja", "nl", "no"]);
+
+async function applyLocale(locale) {
+  const languageCode = locale === "zh-CN" ? locale : locale.split("-")[0];
+  let dictionary = {};
+  if (supportedLocales.has(languageCode)) {
+    const request = await fetch(`/locale-${languageCode}.json`);
+    if (!request.ok) throw new Error("Language unavailable");
+    dictionary = await request.json();
+  }
+  document.documentElement.lang = locale;
+  if (locale === "ar") document.documentElement.dir = "rtl";
+
+  const translateNode = (node) => {
+    const original = node.nodeValue.trim();
+    const translated = dictionary[original];
+    if (typeof translated === "string" && translated) node.nodeValue = node.nodeValue.replace(original, () => translated);
+  };
+
+  function translate(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        return node.parentElement.closest(".app-name, script, style")
+          ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let textNode;
+    while ((textNode = walker.nextNode())) translateNode(textNode);
+    for (const element of [root, ...root.querySelectorAll("[alt], [aria-label]")]) {
+      for (const attribute of ["alt", "aria-label"]) {
+        const value = element.getAttribute(attribute);
+        if (value && dictionary[value]) element.setAttribute(attribute, dictionary[value]);
+      }
+    }
+  }
+
+  for (const section of document.querySelectorAll("title, .site-header, main, .page-nav, .site-feedback")) translate(section);
+  document.addEventListener("mo-app-catalog-rendered", () => {
+    translate(document.getElementById("catalog-status"));
+    translate(document.getElementById("apple-apps"));
+    translate(document.getElementById("android-apps"));
+  });
+
+  for (const link of document.querySelectorAll('a[href]')) {
+    if (link.closest(".site-language")) continue;
+    const url = new URL(link.href);
+    const targetMatches = locale === "de-BE"
+      ? url.pathname === "/" || (url.pathname.endsWith(".html") && !url.pathname.endsWith(".en.html"))
+      : url.pathname.endsWith(".en.html");
+    if (url.origin === location.origin && targetMatches) {
+      url.searchParams.set("lang", locale);
+      link.href = url.href;
+    }
+  }
+  const language = document.querySelector(`.language-options a[lang="${locale}"]`);
+  const summary = document.querySelector(".site-language summary");
+  if (language && summary) summary.textContent = language.textContent;
+}
+
+if (supportedLocales.has(selectedLocale) || ["en-US", "de-BE", "nl-BE", "fr-BE"].includes(selectedLocale)) {
+  applyLocale(selectedLocale).catch(console.error);
+}

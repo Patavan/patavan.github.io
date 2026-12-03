@@ -117,3 +117,6 @@
   overflow-y: auto;
 }
 .language-note { margin: .4rem .65rem .15rem; font-size: .78rem; font-weight: 600; }
+
+[dir="rtl"] .site-header, [dir="rtl"] .site-footer { direction: ltr; }
+[dir="rtl"] .site-language, [dir="rtl"] .site-feedback { direction: rtl; }

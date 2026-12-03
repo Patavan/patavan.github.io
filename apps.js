@@ -75,6 +75,7 @@ async function loadCatalog() {
       status.textContent = (english ? "Showing the saved catalog. The current list is unavailable." : "Gespeicherter Katalog. Die aktuelle Liste ist gerade nicht erreichbar.");
     } catch {
       status.textContent = (english ? "The app catalog could not be loaded." : "Der App-Katalog konnte gerade nicht geladen werden.");
+      document.dispatchEvent(new Event("mo-app-catalog-rendered"));
       return;
     }
   }
@@ -109,6 +110,7 @@ async function loadCatalog() {
   const androidParent = document.getElementById("android-apps");
   renderGroup(androidParent, (english ? "Android phones" : "Android-Smartphones"), android.filter(app => app.platforms.includes("android") || app.platforms.includes("android phone")));
   renderGroup(androidParent, (english ? "Android tablets" : "Android-Tablets"), android.filter(app => app.platforms.includes("android tablet")));
+  document.dispatchEvent(new Event("mo-app-catalog-rendered"));
 }
 
 loadCatalog();
