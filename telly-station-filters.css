@@ -27,8 +27,8 @@
 .station-field.route-app { background: light-dark(#e2f5f6, #244549); border-color: light-dark(#97c7cb, #719ea3); }
 .station-field.route-provider { background: light-dark(#fff0db, #4d3a28); border-color: light-dark(#d9b786, #b48c61); }
 .station-key p { margin: .55rem 0 0; font-size: .85rem; }
-.station-shortcuts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .55rem; }
-.station-shortcuts label { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .65rem; border: 1px solid light-dark(#a6bbea, #758ab7); border-radius: .55rem; background: light-dark(white, #222b40); cursor: pointer; }
+.station-shortcuts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: .4rem; }
+.station-filters .station-shortcuts label { display: flex; align-items: center; gap: .45rem; padding: .35rem .55rem; font-size: .88rem; line-height: 1.3; border: 1px solid light-dark(#a6bbea, #758ab7); border-radius: .55rem; background: light-dark(white, #222b40); cursor: pointer; }
 .station-shortcuts input { width: auto; margin: 0; accent-color: light-dark(#254cb2, #a9c2ff); }
 .station-shortcuts label:has(input:checked) { background: light-dark(#e4ecff, #354d7a); }
 .station-shortcuts label:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }

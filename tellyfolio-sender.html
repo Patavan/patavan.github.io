@@ -33,8 +33,8 @@ h2 { margin-top: 1.65rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
-<link rel="stylesheet" href="/telly-station-filters.css">
-<script src="/telly-station-filters.js" defer></script>
+<link rel="stylesheet" href="/telly-station-filters.css?v=compact-switches">
+<script src="/telly-station-filters.js?v=compact-switches" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -49,9 +49,7 @@ h2 { margin-top: 1.65rem; }
 <form class="station-filters" hidden>
 <label>Sender suchen<input type="search" placeholder="z. B. ZDF"></label>
 <label>Sortierung<select name="sort"><option value="asc">A–Z</option><option value="desc">Z–A</option><option value="active">Aktiv zuerst</option><option value="inactive">Nicht aktiv zuerst</option></select></label>
-<label>Status<select name="status"><option value="">Alle</option><option value="1">Aktiv</option><option value="0">Nicht aktiv</option></select></label>
 <label>Senderart<select name="type"><option value="">Alle</option><option value="public">Öffentlich-rechtlich</option><option value="private">Privat</option><option value="unknown">Unbekannt</option></select></label>
-<label>Zugang zum Angebot<select name="access"><option value="">Alle</option><option value="free">Kostenlos</option><option value="pay">Pay-TV / Bezahlfernsehen</option><option value="unknown">Unbekannt</option></select></label>
 <label>Bereich<select name="media"><option value="">Alle</option><option value="tv">Fernsehen</option><option value="radio">Radio</option></select></label>
 <div class="station-shortcuts"><label><input type="checkbox" name="hideInactive"><span>Nicht aktive ausblenden</span></label><label><input type="checkbox" name="hidePaid"><span>Kostenpflichtige ausblenden</span></label></div>
 </form>
