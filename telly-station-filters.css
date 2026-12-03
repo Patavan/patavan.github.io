@@ -1,0 +1,6 @@
+.station-filters:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; margin-block: 1rem; padding: 1rem; border: 1px solid light-dark(#cbd4e4, #414b65); border-radius: .75rem; background: light-dark(#f0f4fc, #2a3246); }
+.station-filters label { display: grid; gap: .25rem; font-weight: 650; }
+.station-filters input, .station-filters select { box-sizing: border-box; width: 100%; min-width: 0; padding: .5rem; border: 1px solid light-dark(#8a99b6, #8191b2); border-radius: .45rem; color: inherit; background: light-dark(white, #202536); font: inherit; }
+.channel-status li[hidden] { display: none; }
+.station-meta { display: flex; flex-wrap: wrap; gap: .25rem .7rem; font-size: .88rem; font-weight: 450; }
+.station-meta span { font-weight: 450; }
