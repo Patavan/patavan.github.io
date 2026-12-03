@@ -103,10 +103,10 @@
   box-sizing: border-box;
   max-width: 100%;
   padding: .55rem .85rem;
-  border: 1px solid #e4bacb;
-  border-color: light-dark(#e4bacb, #865d70);
+  border: 1px solid #a9ccc7;
+  border-color: light-dark(#a9ccc7, #628d86);
   border-radius: .65rem;
-  background-color: light-dark(#fff1f6, #382632);
+  background-color: light-dark(#eaf6f3, #213b37);
   overflow-wrap: anywhere;
 }
 
@@ -211,4 +211,26 @@
 [dir="rtl"] .site-ideas { direction: rtl; }
 @media (max-width: 40rem) {
   .site-footer-actions { margin-inline-start: 0; width: 100%; }
+}
+
+.site-footer:has(.site-footer-actions) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: .55rem;
+}
+.site-footer > span {
+  align-content: center;
+  font-size: .86rem;
+  line-height: 1.4;
+}
+.site-footer-actions { align-items: stretch; margin: 0; }
+.site-footer-actions :is(.site-ideas, .site-feedback, summary) {
+  box-sizing: border-box;
+  min-height: 2.85rem;
+  height: 100%;
+  align-items: center;
+}
+@media (max-width: 43rem) {
+  .site-footer:has(.site-footer-actions) { grid-template-columns: minmax(0, 1fr); }
 }

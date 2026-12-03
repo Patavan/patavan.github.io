@@ -13,7 +13,6 @@ async function applyLocale(locale) {
     const action = document.querySelector(".site-ideas");
     if (action) {
       action.querySelector("strong").textContent = idea[0];
-      action.querySelector("small").textContent = idea[1];
     }
   }
   let dictionary = {};
