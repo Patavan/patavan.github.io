@@ -10,6 +10,11 @@
 body { font: 1rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
 h1, h2 { line-height: 1.25; }
 h2 { margin-top: 1.65rem; }
+.channel-status { list-style: none; padding: 0; margin: 0; }
+.channel-status li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; padding: .8rem 1rem; border-bottom: 1px solid light-dark(#cbd4e4, #414b65); }
+.channel-status span { font-weight: 650; }
+.status-active { color: light-dark(#21663a, #a4e1b5); }
+.status-inactive { color: light-dark(#a32335, #ffa8b3); }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
@@ -23,12 +28,10 @@ h2 { margin-top: 1.65rem; }
 <nav class="page-nav" aria-label="Seitennavigation"><a href="/">← Zur Startseite</a></nav>
 <main>
 <h1>TellyBeam – Senderquellen</h1>
-<h2>Live-TV und Mediatheken in TellyBeam</h2>
-<p>TellyBeam führt zu Live-Angeboten und Mediatheken von Fernsehsendern. Ob ein Live-Angebot an deinem Standort verfügbar ist, hängt vom jeweiligen Anbieter ab.</p>
-<h2>Offizielle Angebote</h2>
-<ul>
-<li>Das Erste · <a href="https://www.ardmediathek.de/live">ARD-Livestreams</a> und <a href="https://www.ardmediathek.de/">ARD Mediathek</a></li>
-<li>ZDF · <a href="https://www.zdf.de/live-tv">ZDF Live-TV</a> und <a href="https://www.zdf.de/">ZDF-Mediathek</a></li>
+<p>Aktualisiert <time datetime="2026-12-03">3. Dezember 2026</time></p>
+<ul class="channel-status">
+  <li><strong>Das Erste</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
+  <li><strong>ZDF</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
 </ul>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/">← Zur Startseite</a></nav>

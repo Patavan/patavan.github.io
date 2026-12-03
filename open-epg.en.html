@@ -10,6 +10,11 @@
 body { font: 1rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
 h1, h2 { line-height: 1.25; }
 h2 { margin-top: 1.65rem; }
+.channel-status { list-style: none; padding: 0; margin: 0; }
+.channel-status li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; padding: .8rem 1rem; border-bottom: 1px solid light-dark(#cbd4e4, #414b65); }
+.channel-status span { font-weight: 650; }
+.status-active { color: light-dark(#21663a, #a4e1b5); }
+.status-inactive { color: light-dark(#a32335, #ffa8b3); }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
@@ -23,10 +28,11 @@ h2 { margin-top: 1.65rem; }
 <nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <main>
 <h1>TellyFolio – Programme sources</h1>
-<h2>TV schedules in TellyFolio</h2>
-<p>TellyFolio uses electronic programme feeds for listings and airtimes. The mappings for Das Erste and ZDF have been checked against the German XMLTV feed from Open-EPG.</p>
-<h2>Programme source</h2>
-<p>See <a href="https://www.open-epg.com/">Open-EPG</a> for information about the available feeds.</p>
+<p>Last updated <time datetime="2026-12-03">3 December 2026</time></p>
+<ul class="channel-status">
+  <li><strong>Das Erste</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+  <li><strong>ZDF</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+</ul>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <footer class="site-footer">
