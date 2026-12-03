@@ -92,3 +92,31 @@ updateMedia();
 filters.addEventListener("input", refresh);
 filters.addEventListener("change", refresh);
 filters.addEventListener("submit", (event) => event.preventDefault());
+
+async function showCatalogueUpdateTime() {
+  const time = main.querySelector("[data-catalogue-updated]");
+  const path = location.pathname.split("/").pop();
+  if (!time || !["telly-daten.html", "telly-daten.en.html",
+    "tellyfolio-sender.html", "tellyfolio-sender.en.html"].includes(path)) return;
+  const endpoint = new URL("https://api.github.com/repos/Patavan/patavan.github.io/commits");
+  endpoint.search = new URLSearchParams({ path, sha: "main", per_page: "1" });
+  try {
+    const response = await fetch(endpoint, { signal: AbortSignal.timeout(5000) });
+    if (!response.ok) return;
+    const commits = await response.json();
+    const stamp = commits[0]?.commit?.committer?.date;
+    const date = new Date(stamp);
+    if (!Number.isFinite(date.getTime()) || date.getTime() < Date.parse(time.dateTime)) return;
+    const formatter = new Intl.DateTimeFormat(document.documentElement.lang, {
+      day: "numeric", month: "long", year: "numeric",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+      timeZone: "Europe/Berlin", timeZoneName: "short",
+    });
+    time.dateTime = date.toISOString();
+    time.textContent = formatter.format(date);
+  } catch {
+    // Keep the published timestamp if GitHub's public API is unavailable.
+  }
+}
+
+showCatalogueUpdateTime();
