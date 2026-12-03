@@ -62,7 +62,19 @@ function refresh() {
 
 // Reviewed catalogue additions for the two public directory pages.
 const reviewedDirectoryEntries = [
-    ["🇩🇪", "tv", "HSE", "shopping", "private", "free", true],
+    ["🇩🇪","radio","104.6 RTL","regional","private","free",true],
+  ["🇩🇪","radio","Berliner Rundfunk 91.4","regional","private","free",true],
+  ["🇩🇪","radio","JAM FM","musik","private","free",true],
+  ["🇩🇪","radio","Hitradio antenne 1","regional","private","free",true,"Antenne 1"],
+  ["🇩🇪","radio","radio SAW","regional","private","free",true],
+  ["🇩🇪","radio","HITRADIO RTL Sachsen","regional","private","free",true],
+  ["🇩🇪","radio","HIT RADIO FFH","regional","private","free",true,"FFH"],
+  ["🇨🇭","radio","Radio Zürisee","regional","private","free",true],
+  ["🇨🇭","radio","Radio Basilisk","regional","private","free",true],
+  ["🇨🇭","radio","Radio Ticino","regional","private","free",true],
+  ["🇦🇹","tv","KT1","regional","private","free",true],
+  ["🇦🇹","library","KT1 Videothek","regional","private","free",true],
+  ["🇩🇪", "tv", "HSE", "shopping", "private", "free", true],
   ["🇩🇪", "radio", "egoFM", "musik", "private", "free", true],
   ["🇦🇹", "tv", "FS1", "regional", "private", "free", true],
   ["🇨🇭", "radio", "Radio X", "regional", "private", "free", true],
