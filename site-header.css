@@ -67,7 +67,8 @@
 .site-feedback {
   border-color: #b3324e;
   color: #fff;
-  background: linear-gradient(110deg, #831b38 12%, #a12243 38%, #b93851 50%, #9a1f40 62%, #831b38 88%);
+  background-color: #9a1f40;
+  background-image: linear-gradient(110deg, #831b38 12%, #a12243 38%, #b93851 50%, #9a1f40 62%, #831b38 88%);
   background-size: 240% 100%;
   box-shadow: 0 2px 8px #831b3830;
 }
