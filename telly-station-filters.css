@@ -32,3 +32,12 @@
 .station-shortcuts input { width: auto; margin: 0; accent-color: light-dark(#254cb2, #a9c2ff); }
 .station-shortcuts label:has(input:checked) { background: light-dark(#e4ecff, #354d7a); }
 .station-shortcuts label:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.station-media-nav { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: 1rem .65rem; }
+.station-media-nav a { padding: .42rem .7rem; border: 1px solid light-dark(#a6bbea, #758ab7); border-radius: .55rem; background: light-dark(white, #222b40); color: inherit; text-decoration: none; font-weight: 650; }
+.station-media-nav a[aria-current] { background: light-dark(#e4ecff, #354d7a); }
+details.station-section { padding: 0; overflow: hidden; margin-bottom: .6rem; }
+details.station-section > summary { display: flex; align-items: center; gap: .55rem; padding: .6rem .8rem; cursor: pointer; font-weight: 650; }
+details.station-section > summary::after { content: "▸"; }
+details.station-section[open] > summary::after { content: "▾"; }
+.station-section-count { margin-inline-start: auto; font-size: .85rem; font-weight: 500; }
+details.station-section > .channel-status { padding: 0 .8rem .35rem; }

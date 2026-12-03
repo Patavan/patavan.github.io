@@ -23,9 +23,9 @@ h2 { margin-top: 1.65rem; }
 .channel-region { margin-top: 1.25rem; }
 .channel-region h2 { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; margin: 0 0 .65rem; border-radius: .75rem; background: light-dark(#e4ecff, #253451); }
 .channel-country { margin: .65rem 0 0; border: 1px solid light-dark(#cbd4e4, #414b65); border-radius: .75rem; overflow: hidden; }
-.channel-country summary { display: flex; align-items: center; gap: .65rem; padding: .7rem 1rem; background: light-dark(#f0f4fc, #2a3246); cursor: pointer; font-weight: 650; }
-.channel-country summary::after { content: "▸"; margin-inline-start: auto; }
-.channel-country[open] summary::after { content: "▾"; }
+.channel-country > summary { display: flex; align-items: center; gap: .65rem; padding: .7rem 1rem; background: light-dark(#f0f4fc, #2a3246); cursor: pointer; font-weight: 650; }
+.channel-country > summary::after { content: "▸"; margin-inline-start: auto; }
+.channel-country[open] > summary::after { content: "▾"; }
 .channel-country-body { padding: .75rem 1rem 1rem; }
 .channel-country-body h3 { margin: .65rem 0 .4rem; }
 .channel-status { max-width: none; }
@@ -33,8 +33,8 @@ h2 { margin-top: 1.65rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
-<link rel="stylesheet" href="/telly-station-filters.css?v=compact-switches">
-<script src="/telly-station-filters.js?v=compact-switches" defer></script>
+<link rel="stylesheet" href="/telly-station-filters.css?v=media-panels">
+<script src="/telly-station-filters.js?v=media-panels" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -46,11 +46,11 @@ h2 { margin-top: 1.65rem; }
 <main>
 <h1 class="telly-title"><img src="/tellyfolio-source-icon.png" alt="" width="36" height="36"><span>TellyFolio – Programme sources</span></h1>
 <p>Last updated <time datetime="2026-12-03">3 December 2026</time></p>
+<nav class="station-media-nav" aria-label="Browse by category"><a href="tellyfolio-sender.en.html" data-station-media="">All</a><a href="?bereich=fernsehen" data-station-media="fernsehen">TV</a><a href="?bereich=radio" data-station-media="radio">Radio</a><a href="?bereich=mediatheken" data-station-media="mediatheken">Media libraries</a></nav>
 <form class="station-filters" hidden>
 <label>Search stations<input type="search" placeholder="e.g. ZDF"></label>
 <label>Sort<select name="sort"><option value="asc">A–Z</option><option value="desc">Z–A</option><option value="active">Active first</option><option value="inactive">Inactive first</option></select></label>
 <label>Broadcaster<select name="type"><option value="">All</option><option value="public">Public service</option><option value="private">Private</option><option value="unknown">Unknown</option></select></label>
-<label>Category<select name="media"><option value="">All</option><option value="tv">TV</option><option value="radio">Radio</option></select></label>
 <div class="station-shortcuts"><label><input type="checkbox" name="hideInactive"><span>Hide inactive</span></label><label><input type="checkbox" name="hidePaid"><span>Hide paid</span></label></div>
 </form>
 <p class="station-empty" role="status" hidden>No matching entries.</p>
@@ -60,14 +60,22 @@ h2 { margin-top: 1.65rem; }
   <details class="channel-country" open>
     <summary><span aria-hidden="true">🇩🇪</span><span>Germany</span></summary>
     <div class="channel-country-body">
-    <section class="station-section station-section-radio">
-<h3>Radio schedules</h3>
+    <details class="station-section station-section-radio">
+<summary><span>Radio schedules</span><span class="station-section-count">1</span></summary>
 <ul class="channel-status" data-media="radio">
       <li data-name="Deutschlandfunk" data-active="1" data-kind="public" data-access="free"><div><strong>Deutschlandfunk</strong><dl class="station-meta"><div class="station-field broadcaster-public"><dt>Broadcaster</dt><dd>Public service</dd></div><div class="station-field access-free"><dt>Access</dt><dd>Free</dd></div><div class="station-field"><dt>Schedule</dt><dd>Official schedule available</dd></div></dl><div class="station-date">Checked <time datetime="2026-12-03">2026-12-03</time></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
     </ul>
-</section>
-    <section class="station-section station-section-tv">
-<h3>Channels</h3>
+</details>
+    <details class="station-section station-section-library">
+<summary><span>Media libraries</span><span class="station-section-count">3</span></summary>
+<ul class="channel-status" data-media="library">
+      <li data-name="ARD Mediathek" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>ARD Mediathek</strong><dl class="station-meta"><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li data-name="ZDF" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>ZDF</strong><dl class="station-meta"><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li data-name="ARTE" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>ARTE</strong><dl class="station-meta"><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+    </ul>
+</details>
+    <details class="station-section station-section-tv">
+<summary><span>Channels</span><span class="station-section-count">214</span></summary>
 <ul class="channel-status" data-media="tv">
       <li data-name="21 Jump Street" data-active="0" data-kind="private" data-access="free"><div><strong>21 Jump Street</strong><dl class="station-meta"><div class="station-field broadcaster-private"><dt>Broadcaster</dt><dd>Private</dd></div><div class="station-field access-free"><dt>Access</dt><dd>Free</dd></div><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
       <li data-name="3sat" data-active="1" data-kind="public" data-access="unknown"><div><strong>3sat</strong><dl class="station-meta"><div class="station-field broadcaster-public"><dt>Broadcaster</dt><dd>Public service</dd></div><div class="station-field"><dt>Access</dt><dd>Access unknown</dd></div><div class="station-field route-app"><dt>Playback</dt><dd>In TellyBeam</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
@@ -284,20 +292,26 @@ h2 { margin-top: 1.65rem; }
       <li data-name="ZDFneo" data-active="1" data-kind="public" data-access="unknown"><div><strong>ZDFneo</strong><dl class="station-meta"><div class="station-field broadcaster-public"><dt>Broadcaster</dt><dd>Public service</dd></div><div class="station-field"><dt>Access</dt><dd>Access unknown</dd></div><div class="station-field route-app"><dt>Playback</dt><dd>In TellyBeam</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
       <li data-name="Zwei Music Television" data-active="1" data-kind="private" data-access="free"><div><strong>Zwei Music Television</strong><dl class="station-meta"><div class="station-field broadcaster-private"><dt>Broadcaster</dt><dd>Private</dd></div><div class="station-field access-free"><dt>Access</dt><dd>Free</dd></div><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
     </ul>
-</section>
+</details>
     </div>
   </details>
   <details class="channel-country">
     <summary><span aria-hidden="true">🇦🇹</span><span>Austria</span></summary>
     <div class="channel-country-body">
-    <section class="station-section station-section-radio">
-<h3>Radio schedules</h3>
+    <details class="station-section station-section-radio">
+<summary><span>Radio schedules</span><span class="station-section-count">1</span></summary>
 <ul class="channel-status" data-media="radio">
       <li data-name="Ö1" data-active="1" data-kind="public" data-access="free"><div><strong>Ö1</strong><dl class="station-meta"><div class="station-field broadcaster-public"><dt>Broadcaster</dt><dd>Public service</dd></div><div class="station-field access-free"><dt>Access</dt><dd>Free</dd></div><div class="station-field"><dt>Schedule</dt><dd>Official schedule available</dd></div></dl><div class="station-date">Checked <time datetime="2026-12-03">2026-12-03</time></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
     </ul>
-</section>
-    <section class="station-section station-section-tv">
-<h3>Channels</h3>
+</details>
+    <details class="station-section station-section-library">
+<summary><span>Media libraries</span><span class="station-section-count">1</span></summary>
+<ul class="channel-status" data-media="library">
+      <li data-name="ORF ON" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>ORF ON</strong><dl class="station-meta"><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+    </ul>
+</details>
+    <details class="station-section station-section-tv">
+<summary><span>Channels</span><span class="station-section-count">22</span></summary>
 <ul class="channel-status" data-media="tv">
       <li data-name="ATV" data-active="1" data-kind="private" data-access="free"><div><strong>ATV</strong><dl class="station-meta"><div class="station-field broadcaster-private"><dt>Broadcaster</dt><dd>Private</dd></div><div class="station-field access-free"><dt>Access</dt><dd>Free</dd></div><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
       <li data-name="ATV2" data-active="1" data-kind="private" data-access="free"><div><strong>ATV2</strong><dl class="station-meta"><div class="station-field broadcaster-private"><dt>Broadcaster</dt><dd>Private</dd></div><div class="station-field access-free"><dt>Access</dt><dd>Free</dd></div><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
@@ -322,20 +336,26 @@ h2 { margin-top: 1.65rem; }
       <li data-name="TV1 Oberösterreich" data-active="0" data-kind="private" data-access="unknown"><div><strong>TV1 Oberösterreich</strong><dl class="station-meta"><div class="station-field broadcaster-private"><dt>Broadcaster</dt><dd>Private</dd></div><div class="station-field"><dt>Access</dt><dd>Access unknown</dd></div><div class="station-field route-app"><dt>Playback</dt><dd>In TellyBeam</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
       <li data-name="W24" data-active="1" data-kind="private" data-access="free"><div><strong>W24</strong><dl class="station-meta"><div class="station-field broadcaster-private"><dt>Broadcaster</dt><dd>Private</dd></div><div class="station-field access-free"><dt>Access</dt><dd>Free</dd></div><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
     </ul>
-</section>
+</details>
     </div>
   </details>
   <details class="channel-country">
     <summary><span aria-hidden="true">🇨🇭</span><span>Switzerland</span></summary>
     <div class="channel-country-body">
-    <section class="station-section station-section-radio">
-<h3>Radio schedules</h3>
+    <details class="station-section station-section-radio">
+<summary><span>Radio schedules</span><span class="station-section-count">1</span></summary>
 <ul class="channel-status" data-media="radio">
       <li data-name="Radio SRF 1" data-active="1" data-kind="public" data-access="free"><div><strong>Radio SRF 1</strong><dl class="station-meta"><div class="station-field broadcaster-public"><dt>Broadcaster</dt><dd>Public service</dd></div><div class="station-field access-free"><dt>Access</dt><dd>Free</dd></div><div class="station-field"><dt>Schedule</dt><dd>Official schedule available</dd></div></dl><div class="station-date">Checked <time datetime="2026-12-03">2026-12-03</time></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
     </ul>
-</section>
-    <section class="station-section station-section-tv">
-<h3>Channels</h3>
+</details>
+    <details class="station-section station-section-library">
+<summary><span>Media libraries</span><span class="station-section-count">1</span></summary>
+<ul class="channel-status" data-media="library">
+      <li data-name="Play SRF" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>Play SRF</strong><dl class="station-meta"><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+    </ul>
+</details>
+    <details class="station-section station-section-tv">
+<summary><span>Channels</span><span class="station-section-count">25</span></summary>
 <ul class="channel-status" data-media="tv">
       <li data-name="Canal 9" data-active="1" data-kind="private" data-access="free"><div><strong>Canal 9</strong><dl class="station-meta"><div class="station-field broadcaster-private"><dt>Broadcaster</dt><dd>Private</dd></div><div class="station-field access-free"><dt>Access</dt><dd>Free</dd></div><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
       <li data-name="Canal Alpha" data-active="1" data-kind="private" data-access="free"><div><strong>Canal Alpha</strong><dl class="station-meta"><div class="station-field broadcaster-private"><dt>Broadcaster</dt><dd>Private</dd></div><div class="station-field access-free"><dt>Access</dt><dd>Free</dd></div><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
@@ -363,7 +383,7 @@ h2 { margin-top: 1.65rem; }
       <li data-name="TeleZüri" data-active="1" data-kind="private" data-access="free"><div><strong>TeleZüri</strong><dl class="station-meta"><div class="station-field broadcaster-private"><dt>Broadcaster</dt><dd>Private</dd></div><div class="station-field access-free"><dt>Access</dt><dd>Free</dd></div><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
       <li data-name="TVO" data-active="1" data-kind="private" data-access="free"><div><strong>TVO</strong><dl class="station-meta"><div class="station-field broadcaster-private"><dt>Broadcaster</dt><dd>Private</dd></div><div class="station-field access-free"><dt>Access</dt><dd>Free</dd></div><div class="station-field route-provider"><dt>Playback</dt><dd>With the provider</dd></div></dl><div class="station-date">Last activity not recorded</div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
     </ul>
-</section>
+</details>
     </div>
   </details>
 </section>
