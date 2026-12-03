@@ -19,6 +19,17 @@ h2 { margin-top: 1.65rem; }
 .telly-title img { width: 36px; height: 36px; border-radius: 8px; flex: none; }
 .channel-region h2 { margin-top: 1.15rem; }
 .channel-region h3 { margin: .45rem 0 .4rem; font-size: 1.05rem; }
+
+.channel-region { margin-top: 1.25rem; }
+.channel-region h2 { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; margin: 0 0 .65rem; border-radius: .75rem; background: light-dark(#e4ecff, #253451); }
+.channel-country { margin: .65rem 0 0; border: 1px solid light-dark(#cbd4e4, #414b65); border-radius: .75rem; overflow: hidden; }
+.channel-country summary { display: flex; align-items: center; gap: .65rem; padding: .7rem 1rem; background: light-dark(#f0f4fc, #2a3246); cursor: pointer; font-weight: 650; }
+.channel-country summary::after { content: "▸"; margin-inline-start: auto; }
+.channel-country[open] summary::after { content: "▾"; }
+.channel-country-body { padding: .75rem 1rem 1rem; }
+.channel-country-body h3 { margin: .65rem 0 .4rem; }
+.channel-status { max-width: none; }
+.channel-status li { padding-inline: .5rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
@@ -34,20 +45,306 @@ h2 { margin-top: 1.65rem; }
 <h1 class="telly-title"><img src="/tellybeam-source-icon.png" alt="" width="36" height="36"><span>TellyBeam – Channel sources</span></h1>
 <p>Last updated <time datetime="2026-12-03">3 December 2026</time></p>
 <section class="channel-region">
-<h2>Europe</h2>
-<section>
-<h3>Germany</h3>
-<h4>Live TV</h4>
-<ul class="channel-status">
-  <li><strong>Das Erste</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
-  <li><strong>ZDF</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
-</ul>
-<h4>Media libraries</h4>
-<ul class="channel-status">
-  <li><strong>ARD Media Library</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
-  <li><strong>ZDF Media Library</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
-</ul>
-</section>
+  <h2><span aria-hidden="true">🌍</span><span>Europe</span></h2>
+  <details class="channel-country" open>
+    <summary><span aria-hidden="true">🇩🇪</span><span>Germany</span></summary>
+    <div class="channel-country-body">
+    <h3>Live TV</h3>
+    <ul class="channel-status">
+      <li><strong>21 Jump Street</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>3sat</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>a.tv</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Abschnitt 40</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Akiba Anime</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>All Romance by Rakuten TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Alles Action by Rakuten TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Allgäu TV</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Amasia</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Andromeda</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ANIXE HD Serie</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Anixe+</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ARD alpha</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>ARD Plus Krimi</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ARD Plus Lindenstraße</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ARD Plus Zoo</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>arte</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Auf Achse</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Baden TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Baden TV Süd</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>BBC Earth</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>BBC History</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>BBC Lifestyle</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>BBC Series</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Beverly Hills 90210</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Bibel TV</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Big Brother Classics</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>BR Fernsehen</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>BR Fernsehen Nord</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Bronco</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Comedy &amp; Shows: Powered by Banijay</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Comedy Central</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Commissario Montalbano</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>CRIME TIME</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Curiosity Now</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Das Erste</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>DAZN FAST</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>DAZN RISE</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>DEFA TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>DELUXE MUSIC</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Destination 360</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Deutsche Welle (English)</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>DF1</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>DFB.TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>DLX Dance by Kontor</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>DLX Rap</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>DMAX</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>DMF</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Dokusat</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Don Matteo</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Dyn Sport Mix</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Euronews Deutsch</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Eurosport 1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Fabella</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Familie Dr. Kleist</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>FarmLandTV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Filmgold</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Franken Fernsehen</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>GEO Television</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Glück Auf! TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Grjngo</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>H2O &amp; Friends</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Herzfrequenz</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>HGTV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Himmlisches Kino</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Hope TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>hr-fernsehen</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Höhenrausch</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>JUST COOKING</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Just.fishing</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>K-TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Kabel Eins</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Kabel Eins Classics</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Kabel Eins Doku</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>KiKA</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>KultKrimi</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Ladykracher</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Landlust TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Lilo.TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Lucky Dog</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Marco Polo TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>MDR Fernsehen</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>MDR SACHSEN-ANHALT</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>MDR THÜRINGEN</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>More Than Sports TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Moviedome</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Moviedome Family</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>MTV Deutschland</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Muldental.TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>MyTVplus</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>München TV</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>N24 Doku</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>nahe TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Naruto</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>NDR Fernsehen</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>NDR Hamburg</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>NDR Mecklenburg-Vorpommern</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>NDR Schleswig-Holstein</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Netzkino</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Nick/CC+1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Nickelodeon</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Niederbayern TV Deggendorf-Straubing</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Niederbayern TV Landshut</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Niederbayern TV Passau</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>NITRO</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>NRWision</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>ntv</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Oberpfalz TV</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>OK Kaiserslautern</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>OK Weinstraße</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>OK4</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>OK54 Bürgerrundfunk Trier</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>OKTV Mainz</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>OKTV Südwestpfalz</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ONE</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>One Music Television</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>One TERRA</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Pastewka</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>phoenix</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>ProSieben</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ProSieben Fun</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ProSieben Maxx</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Radio Bremen TV</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Rally.TV FAST+</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Rauchende Colts</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>rbb Brandenburg</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>rbb Fernsehen</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Red Bull TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Regio TV Schwaben</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>rfo</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>rheinlOKal</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>RiC</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Rocket Beans TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Royalworld</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>RTL</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>RTL Crime</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>RTL Living</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>RTL Passion</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>RTLup</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>RTLZWEI</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Saarland Fernsehen 1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Sachsen Fernsehen Chemnitz</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Sachsen Fernsehen Dresden</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Sachsen Fernsehen Leipzig</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>SachsenEins</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Sat.1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Sat.1 emotions</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Sat.1 Gold</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Schlager Deluxe</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Scooore</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Serien+</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>sixx</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Sonnenklar TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Sooner</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Spiegel TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Spiegel TV action+crime</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Spiegel TV Konflikte</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Spooks</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>SPORT1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>SR Fernsehen</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Stand-Up Comedy</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Stromberg</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>SUPER RTL</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>SWR Fernsehen</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>SWR Rheinland-Pfalz</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Sylt1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>tagesschau24</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Talk? Now!</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>TELE 5</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Telenovela ZDF</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Tempora TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Tennis Channel</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Terra Mater Wild</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>time2Rlx</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>TLC</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>TOGGO plus</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Top Filme</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Top Gear</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Top Sci-Fi</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Top True Crime</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>TV Ingolstadt</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>TV Mainfranken</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>TV Oberfranken</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>TVA Ostbayern</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Volksmusik.TV</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>VOX</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>VOXup</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>WDR Aachen</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>WDR Bielefeld</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>WDR Bonn</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>WDR Dortmund</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>WDR Duisburg</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>WDR Düsseldorf</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>WDR Essen</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>WDR Fernsehen</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>WDR Münster</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>WDR Siegen</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>WDR Wuppertal</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>wedo big stories</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>wedo movies</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>wedo sports</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>wedo true stories</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>wedotv Cars</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>WELT</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Welt der Wunder</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>wetter.com TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Wheels &amp; Steel</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>XPLORE</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ZDF</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>ZDF kocht!</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ZDF zu Hause</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ZDFinfo</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>ZDFneo</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Zwei Music Television</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+    </ul>
+    <h3>Media libraries</h3>
+    <ul class="channel-status">
+      <li><strong>ARD Mediathek</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>ZDF</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>ARTE</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+    </ul>
+    </div>
+  </details>
+  <details class="channel-country">
+    <summary><span aria-hidden="true">🇦🇹</span><span>Austria</span></summary>
+    <div class="channel-country-body">
+    <h3>Live TV</h3>
+    <ul class="channel-status">
+      <li><strong>ATV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ATV2</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>FS1 Salzburg</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>K19</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>LT1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Ländle TV</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>oe24.TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>OKTO</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>ORF 1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ORF 2</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ORF III</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ORF Kids</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ORF Sport+</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>PULS 24</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>PULS 4</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>R9</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Red Bull TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>ServusTV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Steiermark TV</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>Tirol TV</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>TV1 Oberösterreich</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>W24</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+    </ul>
+    <h3>Media libraries</h3>
+    <ul class="channel-status">
+      <li><strong>ORF ON</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+    </ul>
+    </div>
+  </details>
+  <details class="channel-country">
+    <summary><span aria-hidden="true">🇨🇭</span><span>Switzerland</span></summary>
+    <div class="channel-country-body">
+    <h3>Live TV</h3>
+    <ul class="channel-status">
+      <li><strong>Canal 9</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Canal Alpha</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Carac 1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Carac 2</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Carac 3</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Carac 4</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Carac 5</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Kanal 9</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>La Télé</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Léman Bleu</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Rhône TV</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>RSI La 1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>RSI La 2</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>RTS 1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>RTS 2</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>SRF 1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>SRF info</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>SRF zwei</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Tele 1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Tele M1</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>Telebasel</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+      <li><strong>TeleBärn</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>TeleTicino</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>TeleZüri</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+      <li><strong>TVO</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
+    </ul>
+    <h3>Media libraries</h3>
+    <ul class="channel-status">
+      <li><strong>Play SRF</strong><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+    </ul>
+    </div>
+  </details>
 </section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>
