@@ -120,3 +120,64 @@
 
 [dir="rtl"] .site-header, [dir="rtl"] .site-footer { direction: ltr; }
 [dir="rtl"] .site-language, [dir="rtl"] .site-feedback { direction: rtl; }
+
+/* Action icons and contrast for cards and buttons. */
+:root { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m10%2014%204-4m-6%206-1%201a3%203%200%201%201-4-4l4-4a3%203%200%200%201%204%200m5-1%201-1a3%203%200%201%201%204%204l-4%204a3%203%200%200%201-4%200%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href*="/weltkarte"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2212%22%20rx%3D%224%22%20ry%3D%229%22%2F%3E%3Cpath%20d%3D%22M3%2012h18%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href*="/ideenpruefung"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2020%204.8%2013a4.5%204.5%200%200%201%206.4-6.4l.8.8.8-.8a4.5%204.5%200%200%201%206.4%206.4z%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href*="apps.apple.com/de/developer"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%208h14l1%2013H4zM9%2010V6a3%203%200%200%201%206%200v4%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href*="play.google.com/store/apps"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%204%2014%208-14%208z%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href$="support.html"], [href$="support.en.html"], .site-feedback, .mail-link, .access-mail) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v11H9l-5%204zM8%209h8m-8%203h6%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href$="kaeufe.html"], [href$="kaeufe.en.html"], [href*="reportaproblem.apple.com"], [href*="account/subscriptions"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2010h18m-14%205h4%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href*="/barrierefreiheit"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%224%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M5%208l7%202%207-2m-7%202v5m0%200-4%206m4-6%204%206%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href*="/agb"], [href*="stdeula"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%203h8l4%204v14H6zM14%203v5h4M9%2012h6m-6%204h6%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href*="/datenschutz"], [href*="cloudflare.com/turnstile"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%207%203v5c0%204-2.5%207-7%2010-4.5-3-7-6-7-10V6zM9%2012l2%202%204-4%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href*="/impressum"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2210%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M5.5%2016c.4-3%204.6-3%205%200m3-5h4m-4%204h4%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href*="/appwish-teilnahmebedingungen"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2010h16v10H4zM3%207h18v3H3zM12%207v13m0-13C6%208%206%202%209%203c2%200%203%204%203%204zm0%200c6%201%206-5%203-4-2%200-3%204-3%204z%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href*="/aufsmaulwurf"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017V6l10-2v11M9%2010l10-2%22%2F%3E%3Cellipse%20cx%3D%226%22%20cy%3D%2218%22%20rx%3D%223%22%20ry%3D%222%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%2216%22%20rx%3D%223%22%20ry%3D%222%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href*="/werbung"], [href*="admob.google.com"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2010%205%200%2011-5v14l-11-5H3zM8%2014l2%206h3l-2-5%22%2F%3E%3C%2Fsvg%3E"); }
+:is(.group-sources a) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2018a4%204%200%200%201-1-8%206%206%200%200%201%2011-2%205%205%200%200%201%202%2010z%22%2F%3E%3C%2Fsvg%3E"); }
+:is([href*="/apps.html"], [href*="/apps.en.html"]) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14m-6-6%206%206-6%206%22%2F%3E%3C%2Fsvg%3E"); }
+
+:is(.link-group li a, .purchase-links a, .support-links a, .store-link, .partner-link, .mail-link, .access-mail, .site-feedback, .hero-apps)::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  background: currentColor;
+  mask: var(--action-icon) center / contain no-repeat;
+  -webkit-mask: var(--action-icon) center / contain no-repeat;
+  vertical-align: -.2em;
+}
+.link-group li a::before {
+  justify-self: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  margin-bottom: .45rem;
+  background: light-dark(color-mix(in srgb, var(--accent) 80%, #172038), #e2ebff);
+}
+.link-group li a {
+  border-color: color-mix(in srgb, var(--accent) 46%, transparent);
+  color: light-dark(#152139, #f3f6ff);
+}
+.link-group li a:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+:is(.store-link, .partner-link, .support-links a, .mail-link, .access-mail)::before { margin-inline-end: .45em; }
+:is(.purchase-links a, .support-links a, .store-link, .partner-link, .app-icon) { outline: 1px solid light-dark(#889ab9, #7586a9); outline-offset: -1px; }
+.hero-apps::before { grid-column: 1 / -1; width: 1.5rem; height: 1.5rem; }
+.site-feedback::before { align-self: center; }
+:is(.link-group a, .hero-apps, .purchase-links a, .support-links a, .store-link, .partner-link, .site-feedback):focus-visible {
+  outline: 2px solid light-dark(#173d9f, #a9c2ff);
+  outline-offset: 3px;
+}
+
+.platform li a:not(:has(.app-icon))::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 1.65rem;
+  height: 1.65rem;
+  background: currentColor;
+  mask: var(--action-icon) center / contain no-repeat;
+  -webkit-mask: var(--action-icon) center / contain no-repeat;
+}
+[dir="rtl"] .hero-apps .arrow { transform: scaleX(-1); }
