@@ -47,11 +47,10 @@
   text-align: left;
   font-size: .9rem;
 }
-.site-feedback {
+.site-feedback, .page-nav a {
   display: inline-flex;
   align-items: baseline;
   gap: .4rem;
-  margin-inline-start: auto;
   padding: .55rem .85rem;
   border: 1px solid light-dark(#b4c3e6, #677ba8);
   border-radius: .65rem;
@@ -59,5 +58,8 @@
   color: inherit;
   font-weight: 650;
 }
-.site-feedback { text-decoration: none; }
-.site-feedback:hover { text-decoration: underline; }
+.site-feedback { margin-inline-start: auto; }
+.site-feedback, .page-nav a { text-decoration: none; }
+.site-feedback:hover, .page-nav a:hover { text-decoration: underline; }
+
+.page-nav a[href="/"] { padding: .55rem .85rem; }
