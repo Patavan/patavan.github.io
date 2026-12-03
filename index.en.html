@@ -93,6 +93,21 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-gallery { --accent: #6a57a4; --tint: light-dark(#fff, #273148); }
 .group-gallery li a::before { content: "▧" / ""; mask: none; -webkit-mask: none; background: none; color: light-dark(#4a358c, #e2ebff); line-height: 1; font-size: 1.65rem; }
 .group-gallery li + li a::before { content: "✦" / ""; }
+
+@media (min-width: 46rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(6rem, 17vw, 11rem) minmax(0, 1.25fr);
+    align-items: stretch;
+  }
+  .hero-title-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-template-logo { display: block; width: 100%; }
+  .hero-apps { width: 100%; }
+}
 </style>
 <script src="/site-footer.js?v=footer-aligned" defer></script>
 </head>
