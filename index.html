@@ -118,14 +118,17 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 .account-preview-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-block: 1rem; }
 .account-preview-bar > a:has(.patavan-banner) {
-  width: clamp(5rem, 26vw, 15rem);
+  width: clamp(6rem, 29vw, 17rem);
   margin-inline-start: min(29vw, 17rem);
 }
 .patavan-banner {
   display: block;
   width: 100%;
   height: auto;
-  mask-image: radial-gradient(ellipse 75% 69% at center, #000 65%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
 }
 @media (max-width: 40rem) {
   .account-preview-bar > a:has(.patavan-banner) { margin-inline-start: min(18vw, 5rem); }
