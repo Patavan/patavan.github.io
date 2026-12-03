@@ -3,7 +3,7 @@ for (const year of document.querySelectorAll("[data-copyright-year]")) {
 }
 
 const selectedLocale = new URLSearchParams(location.search).get("lang");
-const supportedLocales = new Set(["zh-CN", "ru", "ar", "it", "es", "pt", "fr", "el", "ja", "nl", "no"]);
+const supportedLocales = new Set(["zh-CN", "ru", "ar", "he", "it", "es", "pt", "fr", "el", "ja", "nl", "no"]);
 
 async function applyLocale(locale) {
   const languageCode = locale === "zh-CN" ? locale : locale.split("-")[0];
@@ -14,7 +14,7 @@ async function applyLocale(locale) {
     dictionary = await request.json();
   }
   document.documentElement.lang = locale;
-  if (locale === "ar") document.documentElement.dir = "rtl";
+  if (locale === "ar" || locale === "he") document.documentElement.dir = "rtl";
 
   const translateNode = (node) => {
     const original = node.nodeValue.trim();
