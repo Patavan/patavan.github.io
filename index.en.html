@@ -101,7 +101,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (min-width: 46rem) {
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(6rem, 17vw, 11rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) clamp(5rem, 12vw, 8rem) minmax(0, .8fr) minmax(0, 1fr);
     align-items: stretch;
   }
   .hero-title-card {
@@ -116,8 +116,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-social a[href*="instagram.com"] { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%225%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%226.8%22%20r%3D%221%22%20fill%3D%22black%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E"); }
 .group-social a[href*="facebook.com"] { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%2022v-9h3l.5-4H14V7c0-1%20.4-2%202-2h1.7V2H15c-3%200-5%201.8-5%205v2H7v4h3v9z%22%2F%3E%3C%2Fsvg%3E"); }
 
-.account-preview-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-block: 1rem; }
-.patavan-banner { display: block; width: clamp(5rem, 26vw, 15rem); height: auto; border-radius: .65rem; }
+.account-preview-bar { display: flex; justify-content: flex-end; margin-block: 1rem; }
+.hero > a:has(.patavan-banner) { align-self: center; width: min(100%, 16rem); }
+.patavan-banner { display: block; width: 100%; height: auto; border-radius: .65rem; }
 .account-preview-button {
   font: inherit; font-weight: 650; color: light-dark(#503477, #f3e5ff);
   background: light-dark(#f2e8fc, #403052); border: 1px solid light-dark(#ad92ca, #c5a9e3);
@@ -165,12 +166,12 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   <p>Apps – Designed and Developed by <span class="hero-credit-name">Michael Orend ©</span></p>
   </div>
   <img class="hero-template-logo" src="/template-logo-alt.png" alt="Earlier Template logo" width="176" height="176">
+  <a href="/bilder.en.html#patavan"><img class="patavan-banner" src="/patavan-banner.jpg" alt="Patavan" width="1672" height="941"></a>
   <a class="hero-apps" href="/apps.en.html">
     <span><strong>All apps</strong><small>Browse by platform</small></span>
   </a>
 </section>
 <div class="account-preview-bar">
-  <a href="/bilder.en.html#patavan"><img class="patavan-banner" src="/patavan-banner.jpg" alt="Patavan" width="1672" height="941"></a>
   <button type="button" class="account-preview-button" id="account-preview-open" aria-haspopup="dialog">My account</button>
 </div>
 <dialog class="account-preview" id="account-preview" aria-labelledby="account-preview-title" aria-describedby="account-preview-note">
