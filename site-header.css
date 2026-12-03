@@ -236,4 +236,5 @@
 }
 @media (max-width: 43rem) {
   .site-footer:has(.site-footer-actions) { grid-template-columns: minmax(0, 1fr); }
+  .site-footer-actions { justify-content: center; }
 }
