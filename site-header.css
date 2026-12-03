@@ -98,3 +98,14 @@
 .flag-de { display: inline-block; width: 1.15rem; height: .75rem; background: linear-gradient(#161616 33.33%, #d00 33.33% 66.66%, #ffce00 66.66%); border-radius: 2px; }
 .site-language + .site-feedback { margin-inline-start: 0; }
 .site-language summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.site-footer > span {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: .55rem .85rem;
+  border: 1px solid #cbd4e4;
+  border-color: light-dark(#cbd4e4, #586583);
+  border-radius: .65rem;
+  background-color: light-dark(#f8faff, #202536);
+  overflow-wrap: anywhere;
+}
