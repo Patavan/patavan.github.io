@@ -1,0 +1,3593 @@
+{
+  "schemaVersion": 1,
+  "revision": 6,
+  "channels": [
+    {
+      "id": "ard",
+      "name": "Das Erste",
+      "group": "nationwide",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "DasErste.de",
+      "broadcasterType": "publicService",
+      "mediaProviderID": "ard"
+    },
+    {
+      "id": "zdf",
+      "name": "ZDF",
+      "group": "nationwide",
+      "page": "https://www.zdf.de/live-tv",
+      "stream": "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/veryhigh/master.m3u8",
+      "dataSaverStream": "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/med/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "ZDF.de",
+      "broadcasterType": "publicService",
+      "travelAvailability": {
+        "scope": "regional",
+        "countries": [
+          "DE"
+        ],
+        "source": "https://www.zdf.de/fragen-und-antworten-zdf-streaming-100"
+      },
+      "mediaProviderID": "zdf"
+    },
+    {
+      "id": "arte",
+      "name": "arte",
+      "group": "culture",
+      "page": "https://www.arte.tv/de/live/",
+      "stream": "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "ARTE.de",
+      "broadcasterType": "publicService",
+      "mediaProviderID": "arte"
+    },
+    {
+      "id": "3sat",
+      "name": "3sat",
+      "group": "culture",
+      "page": "https://www.3sat.de/programm",
+      "stream": "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/veryhigh/master.m3u8",
+      "dataSaverStream": "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/med/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "3sat.de",
+      "broadcasterType": "publicService",
+      "travelAvailability": {
+        "scope": "regional",
+        "countries": [
+          "DE",
+          "AT",
+          "CH"
+        ],
+        "source": "https://www.3sat.de/service-und-hilfe/fragen-und-antworten-zur-neuen-mediathek-100.html"
+      }
+    },
+    {
+      "id": "kika",
+      "name": "KiKA",
+      "group": "nationwide",
+      "page": "https://www.kika.de/live/live-100",
+      "stream": "https://kikageohls.akamaized.net/hls/live/2022693/livetvkika_de/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "KiKA.de",
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "phoenix",
+      "name": "phoenix",
+      "group": "news",
+      "page": "https://www.phoenix.de/livestream.html",
+      "stream": "https://zdf-hls-19.akamaized.net/hls/live/2016502/de/veryhigh/master.m3u8",
+      "dataSaverStream": "https://zdf-hls-19.akamaized.net/hls/live/2016502/de/med/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "phoenix.de",
+      "broadcasterType": "publicService",
+      "travelAvailability": {
+        "scope": "regional",
+        "countries": [
+          "DE"
+        ],
+        "source": "https://www.zdf.de/fragen-und-antworten-zdf-streaming-100"
+      }
+    },
+    {
+      "id": "neo",
+      "name": "ZDFneo",
+      "group": "nationwide",
+      "page": "https://www.zdf.de/live-tv",
+      "stream": "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/veryhigh/master.m3u8",
+      "dataSaverStream": "https://zdf-hls-16.akamaized.net/hls/live/2016499/de/med/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "ZDFneo.de",
+      "broadcasterType": "publicService",
+      "travelAvailability": {
+        "scope": "regional",
+        "countries": [
+          "DE"
+        ],
+        "source": "https://www.zdf.de/fragen-und-antworten-zdf-streaming-100"
+      },
+      "mediaProviderID": "zdf"
+    },
+    {
+      "id": "zdfinfo",
+      "name": "ZDFinfo",
+      "group": "nationwide",
+      "page": "https://www.zdf.de/live-tv",
+      "stream": "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/veryhigh/master.m3u8",
+      "dataSaverStream": "https://zdf-hls-17.akamaized.net/hls/live/2016500/de/med/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "ZDFinfo.de",
+      "broadcasterType": "publicService",
+      "travelAvailability": {
+        "scope": "regional",
+        "countries": [
+          "DE"
+        ],
+        "source": "https://www.zdf.de/fragen-und-antworten-zdf-streaming-100"
+      },
+      "mediaProviderID": "zdf"
+    },
+    {
+      "id": "one",
+      "name": "ONE",
+      "group": "nationwide",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://mcdn-one.ard.de/ardone/hls/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "ONE.de",
+      "broadcasterType": "publicService",
+      "mediaProviderID": "ard"
+    },
+    {
+      "id": "alpha",
+      "name": "ARD alpha",
+      "group": "culture",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://mcdn.br.de/br/fs/ard_alpha/hls/de/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "ARDalpha.de",
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "tagesschau24",
+      "name": "tagesschau24",
+      "group": "news",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "tagesschau24.de",
+      "broadcasterType": "publicService",
+      "mediaProviderID": "ard"
+    },
+    {
+      "id": "br",
+      "name": "BR Fernsehen",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://mcdn.br.de/br/fs/bfs_sued/hls/de/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "BRFernsehenSued.de",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "hr",
+      "name": "hr-fernsehen",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://hrhlsde.akamaized.net/hls/live/2024526/hrhlsde/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "HR.de",
+      "region": {
+        "code": "DE-HE",
+        "name": "Hessen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "mdr",
+      "name": "MDR Fernsehen",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://mdrtvsnhls.akamaized.net/hls/live/2016928/mdrtvsn/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "MDRSachsen.de",
+      "region": {
+        "code": "DE-SN",
+        "name": "Sachsen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "ndr",
+      "name": "NDR Fernsehen",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_nds/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "NDR.de",
+      "region": {
+        "code": "DE-NI",
+        "name": "Niedersachsen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "rbb",
+      "name": "rbb Fernsehen",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://rbb-hls-berlin.akamaized.net/hls/live/2017824/rbb_berlin/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "RbbBerlin.de",
+      "region": {
+        "code": "DE-BE",
+        "name": "Berlin"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "bremen",
+      "name": "Radio Bremen TV",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://rbhlslive.akamaized.net/hls/live/2020435/rbfs/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "RadioBremenFernsehen.de",
+      "region": {
+        "code": "DE-HB",
+        "name": "Bremen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "sr",
+      "name": "SR Fernsehen",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://srfs.akamaized.net/hls/live/689649/srfsgeo/index.m3u8",
+      "countryCode": "DE",
+      "programmeID": "SRFernsehen.de",
+      "region": {
+        "code": "DE-SL",
+        "name": "Saarland"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "swr",
+      "name": "SWR Fernsehen",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://swrbwd-hls.akamaized.net/hls/live/2018672/swrbwd/master.m3u8",
+      "countryCode": "DE",
+      "programmeID": "SWRBadenWuerttemberg.de",
+      "region": {
+        "code": "DE-BW",
+        "name": "Baden-Württemberg"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "wdr",
+      "name": "WDR Fernsehen",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/live",
+      "stream": "https://wdrfs247.akamaized.net/hls/live/681509/wdr_msl4_fs247/index.m3u8",
+      "countryCode": "DE",
+      "programmeID": "WDRFernsehen.de",
+      "region": {
+        "code": "DE-NW",
+        "name": "Nordrhein-Westfalen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "rtl",
+      "name": "RTL",
+      "group": "commercial",
+      "page": "https://plus.rtl.de/rtl/live",
+      "provider": "RTL+",
+      "countryCode": "DE",
+      "programmeID": "RTL.de",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "vox",
+      "name": "VOX",
+      "group": "commercial",
+      "page": "https://plus.rtl.de/vox/live",
+      "provider": "RTL+",
+      "countryCode": "DE",
+      "programmeID": "VOX.de",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "rtl2",
+      "name": "RTLZWEI",
+      "group": "commercial",
+      "page": "https://plus.rtl.de/rtlzwei/live",
+      "provider": "RTL+",
+      "countryCode": "DE",
+      "programmeID": "RTLZWEI.de",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "ntv",
+      "name": "ntv",
+      "group": "news",
+      "page": "https://www.n-tv.de/mediathek/livestream/24-Stunden-ntv-Livestream-article9511936.html",
+      "countryCode": "DE",
+      "programmeID": "ntv.de",
+      "broadcasterType": "privateService",
+      "provider": "ntv",
+      "access": "freeProvider"
+    },
+    {
+      "id": "sat1",
+      "name": "Sat.1",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/sat1",
+      "provider": "Joyn",
+      "countryCode": "DE",
+      "programmeID": "SAT1.de",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "pro7",
+      "name": "ProSieben",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/prosieben",
+      "provider": "Joyn",
+      "countryCode": "DE",
+      "programmeID": "ProSieben.de",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "kabel",
+      "name": "Kabel Eins",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/kabel-eins",
+      "provider": "Joyn",
+      "countryCode": "DE",
+      "programmeID": "KabelEins.de",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "sixx",
+      "name": "sixx",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/sixx",
+      "provider": "Joyn",
+      "countryCode": "DE",
+      "programmeID": "sixx.de",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "dmax",
+      "name": "DMAX",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/dmax",
+      "provider": "Joyn",
+      "countryCode": "DE",
+      "programmeID": "DMAX.de",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "dw",
+      "name": "Deutsche Welle (English)",
+      "group": "news",
+      "page": "https://www.ardmediathek.de/live/deutsche-welle/Y3JpZDovL2RldXRzY2hld2VsbGUuZGUvTGl2ZXN0cmVhbS1EZXV0c2NoZVdlbGxl",
+      "countryCode": "DE",
+      "stream": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
+      "broadcasterType": "publicService",
+      "programmeID": "DW.de",
+      "languageCodes": [
+        "en"
+      ]
+    },
+    {
+      "id": "df1",
+      "name": "DF1",
+      "group": "commercial",
+      "page": "https://df1.de/",
+      "countryCode": "DE",
+      "programmeID": "DF1.de",
+      "stream": "https://d287776cjxyfeq.cloudfront.net/out/v1/08823cd7fba74508a5a577fd51dc41f6/index.m3u8",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "wdw",
+      "name": "Welt der Wunder",
+      "group": "culture",
+      "page": "https://www.weltderwunder.de/live-tv/",
+      "countryCode": "DE",
+      "programmeID": "WeltDerWunder.de",
+      "stream": "https://wdw.iptv-playoutcenter.de/wdw/wdw1/playlist.m3u8",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "dokusat",
+      "name": "Dokusat",
+      "group": "culture",
+      "page": "https://www.dokusat.de/",
+      "countryCode": "DE",
+      "programmeID": "DOKUSAT.de",
+      "stream": "https://dokusat.iptv-playoutcenter.de/dokusat/dokusat1/playlist.m3u8",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "welt",
+      "name": "WELT",
+      "group": "news",
+      "page": "https://www.joyn.de/live-tv/welt",
+      "countryCode": "DE",
+      "programmeID": "WELT.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "n24doku",
+      "name": "N24 Doku",
+      "group": "culture",
+      "page": "https://www.joyn.de/live-tv/n24-doku",
+      "countryCode": "DE",
+      "programmeID": "N24Doku.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "pro7maxx",
+      "name": "ProSieben Maxx",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/prosieben-maxx",
+      "countryCode": "DE",
+      "programmeID": "ProSiebenMAXX.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "kabeldoku",
+      "name": "Kabel Eins Doku",
+      "group": "culture",
+      "page": "https://www.joyn.de/live-tv/kabel-eins-doku",
+      "countryCode": "DE",
+      "programmeID": "KabelEinsDoku.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "sat1gold",
+      "name": "Sat.1 Gold",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/sat1-gold",
+      "countryCode": "DE",
+      "programmeID": "SAT1GOLD.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "tele5",
+      "name": "TELE 5",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/tele-5",
+      "countryCode": "DE",
+      "programmeID": "TELE5.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "tlc",
+      "name": "TLC",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/tlc",
+      "countryCode": "DE",
+      "programmeID": "TLC.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "hgtv",
+      "name": "HGTV",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/hgtv",
+      "countryCode": "DE",
+      "programmeID": "HGTV.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "comedycentral",
+      "name": "Comedy Central",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/comedy-central",
+      "countryCode": "DE",
+      "programmeID": "ComedyCentral.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "nick",
+      "name": "Nickelodeon",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/nickelodeon",
+      "countryCode": "DE",
+      "programmeID": "Nick.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "deluxe",
+      "name": "DELUXE MUSIC",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/deluxe-music",
+      "countryCode": "DE",
+      "programmeID": "DELUXEMUSIC.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "sport1",
+      "name": "SPORT1",
+      "group": "sports",
+      "page": "https://www.joyn.de/live-tv/sport1",
+      "countryCode": "DE",
+      "programmeID": "SPORT1.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "eurosport",
+      "name": "Eurosport 1",
+      "group": "sports",
+      "page": "https://www.joyn.de/live-tv/eurosport1",
+      "countryCode": "DE",
+      "programmeID": "Eurosport1.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "wetter",
+      "name": "wetter.com TV",
+      "group": "news",
+      "page": "https://www.joyn.de/live-tv/wetter-com",
+      "countryCode": "DE",
+      "programmeID": "wettercomTV.de",
+      "provider": "Joyn",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "kabelclassics",
+      "name": "Kabel Eins Classics",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/kabel-eins-classics",
+      "countryCode": "DE",
+      "programmeID": "KabelEinsCLASSICS.de",
+      "provider": "Joyn",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "sat1emotions",
+      "name": "Sat.1 emotions",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/sat1-emotions",
+      "countryCode": "DE",
+      "programmeID": "SAT1emotions.de",
+      "provider": "Joyn",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "pro7fun",
+      "name": "ProSieben Fun",
+      "group": "commercial",
+      "page": "https://www.joyn.de/live-tv/prosieben-fun",
+      "countryCode": "DE",
+      "programmeID": "ProSiebenFUN.de",
+      "provider": "Joyn",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "rtlup",
+      "name": "RTLup",
+      "group": "commercial",
+      "page": "https://plus.rtl.de/rtlup/live",
+      "countryCode": "DE",
+      "programmeID": "RTLup.de",
+      "provider": "RTL+",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "voxup",
+      "name": "VOXup",
+      "group": "commercial",
+      "page": "https://plus.rtl.de/voxup/live",
+      "countryCode": "DE",
+      "programmeID": "VOXup.de",
+      "provider": "RTL+",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "nitro",
+      "name": "NITRO",
+      "group": "commercial",
+      "page": "https://plus.rtl.de/nitro/live",
+      "countryCode": "DE",
+      "programmeID": "NITRO.de",
+      "provider": "RTL+",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "superrtl",
+      "name": "SUPER RTL",
+      "group": "commercial",
+      "page": "https://plus.rtl.de/super-rtl/live",
+      "countryCode": "DE",
+      "programmeID": "SUPERRTLRTLSuper.de",
+      "provider": "RTL+",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "toggoplus",
+      "name": "TOGGO plus",
+      "group": "commercial",
+      "page": "https://plus.rtl.de/toggo-plus/live",
+      "countryCode": "DE",
+      "programmeID": "TOGGOplus.de",
+      "provider": "RTL+",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "rtlcrime",
+      "payTV": true,
+      "name": "RTL Crime",
+      "group": "commercial",
+      "page": "https://plus.rtl.de/rtl-crime/live",
+      "countryCode": "DE",
+      "programmeID": "RTLCrime.de",
+      "provider": "RTL+",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "rtlpassion",
+      "payTV": true,
+      "name": "RTL Passion",
+      "group": "commercial",
+      "page": "https://plus.rtl.de/rtl-passion/live",
+      "countryCode": "DE",
+      "programmeID": "RTLPassion.de",
+      "provider": "RTL+",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "rtlliving",
+      "payTV": true,
+      "name": "RTL Living",
+      "group": "commercial",
+      "page": "https://plus.rtl.de/rtl-living/live",
+      "countryCode": "DE",
+      "programmeID": "RTLLiving.de",
+      "provider": "RTL+",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "geo",
+      "name": "GEO Television",
+      "group": "commercial",
+      "page": "https://plus.rtl.de/geo-television/live",
+      "countryCode": "DE",
+      "programmeID": "GEOTelevision.de",
+      "provider": "RTL+",
+      "access": "subscription",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-nick-cc-plus1",
+      "name": "Nick/CC+1",
+      "group": "kids",
+      "page": "https://zattoo.com/live/nick_cc_plus1",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-mtvgermany",
+      "name": "MTV Deutschland",
+      "group": "music",
+      "page": "https://zattoo.com/live/mtvgermany",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "MTV.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-br-nord",
+      "name": "BR Fernsehen Nord",
+      "group": "regional",
+      "page": "https://www.br.de/br-fernsehen/index.html",
+      "countryCode": "DE",
+      "programmeID": "BR.de",
+      "logoBackground": "dark",
+      "stream": "https://mcdn.br.de/br/fs/bfs_nord/hls/de/master.m3u8",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-more-than-sports-tv-de",
+      "name": "More Than Sports TV",
+      "group": "sports",
+      "page": "https://zattoo.com/live/more_than_sports_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "MoreThanSportsTV.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-swr-fernsehen-rp",
+      "name": "SWR Rheinland-Pfalz",
+      "group": "regional",
+      "page": "https://www.swrfernsehen.de/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "SWRSR.de",
+      "stream": "https://swrrpd-hls.akamaized.net/hls/live/2018676/swrrpd/master.m3u8",
+      "region": {
+        "code": "DE-RP",
+        "name": "Rheinland-Pfalz"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-rocketbeans",
+      "name": "Rocket Beans TV",
+      "group": "commercial",
+      "page": "https://zattoo.com/live/rocketbeans",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "RocketBeansTV.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-euronewsgerman",
+      "name": "Euronews Deutsch",
+      "group": "news",
+      "page": "https://zattoo.com/live/euronewsgerman",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService",
+      "programmeID": "EuronewsDeutschland.de"
+    },
+    {
+      "id": "de-ric",
+      "name": "RiC",
+      "group": "kids",
+      "page": "https://zattoo.com/live/ric",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "RiC.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-sonnenklartv",
+      "name": "Sonnenklar TV",
+      "group": "commercial",
+      "page": "https://zattoo.com/live/sonnenklartv",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "sonnenklarTV.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-one-music-television-de",
+      "name": "One Music Television",
+      "group": "music",
+      "page": "https://zattoo.com/live/one_music_television_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "ONEMUSICTELEVISION.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-deutschesmusikfernsehen",
+      "name": "DMF",
+      "group": "music",
+      "page": "https://zattoo.com/live/deutschesmusikfernsehen",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "DMF.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-zwei-music-television-de",
+      "name": "Zwei Music Television",
+      "group": "music",
+      "page": "https://zattoo.com/live/zwei_music_television_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "ZWEIMUSICTELEVISION.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-ndr-hamburg",
+      "name": "NDR Hamburg",
+      "group": "regional",
+      "page": "https://www.ndr.de/fernsehen/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "NDRHamburg.de",
+      "stream": "https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_hh/master.m3u8",
+      "region": {
+        "code": "DE-HH",
+        "name": "Hamburg"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-mdr-sachsen-anhalt",
+      "name": "MDR SACHSEN-ANHALT",
+      "group": "regional",
+      "page": "https://zattoo.com/live/mdr-sachsen-anhalt",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "MDRSachsenAnhalt.de",
+      "region": {
+        "code": "DE-ST",
+        "name": "Sachsen-Anhalt"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-rbb-brandenburg",
+      "name": "rbb Brandenburg",
+      "group": "regional",
+      "page": "https://www.rbb-online.de/fernsehen/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "RbbBrandenburg.de",
+      "stream": "https://rbb-hls-brandenburg.akamaized.net/hls/live/2017825/rbb_brandenburg/master.m3u8",
+      "region": {
+        "code": "DE-BB",
+        "name": "Brandenburg"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-mdr-thueringen",
+      "name": "MDR THÜRINGEN",
+      "group": "regional",
+      "page": "https://zattoo.com/live/mdr-thueringen",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "MDRThueringen.de",
+      "region": {
+        "code": "DE-TH",
+        "name": "Thüringen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-bibeltv",
+      "name": "Bibel TV",
+      "group": "commercial",
+      "page": "https://www.bibeltv.de/livestreams/bibel-tv",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "BibelTV.de",
+      "stream": "https://bibeltv01.iptv-playoutcenter.de/bibeltv01/bibeltv01.stream_all/playlist.m3u8",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-ndr-schleswig-holstein",
+      "name": "NDR Schleswig-Holstein",
+      "group": "regional",
+      "page": "https://www.ndr.de/fernsehen/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "NDRSchleswigHolstein.de",
+      "stream": "https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_sh/master.m3u8",
+      "region": {
+        "code": "DE-SH",
+        "name": "Schleswig-Holstein"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-ndr-mv",
+      "name": "NDR Mecklenburg-Vorpommern",
+      "group": "regional",
+      "page": "https://www.ndr.de/fernsehen/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "NDRMecklenburgVorpommern.de",
+      "stream": "https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_mv/master.m3u8",
+      "region": {
+        "code": "DE-MV",
+        "name": "Mecklenburg-Vorpommern"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-wdr-aachen",
+      "name": "WDR Aachen",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/wdr/live/wdr/Y3JpZDovL3dkci5kZS9CZWl0cmFnLWE3ODUyMDIwLWQyMjctNDcwZi05NTJlLTJiOWQxMzcyZWQzMA",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "WDRAachen.de",
+      "stream": "https://wdr-live.ard-mcdn.de/wdr/aachen/hls/de/master.m3u8",
+      "region": {
+        "code": "DE-NW",
+        "name": "Nordrhein-Westfalen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-wdr-bielefeld",
+      "name": "WDR Bielefeld",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/wdr/live/wdr/Y3JpZDovL3dkci5kZS9CZWl0cmFnLWY5Y2NlNzQ3LTgxOTAtNDZjZi05ZGZkLWE1YzBhYWJiOWQ0Mg",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "WDRBielefeld.de",
+      "stream": "https://wdr-live.ard-mcdn.de/wdr/bielefeld/hls/de/master.m3u8",
+      "region": {
+        "code": "DE-NW",
+        "name": "Nordrhein-Westfalen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-wdr-bonn",
+      "name": "WDR Bonn",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/wdr/live/wdr/Y3JpZDovL3dkci5kZS9CZWl0cmFnLTQyY2FmYmExLWRjMGUtNDA5OS1iNDY4LWNhNGJjYjk2NzNhMA",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "WDRBonn.de",
+      "stream": "https://wdr-live.ard-mcdn.de/wdr/bonn/hls/de/master.m3u8",
+      "region": {
+        "code": "DE-NW",
+        "name": "Nordrhein-Westfalen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-wdr-dortmund",
+      "name": "WDR Dortmund",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/wdr/live/wdr/Y3JpZDovL3dkci5kZS9CZWl0cmFnLTA0ZTc1MTM1LTQwNzUtNDljYy05ZjUyLTI3ZDM2MzA1NzQ2Mw",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "WDRDortmund.de",
+      "stream": "https://wdr-live.ard-mcdn.de/wdr/dortmund/hls/de/master.m3u8",
+      "region": {
+        "code": "DE-NW",
+        "name": "Nordrhein-Westfalen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-wdr-duesseldorf",
+      "name": "WDR Düsseldorf",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/wdr/live/wdr/Y3JpZDovL3dkci5kZS9CZWl0cmFnLTYwNDU0M2E2LTc2YjAtNGE5Yi1hMDNjLTM5NmJjN2Q1YWUwYQ",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "WDRDuesseldorf.de",
+      "stream": "https://wdr-live.ard-mcdn.de/wdr/duesseldorf/hls/de/master.m3u8",
+      "region": {
+        "code": "DE-NW",
+        "name": "Nordrhein-Westfalen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-muenchen-tv",
+      "name": "München TV",
+      "group": "regional",
+      "page": "https://www.muenchen.tv/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "muenchentv.de",
+      "stream": "https://muenchentv.iptv-playoutcenter.de/muenchentv/muenchentv.stream_1/playlist.m3u8",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-baden-tv-de",
+      "name": "Baden TV",
+      "group": "regional",
+      "page": "https://zattoo.com/live/baden_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "BadenTV.de",
+      "region": {
+        "code": "DE-BW",
+        "name": "Baden-Württemberg"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-saarland-fernsehen1",
+      "name": "Saarland Fernsehen 1",
+      "group": "regional",
+      "page": "https://zattoo.com/live/saarland_fernsehen1",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "region": {
+        "code": "DE-SL",
+        "name": "Saarland"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-franken-fernsehen",
+      "name": "Franken Fernsehen",
+      "group": "regional",
+      "page": "https://www.frankenfernsehen.tv/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "FrankenFernsehen.de",
+      "stream": "https://frankentv.iptv-playoutcenter.de/frankentv/frankentv.stream_1/playlist.m3u8",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-a-tv",
+      "name": "a.tv",
+      "group": "regional",
+      "page": "https://www.augsburg.tv/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "ATV.de",
+      "stream": "https://stream02.welocal.stream/stream/fhd-augsburgtv_104951/ngrp:stream_all/playlist.m3u8",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-allgaeu-tv-de",
+      "name": "Allgäu TV",
+      "group": "regional",
+      "page": "https://www.xn--allgu-jra.tv/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "AllgaeuTV.de",
+      "stream": "https://stream01.welocal.stream/stream/fhd-allgaeutv_25679/ngrp:stream_all/playlist.m3u8",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-baden-tv-sued-de",
+      "name": "Baden TV Süd",
+      "group": "regional",
+      "page": "https://zattoo.com/live/baden_tv_sued_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "region": {
+        "code": "DE-BW",
+        "name": "Baden-Württemberg"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-nrwision",
+      "name": "NRWision",
+      "group": "regional",
+      "page": "https://www.nrwision.de/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "NRWision.de",
+      "stream": "https://fms.nrwision.de/live/ngrp:livestreamHD.stream/playlist.m3u8",
+      "region": {
+        "code": "DE-NW",
+        "name": "Nordrhein-Westfalen"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-wdr-duisburg",
+      "name": "WDR Duisburg",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/wdr/live/wdr/Y3JpZDovL3dkci5kZS9CZWl0cmFnLWU2ZDc5ZWJhLTQxMTItNDk0My04ZTU0LWM5NDNlZTVkNTU0ZA",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "WDRDuisburg.de",
+      "stream": "https://wdr-live.ard-mcdn.de/wdr/duisburg/hls/de/master.m3u8",
+      "region": {
+        "code": "DE-NW",
+        "name": "Nordrhein-Westfalen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-ok4-koblenz-de",
+      "name": "OK4",
+      "group": "regional",
+      "page": "https://www.ok4.tv/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "OK4.de",
+      "stream": "https://s.ok54.de/abr_ok4/live/playlist.m3u8",
+      "region": {
+        "code": "DE-RP",
+        "name": "Rheinland-Pfalz"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-wdr-muenster",
+      "name": "WDR Münster",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/wdr/live/wdr/Y3JpZDovL3dkci5kZS9CZWl0cmFnLWI2YjljOWZiLWMzY2EtNGQ4ZS04ODNhLTJiMDY5ODFiZTRlYg",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "WDRMuenster.de",
+      "stream": "https://wdr-live.ard-mcdn.de/wdr/muensterland/hls/de/master.m3u8",
+      "region": {
+        "code": "DE-NW",
+        "name": "Nordrhein-Westfalen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-wdr-essen",
+      "name": "WDR Essen",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/wdr/live/wdr/Y3JpZDovL3dkci5kZS9CZWl0cmFnLTI2NGVlMGNiLTM4NjktNGRjNC1hM2Y1LTc2YzkzNTc4MWNmMA",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "WDREssen.de",
+      "stream": "https://wdr-live.ard-mcdn.de/wdr/essen/hls/de/master.m3u8",
+      "region": {
+        "code": "DE-NW",
+        "name": "Nordrhein-Westfalen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-wdr-wuppertal",
+      "name": "WDR Wuppertal",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/wdr/live/wdr/Y3JpZDovL3dkci5kZS9CZWl0cmFnLWIyYjM2ZDkwLTAxZjYtNDkyNy1iZmNhLTI3OWQ4YjdlN2E5NQ",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "WDRWuppertal.de",
+      "stream": "https://wdr-live.ard-mcdn.de/wdr/wuppertal/hls/de/master.m3u8",
+      "region": {
+        "code": "DE-NW",
+        "name": "Nordrhein-Westfalen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-ok-weinstrasse-de",
+      "name": "OK Weinstraße",
+      "group": "regional",
+      "page": "https://zattoo.com/live/ok_weinstrasse_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "OKWeinstrasse.de",
+      "region": {
+        "code": "DE-RP",
+        "name": "Rheinland-Pfalz"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-wdr-siegen",
+      "name": "WDR Siegen",
+      "group": "regional",
+      "page": "https://www.ardmediathek.de/wdr/live/wdr/Y3JpZDovL3dkci5kZS9CZWl0cmFnLWRhNTVlOTEwLWE1NTktNGFmZi1iYWMyLTQwZDc5YTEyNTNhNw",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "WDRSiegen.de",
+      "stream": "https://wdr-live.ard-mcdn.de/wdr/siegen/hls/de/master.m3u8",
+      "region": {
+        "code": "DE-NW",
+        "name": "Nordrhein-Westfalen"
+      },
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-nahe-tv-de",
+      "name": "nahe TV",
+      "group": "regional",
+      "page": "https://zattoo.com/live/nahe_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "region": {
+        "code": "DE-RP",
+        "name": "Rheinland-Pfalz"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-oberpfalz-tv-de",
+      "name": "Oberpfalz TV",
+      "group": "regional",
+      "page": "https://www.otv.de/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "OberpfalzTV.de",
+      "stream": "https://oberpfalztv.iptv-playoutcenter.de/oberpfalztv/oberpfalztv.stream_1/playlist.m3u8",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-ok54-trier-de",
+      "name": "OK54 Bürgerrundfunk Trier",
+      "group": "regional",
+      "page": "https://ok54.de/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "stream": "https://s.ok54.de/ott/webstream/tv/webstream_720p/playlist.m3u8",
+      "region": {
+        "code": "DE-RP",
+        "name": "Rheinland-Pfalz"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-rheinlokal-de",
+      "name": "rheinlOKal",
+      "group": "regional",
+      "page": "https://zattoo.com/live/rheinlokal_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "rheinlOKal.de",
+      "region": {
+        "code": "DE-RP",
+        "name": "Rheinland-Pfalz"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-tv-mainfranken-de",
+      "name": "TV Mainfranken",
+      "group": "regional",
+      "page": "https://zattoo.com/live/tv_mainfranken_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "TVMainfranken.de",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-rfo-de",
+      "name": "rfo",
+      "group": "regional",
+      "page": "https://zattoo.com/live/rfo_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "RFO.de",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-tv-oberfranken-de",
+      "name": "TV Oberfranken",
+      "group": "regional",
+      "page": "https://www.tvo.de/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "TVOberfranken.de",
+      "stream": "https://tvoberfranken.iptv-playoutcenter.de/tvoberfranken/tvoberfranken.stream_1/playlist.m3u8",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-oktv-suedwestpfalz-de",
+      "name": "OKTV Südwestpfalz",
+      "group": "regional",
+      "page": "https://zattoo.com/live/oktv_suedwestpfalz_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "region": {
+        "code": "DE-RP",
+        "name": "Rheinland-Pfalz"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-ok-kaiserslautern-de",
+      "name": "OK Kaiserslautern",
+      "group": "regional",
+      "page": "https://zattoo.com/live/ok_kaiserslautern_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "region": {
+        "code": "DE-RP",
+        "name": "Rheinland-Pfalz"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-niederbayern-tv-landshut-de",
+      "name": "Niederbayern TV Landshut",
+      "group": "regional",
+      "page": "https://landshut.niederbayerntv.de/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "NiederbayernTVLandshut.de",
+      "stream": "https://stream03.welocal.stream/stream/fhd-nbylandshut_75262/ngrp:stream_all/index.m3u8",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-oktv-mainz-de",
+      "name": "OKTV Mainz",
+      "group": "regional",
+      "page": "https://zattoo.com/live/oktv_mainz_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "OKTVMainz.de",
+      "region": {
+        "code": "DE-RP",
+        "name": "Rheinland-Pfalz"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-regio-tv-schwaben-de",
+      "name": "Regio TV Schwaben",
+      "group": "regional",
+      "page": "https://zattoo.com/live/regio_tv_schwaben_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-tv-ingolstadt-de",
+      "name": "TV Ingolstadt",
+      "group": "regional",
+      "page": "https://www.tvingolstadt.de/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "tvingolstadt.de",
+      "stream": "https://stream01.welocal.stream/stream/fhd-tvingolstadt_44349/ngrp:stream_all/playlist.m3u8",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-tva-ostbayern-de",
+      "name": "TVA Ostbayern",
+      "group": "regional",
+      "page": "https://www.tvaktuell.com/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "TVAOstbayern.de",
+      "stream": "https://tvaktuellr.iptv-playoutcenter.de/tvaktuellr/tvaktuellr.stream_1/playlist.m3u8",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-niederbayern-tv-deggendorf-de",
+      "name": "Niederbayern TV Deggendorf-Straubing",
+      "group": "regional",
+      "page": "https://deggendorf.niederbayerntv.de/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "NiederbayernTVDeggendorfStraubing.de",
+      "stream": "https://stream03.welocal.stream/stream/fhd-nbydeggendorf_99148/ngrp:stream_all/index.m3u8",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-niederbayern-tv-passau-de",
+      "name": "Niederbayern TV Passau",
+      "group": "regional",
+      "page": "https://passau.niederbayerntv.de/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "NiederbayernTVPassau.de",
+      "stream": "https://stream03.welocal.stream/stream/fhd-nbypassau_49171/ngrp:stream_all/index.m3u8",
+      "region": {
+        "code": "DE-BY",
+        "name": "Bayern"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-21-jump-street-de",
+      "name": "21 Jump Street",
+      "group": "movies",
+      "page": "https://zattoo.com/live/21_jump_street_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-abschnitt-40-de",
+      "name": "Abschnitt 40",
+      "group": "movies",
+      "page": "https://zattoo.com/live/abschnitt_40_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-all-romance-rakuten-tv-de",
+      "name": "All Romance by Rakuten TV",
+      "group": "movies",
+      "page": "https://zattoo.com/live/all_romance_rakuten_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-alles-action-rakuten-tv-de",
+      "name": "Alles Action by Rakuten TV",
+      "group": "movies",
+      "page": "https://zattoo.com/live/alles_action_rakuten_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-amasia-de",
+      "name": "Amasia",
+      "group": "movies",
+      "page": "https://zattoo.com/live/amasia_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-andromeda-de",
+      "name": "Andromeda",
+      "group": "movies",
+      "page": "https://zattoo.com/live/andromeda_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-ard-plus-krimi-de",
+      "name": "ARD Plus Krimi",
+      "group": "movies",
+      "page": "https://zattoo.com/live/ard_plus_krimi_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "programmeID": "ARDPlusKrimiklassiker.de",
+      "logoBackground": "dark",
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-ard-plus-lindenstrasse-de",
+      "name": "ARD Plus Lindenstraße",
+      "group": "movies",
+      "page": "https://zattoo.com/live/ard_plus_lindenstrasse_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "programmeID": "Lindenstrasse.de",
+      "logoBackground": "dark",
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-auf-achse-de",
+      "name": "Auf Achse",
+      "group": "movies",
+      "page": "https://zattoo.com/live/auf_achse_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-bbc-series-de",
+      "name": "BBC Series",
+      "group": "movies",
+      "page": "https://zattoo.com/live/bbc_series_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "BBCSeries.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-beverly-hills-90210-de",
+      "name": "Beverly Hills 90210",
+      "group": "movies",
+      "page": "https://zattoo.com/live/beverly_hills_90210_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-big-brother-classics-de",
+      "name": "Big Brother Classics",
+      "group": "movies",
+      "page": "https://zattoo.com/live/big_brother_classics_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "BigBrotherClassics.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-bronco-de",
+      "name": "Bronco",
+      "group": "movies",
+      "page": "https://zattoo.com/live/bronco_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "Bronco.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-comedy-und-shows-de",
+      "name": "Comedy & Shows: Powered by Banijay",
+      "group": "movies",
+      "page": "https://zattoo.com/live/comedy_und_shows_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "programmeID": "ComedyandShows.de",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-commissario-montalbano-de",
+      "name": "Commissario Montalbano",
+      "group": "movies",
+      "page": "https://zattoo.com/live/commissario_montalbano_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-crime-time-de",
+      "name": "CRIME TIME",
+      "group": "movies",
+      "page": "https://zattoo.com/live/crime_time_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "CRIMETIME.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-defa-tv-de",
+      "name": "DEFA TV",
+      "group": "movies",
+      "page": "https://zattoo.com/live/defa_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "DEFATV.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-don-matteo-de",
+      "name": "Don Matteo",
+      "group": "movies",
+      "page": "https://zattoo.com/live/don_matteo_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-fabella-de",
+      "name": "Fabella",
+      "group": "movies",
+      "page": "https://zattoo.com/live/fabella_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "Fabella.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-familie-dr-kleist-fast-de",
+      "name": "Familie Dr. Kleist",
+      "group": "movies",
+      "page": "https://zattoo.com/live/familie_dr_kleist_fast_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-filmgold-de",
+      "name": "Filmgold",
+      "group": "movies",
+      "page": "https://zattoo.com/live/filmgold_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "FILMGOLD.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-grjngo-de",
+      "name": "Grjngo",
+      "group": "movies",
+      "page": "https://zattoo.com/live/grjngo_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "Grjngo.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-h2o-and-friends-int",
+      "name": "H2O & Friends",
+      "group": "kids",
+      "page": "https://zattoo.com/live/h2o_and_friends_int",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-herzfrequenz-de",
+      "name": "Herzfrequenz",
+      "group": "movies",
+      "page": "https://zattoo.com/live/herzfrequenz_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "Herzfrequenz.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-himmlisches-kino-de",
+      "name": "Himmlisches Kino",
+      "group": "movies",
+      "page": "https://zattoo.com/live/himmlisches_kino_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "HimmlischesKino.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-kultkrimi-de",
+      "name": "KultKrimi",
+      "group": "movies",
+      "page": "https://zattoo.com/live/kultkrimi_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "KultKrimi.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-ladykracher-de",
+      "name": "Ladykracher",
+      "group": "movies",
+      "page": "https://zattoo.com/live/ladykracher_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "Ladykracher.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-moviedome-de",
+      "name": "Moviedome",
+      "group": "movies",
+      "page": "https://zattoo.com/live/moviedome_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "MOVIEDOME.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-moviedome-family-de",
+      "name": "Moviedome Family",
+      "group": "movies",
+      "page": "https://zattoo.com/live/moviedome_family_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "MOVIEDOMEFamily.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-naruto-de",
+      "name": "Naruto",
+      "group": "kids",
+      "page": "https://zattoo.com/live/naruto_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "Naruto.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-netzkino-fast-de",
+      "name": "Netzkino",
+      "group": "movies",
+      "page": "https://zattoo.com/live/netzkino_fast_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "Netzkino.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-pastewka-de",
+      "name": "Pastewka",
+      "group": "movies",
+      "page": "https://zattoo.com/live/pastewka_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "Pastewka.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-rauchende-colts-de",
+      "name": "Rauchende Colts",
+      "group": "movies",
+      "page": "https://zattoo.com/live/rauchende_colts_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-serien-plus-de",
+      "name": "Serien+",
+      "group": "movies",
+      "page": "https://zattoo.com/live/serien_plus_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-sooner-de",
+      "name": "Sooner",
+      "group": "movies",
+      "page": "https://zattoo.com/live/sooner_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-spooks-de",
+      "name": "Spooks",
+      "group": "movies",
+      "page": "https://zattoo.com/live/spooks_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-stand-up-comedy-de",
+      "name": "Stand-Up Comedy",
+      "group": "movies",
+      "page": "https://zattoo.com/live/stand_up_comedy_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "StandUpComedy.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-stromberg-de",
+      "name": "Stromberg",
+      "group": "movies",
+      "page": "https://zattoo.com/live/stromberg_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "Stromberg.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-talk-now-de",
+      "name": "Talk? Now!",
+      "group": "movies",
+      "page": "https://zattoo.com/live/talk_now_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "TalkNow.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-telenovela-zdf-de",
+      "name": "Telenovela ZDF",
+      "group": "movies",
+      "page": "https://zattoo.com/live/telenovela_zdf_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "TelenovelaZDF.de",
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-top-filme-de",
+      "name": "Top Filme",
+      "group": "movies",
+      "page": "https://zattoo.com/live/top_filme_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "TopFilme.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-bbc-top-gear-de",
+      "name": "Top Gear",
+      "group": "movies",
+      "page": "https://zattoo.com/live/bbc_top_gear_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService",
+      "programmeID": "BBCTopGear.de"
+    },
+    {
+      "id": "de-top-sci-fi-de",
+      "name": "Top Sci-Fi",
+      "group": "movies",
+      "page": "https://zattoo.com/live/top_sci_fi_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "TopSciFi.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-top-true-crime-de",
+      "name": "Top True Crime",
+      "group": "movies",
+      "page": "https://zattoo.com/live/top_true_crime_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "TopTrueCrime.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-wedo-movies-de",
+      "name": "wedo movies",
+      "group": "movies",
+      "page": "https://zattoo.com/live/wedo_movies_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService",
+      "programmeID": "wedotvMovies.de"
+    },
+    {
+      "id": "de-wedo-true-stories-de",
+      "name": "wedo true stories",
+      "group": "movies",
+      "page": "https://zattoo.com/live/wedo_true_stories_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService",
+      "programmeID": "wedotvTrueStories.de"
+    },
+    {
+      "id": "de-akiba-anime-de",
+      "name": "Akiba Anime",
+      "group": "kids",
+      "page": "https://zattoo.com/live/akiba_anime_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-ard-plus-zoo-de",
+      "name": "ARD Plus Zoo",
+      "group": "culture",
+      "page": "https://zattoo.com/live/ard_plus_zoo_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-bbc-earth-de",
+      "name": "BBC Earth",
+      "group": "culture",
+      "page": "https://zattoo.com/live/bbc_earth_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-bbc-history-de",
+      "name": "BBC History",
+      "group": "culture",
+      "page": "https://zattoo.com/live/bbc_history_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "BBCHistory.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-bbc-lifestyle-de",
+      "name": "BBC Lifestyle",
+      "group": "culture",
+      "page": "https://zattoo.com/live/bbc_lifestyle_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "BBCLifestyle.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-curiosity-now-de",
+      "name": "Curiosity Now",
+      "group": "culture",
+      "page": "https://zattoo.com/live/curiosity_now_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "CuriosityNow.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-destination-360-de",
+      "name": "Destination 360",
+      "group": "culture",
+      "page": "https://zattoo.com/live/destination_360_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-farmland-tv-de",
+      "name": "FarmLandTV",
+      "group": "culture",
+      "page": "https://zattoo.com/live/farmland_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-just-cooking-de",
+      "name": "JUST COOKING",
+      "group": "culture",
+      "page": "https://zattoo.com/live/just_cooking_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "JUSTCOOKING.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-just-fishing-de",
+      "programmeID": "JustFishing.ch",
+      "programmeFeedCountry": "CH",
+      "name": "Just.fishing",
+      "group": "culture",
+      "page": "https://zattoo.com/live/just_fishing_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-landlust-tv-de",
+      "name": "Landlust TV",
+      "group": "culture",
+      "page": "https://zattoo.com/live/landlust_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "LandlustTV.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-lucky-dog-de",
+      "name": "Lucky Dog",
+      "group": "culture",
+      "page": "https://zattoo.com/live/lucky_dog_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-marcopolo",
+      "name": "Marco Polo TV",
+      "group": "culture",
+      "page": "https://zattoo.com/live/marcopolo",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "MarcoPoloTV.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-one-terra-de",
+      "name": "One TERRA",
+      "group": "culture",
+      "page": "https://zattoo.com/live/one_terra_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "OneTerra.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-royalworld-de",
+      "name": "Royalworld",
+      "group": "culture",
+      "page": "https://zattoo.com/live/royalworld_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "Royalworld.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-spiegel-tv-de",
+      "name": "Spiegel TV",
+      "group": "culture",
+      "page": "https://zattoo.com/live/spiegel_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "SPIEGELTV.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-spiegel-tv-action-and-crime-de",
+      "name": "Spiegel TV action+crime",
+      "group": "culture",
+      "page": "https://zattoo.com/live/spiegel_tv_action_and_crime_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "SPIEGELTVactioncrime.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-spiegel-tv-konflikte-de",
+      "name": "Spiegel TV Konflikte",
+      "group": "culture",
+      "page": "https://zattoo.com/live/spiegel_tv_konflikte_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "SPIEGELTVKonflikte.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-tempora-tv-de",
+      "name": "Tempora TV",
+      "group": "culture",
+      "page": "https://zattoo.com/live/tempora_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "TemporaTV.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-terra-mater-wild-de",
+      "name": "Terra Mater Wild",
+      "group": "culture",
+      "page": "https://zattoo.com/live/terra_mater_wild_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "TerraMaterWILD.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-time-2-rlx-de",
+      "name": "time2Rlx",
+      "group": "culture",
+      "page": "https://zattoo.com/live/time_2_rlx_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "time2Rlx.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-wedo-big-stories-de",
+      "programmeID": "Wedobigstories.ch",
+      "programmeFeedCountry": "CH",
+      "name": "wedo big stories",
+      "group": "culture",
+      "page": "https://zattoo.com/live/wedo_big_stories_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-wheels-and-steel-de",
+      "name": "Wheels & Steel",
+      "group": "culture",
+      "page": "https://zattoo.com/live/wheels_and_steel_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-xplore-de",
+      "name": "XPLORE",
+      "group": "culture",
+      "page": "https://zattoo.com/live/xplore_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "XPLORE.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-zdf-kocht-de",
+      "name": "ZDF kocht!",
+      "group": "culture",
+      "page": "https://zattoo.com/live/zdf_kocht_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-zdf-zu-hause-de",
+      "name": "ZDF zu Hause",
+      "group": "culture",
+      "page": "https://zattoo.com/live/zdf_zu_hause_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "publicService"
+    },
+    {
+      "id": "de-dazn-fast-de",
+      "name": "DAZN FAST",
+      "group": "sports",
+      "page": "https://zattoo.com/live/dazn_fast_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "DAZNFAST.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-dazn-rise-de",
+      "name": "DAZN RISE",
+      "group": "sports",
+      "page": "https://zattoo.com/live/dazn_rise_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "DAZNRISE.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-dfb-tv-de",
+      "name": "DFB.TV",
+      "group": "sports",
+      "page": "https://zattoo.com/live/dfb_tv_de",
+      "provider": "Zattoo",
+      "access": "subscription",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-dyn-sport-mix-de",
+      "name": "Dyn Sport Mix",
+      "group": "sports",
+      "page": "https://zattoo.com/live/dyn_sport_mix_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-red-adventure-de",
+      "programmeID": "Hohenrausch.ch",
+      "programmeFeedCountry": "CH",
+      "name": "Höhenrausch",
+      "group": "sports",
+      "page": "https://zattoo.com/live/red_adventure_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-rally-tv-fast-plus-int",
+      "name": "Rally.TV FAST+",
+      "group": "sports",
+      "page": "https://zattoo.com/live/rally_tv_fast_plus_int",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-red-bull-tv-dach-int",
+      "name": "Red Bull TV",
+      "group": "sports",
+      "page": "https://zattoo.com/live/red_bull_tv_dach_int",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "RedBullTV.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-scooore-de",
+      "name": "Scooore",
+      "group": "sports",
+      "page": "https://zattoo.com/live/scooore_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-tennis-channel-de",
+      "name": "Tennis Channel",
+      "group": "sports",
+      "page": "https://zattoo.com/live/tennis_channel_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "TennisChannel.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-wedo-sports-de",
+      "name": "wedo sports",
+      "group": "sports",
+      "page": "https://zattoo.com/live/wedo_sports_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService",
+      "programmeID": "wedotvSports.de"
+    },
+    {
+      "id": "de-wedo-cars-de",
+      "name": "wedotv Cars",
+      "group": "sports",
+      "page": "https://zattoo.com/live/wedo_cars_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-deluxe-dance-de",
+      "name": "DLX Dance by Kontor",
+      "group": "music",
+      "page": "https://zattoo.com/live/deluxe_dance_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "programmeID": "DELUXEDANCEbyKontor.de",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-deluxe-rap-de",
+      "name": "DLX Rap",
+      "group": "music",
+      "page": "https://zattoo.com/live/deluxe_rap_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "programmeID": "DELUXERAP.de",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-schlager-deluxe-de",
+      "name": "Schlager Deluxe",
+      "group": "music",
+      "page": "https://zattoo.com/live/schlager_deluxe_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "SCHLAGERDELUXE.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-volksmusik-tv-de",
+      "name": "Volksmusik.TV",
+      "group": "music",
+      "page": "https://www.volksmusik.tv/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "VolksmusikTV.de",
+      "stream": "https://vmtv.iptv-playoutcenter.de/vmtv/vmtv1/playlist.m3u8",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-anixe-plus",
+      "name": "Anixe+",
+      "group": "movies",
+      "page": "https://zattoo.com/live/anixe_plus",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "Anixe.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-anixe-hd",
+      "name": "ANIXE HD Serie",
+      "group": "movies",
+      "page": "https://zattoo.com/live/anixe_hd",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService",
+      "programmeID": "ANIXESerie.de"
+    },
+    {
+      "id": "de-hope-tv-de",
+      "name": "Hope TV",
+      "group": "commercial",
+      "page": "https://zattoo.com/live/hope_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "HopeTV.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-ktv",
+      "name": "K-TV",
+      "group": "commercial",
+      "page": "https://zattoo.com/live/ktv",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "KTV.de",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-lilo-tv-de",
+      "programmeID": "LiloTV.ch",
+      "programmeFeedCountry": "CH",
+      "name": "Lilo.TV",
+      "group": "commercial",
+      "page": "https://zattoo.com/live/lilo_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-glueck-auf-tv-de",
+      "name": "Glück Auf! TV",
+      "group": "regional",
+      "page": "https://zattoo.com/live/glueck_auf_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "region": {
+        "code": "DE-SN",
+        "name": "Sachsen"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-muldental-tv-de",
+      "name": "Muldental.TV",
+      "group": "regional",
+      "page": "https://zattoo.com/live/muldental_tv_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "region": {
+        "code": "DE-SN",
+        "name": "Sachsen"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-mytvplus-de",
+      "name": "MyTVplus",
+      "group": "regional",
+      "page": "https://zattoo.com/live/mytvplus_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "region": {
+        "code": "DE-SN",
+        "name": "Sachsen"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-sachsen-fernsehen-chemnitz-de",
+      "name": "Sachsen Fernsehen Chemnitz",
+      "group": "regional",
+      "page": "https://www.sachsen-fernsehen.de/kategorie/chemnitz/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "SachsenFernsehenChemnitz.de",
+      "stream": "https://chemnitz.iptv-playoutcenter.de/chemnitz/chemnitzfernsehen.stream_1/playlist.m3u8",
+      "region": {
+        "code": "DE-SN",
+        "name": "Sachsen"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-sachsen-fernsehen-dresden-de",
+      "name": "Sachsen Fernsehen Dresden",
+      "group": "regional",
+      "page": "https://www.sachsen-fernsehen.de/kategorie/dresden/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "SachsenFernsehenDresden.de",
+      "stream": "https://dresden.iptv-playoutcenter.de/dresden/dresdenfernsehen.stream_1/playlist.m3u8",
+      "region": {
+        "code": "DE-SN",
+        "name": "Sachsen"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-sachsen-fernsehen-leipzig-de",
+      "name": "Sachsen Fernsehen Leipzig",
+      "group": "regional",
+      "page": "https://www.sachsen-fernsehen.de/kategorie/leipzig/",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "programmeID": "SachsenFernsehenLeipzig.de",
+      "stream": "https://leipzig.iptv-playoutcenter.de/leipzig/leipzigfernsehen.stream_1/playlist.m3u8",
+      "region": {
+        "code": "DE-SN",
+        "name": "Sachsen"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-sachsen-eins-de",
+      "name": "SachsenEins",
+      "group": "regional",
+      "page": "https://www.sachsen-fernsehen.de/",
+      "countryCode": "DE",
+      "programmeID": "SachsenFernsehen.de",
+      "logoBackground": "dark",
+      "stream": "https://sachsen1.iptv-playoutcenter.de/sachsen1/sachsen1.stream_1/playlist.m3u8",
+      "region": {
+        "code": "DE-SN",
+        "name": "Sachsen"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "de-sylt-1-de",
+      "programmeID": "SYLT1.ch",
+      "programmeFeedCountry": "CH",
+      "name": "Sylt1",
+      "group": "regional",
+      "page": "https://zattoo.com/live/sylt_1_de",
+      "provider": "Zattoo",
+      "access": "freeProvider",
+      "countryCode": "DE",
+      "logoBackground": "dark",
+      "region": {
+        "code": "DE-SH",
+        "name": "Schleswig-Holstein"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "at-orf1",
+      "name": "ORF 1",
+      "group": "nationwide",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://on.orf.at/livestreams",
+      "provider": "ORF ON",
+      "access": "freeProvider",
+      "broadcasterType": "publicService",
+      "programmeID": "ORF1.at",
+      "mediaProviderID": "orf"
+    },
+    {
+      "id": "at-orf2",
+      "name": "ORF 2",
+      "group": "nationwide",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://on.orf.at/livestreams",
+      "provider": "ORF ON",
+      "access": "freeProvider",
+      "broadcasterType": "publicService",
+      "programmeID": "ORF2.at",
+      "mediaProviderID": "orf"
+    },
+    {
+      "id": "at-orf3",
+      "name": "ORF III",
+      "group": "culture",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://on.orf.at/livestreams",
+      "provider": "ORF ON",
+      "access": "freeProvider",
+      "broadcasterType": "publicService",
+      "programmeID": "ORFIII.at",
+      "mediaProviderID": "orf"
+    },
+    {
+      "id": "at-orfsport",
+      "name": "ORF Sport+",
+      "group": "sports",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://on.orf.at/livestreams",
+      "provider": "ORF ON",
+      "access": "freeProvider",
+      "broadcasterType": "publicService",
+      "programmeID": "ORFSPORTplus.at",
+      "mediaProviderID": "orf"
+    },
+    {
+      "id": "at-orfkids",
+      "name": "ORF Kids",
+      "group": "kids",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://on.orf.at/livestreams",
+      "provider": "ORF ON",
+      "access": "freeProvider",
+      "broadcasterType": "publicService",
+      "mediaProviderID": "orf"
+    },
+    {
+      "id": "at-servus",
+      "name": "ServusTV",
+      "group": "commercial",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.servustv.com/tv/",
+      "provider": "ServusTV On",
+      "access": "freeProvider",
+      "broadcasterType": "privateService",
+      "programmeID": "ServusTV.at"
+    },
+    {
+      "id": "at-atv",
+      "name": "ATV",
+      "group": "commercial",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.joyn.at/live-tv/atv",
+      "provider": "Joyn Österreich",
+      "access": "freeProvider",
+      "broadcasterType": "privateService",
+      "programmeID": "ATV.at"
+    },
+    {
+      "id": "at-atv2",
+      "name": "ATV2",
+      "group": "commercial",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.atv2.at/",
+      "provider": "Joyn Österreich",
+      "access": "freeProvider",
+      "broadcasterType": "privateService",
+      "programmeID": "ATV2.at"
+    },
+    {
+      "id": "at-puls4",
+      "name": "PULS 4",
+      "group": "commercial",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.joyn.at/live-tv/puls-4",
+      "provider": "Joyn Österreich",
+      "access": "freeProvider",
+      "broadcasterType": "privateService",
+      "programmeID": "PULS4.at"
+    },
+    {
+      "id": "at-puls24",
+      "name": "PULS 24",
+      "group": "news",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.puls24.at/live",
+      "provider": "PULS 24",
+      "access": "freeProvider",
+      "broadcasterType": "privateService",
+      "programmeID": "PULS24.at"
+    },
+    {
+      "id": "at-oe24",
+      "name": "oe24.TV",
+      "group": "news",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.oe24.at/",
+      "provider": "oe24",
+      "access": "freeProvider",
+      "broadcasterType": "privateService",
+      "programmeID": "oe24TV.at"
+    },
+    {
+      "id": "at-redbull",
+      "programmeID": "RedBullTV.de",
+      "programmeFeedCountry": "DE",
+      "name": "Red Bull TV",
+      "group": "sports",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.redbull.tv/",
+      "provider": "Red Bull TV",
+      "access": "freeProvider",
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "at-fs1",
+      "name": "FS1 Salzburg",
+      "group": "regional",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://fs1.tv/live/",
+      "stream": "https://stream.fs1.tv/hls/webstream.m3u8",
+      "region": {
+        "code": "AT-5",
+        "name": "Salzburg"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "at-k19",
+      "name": "K19",
+      "group": "regional",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://k19.at/live",
+      "provider": "K19",
+      "access": "freeProvider",
+      "region": {
+        "code": "AT-8",
+        "name": "Vorarlberg"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "K19.at"
+    },
+    {
+      "id": "at-laendle",
+      "name": "Ländle TV",
+      "group": "regional",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.laendletv.com/",
+      "stream": "https://streaming13.huberwebmedia.at/LiveApp/streams/985585225397790082777809.m3u8",
+      "region": {
+        "code": "AT-8",
+        "name": "Vorarlberg"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "at-okto",
+      "name": "OKTO",
+      "group": "regional",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://okto.tv/",
+      "stream": "https://cdn3.wowza.com/1/MHFtazJReW5rOFhP/N2NWNDZ2/hls/live/playlist.m3u8",
+      "region": {
+        "code": "AT-9",
+        "name": "Wien"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "at-r9",
+      "name": "R9",
+      "group": "regional",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.r-9.at/",
+      "stream": "https://ms01.w24.at/R9/smil:liveeventR9.smil/playlist.m3u8",
+      "region": {
+        "code": "AT-ueberregional",
+        "name": "Mehrere Bundesländer"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "at-steiermark",
+      "name": "Steiermark TV",
+      "group": "regional",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.steiermark-tv.at/",
+      "stream": "https://h056.video-stream-hosting.de/easycast8-live/_definst_/mp4:livestreamhd4/playlist.m3u8?ref=",
+      "region": {
+        "code": "AT-6",
+        "name": "Steiermark"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "at-tirol",
+      "name": "Tirol TV",
+      "group": "regional",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.tiroltv.at/",
+      "stream": "https://streaming14.huberwebmedia.at/LiveApp/streams/livestream.m3u8",
+      "region": {
+        "code": "AT-7",
+        "name": "Tirol"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "TirolTV.at"
+    },
+    {
+      "id": "at-tv1",
+      "name": "TV1 Oberösterreich",
+      "group": "regional",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://tv1.nachrichten.at/",
+      "stream": "https://streaming10.huberwebmedia.at/LiveApp/streams/238985177034727564068269_adaptive.m3u8",
+      "region": {
+        "code": "AT-4",
+        "name": "Oberösterreich"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "at-w24",
+      "name": "W24",
+      "group": "regional",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.w24.at/Live",
+      "provider": "W24",
+      "access": "freeProvider",
+      "region": {
+        "code": "AT-9",
+        "name": "Wien"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "W24.at"
+    },
+    {
+      "id": "at-lt1",
+      "name": "LT1",
+      "group": "regional",
+      "countryCode": "AT",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.lt1.at/",
+      "provider": "LT1",
+      "access": "freeProvider",
+      "region": {
+        "code": "AT-4",
+        "name": "Oberösterreich"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "ch-srf1",
+      "name": "SRF 1",
+      "group": "nationwide",
+      "countryCode": "CH",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.srf.ch/play/tv/live/srf-1?tvLiveId=c4927fcf-e1a0-0001-7edd-1ef01d441651",
+      "provider": "Play SRF",
+      "access": "freeProvider",
+      "broadcasterType": "publicService",
+      "programmeID": "SRF1.ch",
+      "mediaProviderID": "srf"
+    },
+    {
+      "id": "ch-srfzwei",
+      "name": "SRF zwei",
+      "group": "nationwide",
+      "countryCode": "CH",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.srf.ch/play/tv/live/srf-zwei?tvLiveId=c49c1d64-9f60-0001-1c36-43c288c01a10",
+      "provider": "Play SRF",
+      "access": "freeProvider",
+      "broadcasterType": "publicService",
+      "programmeID": "SRFZwei.ch",
+      "mediaProviderID": "srf"
+    },
+    {
+      "id": "ch-srfinfo",
+      "name": "SRF info",
+      "group": "news",
+      "countryCode": "CH",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.srf.ch/play/tv/sendung/srf-info-live?id=0a12d3f9-7857-4f6f-a42d-b7bfb2c413a7",
+      "provider": "Play SRF",
+      "access": "freeProvider",
+      "broadcasterType": "publicService",
+      "programmeID": "SRFInfo.ch",
+      "mediaProviderID": "srf"
+    },
+    {
+      "id": "ch-rts1",
+      "name": "RTS 1",
+      "group": "nationwide",
+      "countryCode": "CH",
+      "languageCodes": [
+        "fr"
+      ],
+      "page": "https://www.rts.ch/play/tv/direct/rts-1?tvLiveId=3608506",
+      "provider": "Play RTS",
+      "access": "freeProvider",
+      "broadcasterType": "publicService",
+      "programmeID": "RTS1.ch"
+    },
+    {
+      "id": "ch-rts2",
+      "name": "RTS 2",
+      "group": "nationwide",
+      "countryCode": "CH",
+      "languageCodes": [
+        "fr"
+      ],
+      "page": "https://www.rts.ch/play/tv/direct?tvLiveId=3608517",
+      "provider": "Play RTS",
+      "access": "freeProvider",
+      "broadcasterType": "publicService",
+      "programmeID": "RTS2.ch"
+    },
+    {
+      "id": "ch-rsi1",
+      "name": "RSI La 1",
+      "group": "nationwide",
+      "countryCode": "CH",
+      "languageCodes": [
+        "it"
+      ],
+      "page": "https://www.rsi.ch/play/tv/live/la-1?tvLiveId=livestream_La1",
+      "provider": "Play RSI",
+      "access": "freeProvider",
+      "broadcasterType": "publicService",
+      "programmeID": "RSILa1.ch"
+    },
+    {
+      "id": "ch-rsi2",
+      "name": "RSI La 2",
+      "group": "nationwide",
+      "countryCode": "CH",
+      "languageCodes": [
+        "it"
+      ],
+      "page": "https://www.rsi.ch/play/tv/live/la-2?tvLiveId=livestream_La2",
+      "provider": "Play RSI",
+      "access": "freeProvider",
+      "broadcasterType": "publicService",
+      "programmeID": "RSILA2.ch"
+    },
+    {
+      "id": "ch-kanal9",
+      "name": "Kanal 9",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://kanal9.ch/",
+      "provider": "Kanal 9",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-VS",
+        "name": "Wallis"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "Kanal9.ch"
+    },
+    {
+      "id": "ch-canal9",
+      "name": "Canal 9",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "fr"
+      ],
+      "page": "https://canal9.ch/fr/direct/",
+      "provider": "Canal 9",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-VS",
+        "name": "Wallis"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "Canal9.ch"
+    },
+    {
+      "id": "ch-telem1",
+      "name": "Tele M1",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.telem1.ch/",
+      "provider": "Tele M1",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-AG-SO",
+        "name": "Aargau und Solothurn"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "TeleM1.ch"
+    },
+    {
+      "id": "ch-telezueri",
+      "name": "TeleZüri",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.telezueri.ch/",
+      "provider": "TeleZüri",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-ZH",
+        "name": "Zürich"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "TeleZuri.ch"
+    },
+    {
+      "id": "ch-telebaern",
+      "name": "TeleBärn",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.telebaern.tv/",
+      "provider": "TeleBärn",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-BE",
+        "name": "Bern"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "TeleBarn.ch"
+    },
+    {
+      "id": "ch-telebasel",
+      "name": "Telebasel",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://telebasel.ch/livestream",
+      "provider": "Telebasel",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-BS",
+        "name": "Basel"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "Telebasel.ch",
+      "stream": "https://tb-simplex-cdn-live.akamaized.net/smsla-o-1080-720-360/ngrp:simplex-live-srt-49166.stream_all/playlist.m3u8"
+    },
+    {
+      "id": "ch-tele1",
+      "name": "Tele 1",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.tele1.ch/",
+      "provider": "Tele 1",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-zentral",
+        "name": "Zentralschweiz"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "Tele1.ch"
+    },
+    {
+      "id": "ch-tvo",
+      "name": "TVO",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "de"
+      ],
+      "page": "https://www.tvo-online.ch/",
+      "provider": "TVO",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-ost",
+        "name": "Ostschweiz"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "TVO.ch"
+    },
+    {
+      "id": "ch-leticino",
+      "name": "TeleTicino",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "it"
+      ],
+      "page": "https://www.teleticino.ch/",
+      "provider": "TeleTicino",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-TI",
+        "name": "Tessin"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "TeleTicino.ch"
+    },
+    {
+      "id": "ch-leman",
+      "name": "Léman Bleu",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "fr"
+      ],
+      "page": "https://www.lemanbleu.ch/fr/Direct.html",
+      "provider": "Léman Bleu",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-GE",
+        "name": "Genf"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "LemanBleuTelevision.ch"
+    },
+    {
+      "id": "ch-latele",
+      "name": "La Télé",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "fr"
+      ],
+      "page": "https://latele.ch/",
+      "provider": "La Télé",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-VD-FR",
+        "name": "Waadt und Freiburg"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "LaTele.ch"
+    },
+    {
+      "id": "ch-canalalpha",
+      "programmeID": "CanalAlphaJU.ch",
+      "name": "Canal Alpha",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "fr"
+      ],
+      "page": "https://www.canalalpha.ch/",
+      "provider": "Canal Alpha",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-jura",
+        "name": "Jurabogen"
+      },
+      "broadcasterType": "privateService"
+    },
+    {
+      "id": "ch-rhone",
+      "name": "Rhône TV",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "fr"
+      ],
+      "page": "https://www.rhonetv.ch/",
+      "provider": "Rhône TV",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-VS",
+        "name": "Wallis"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "RhoneTV.ch"
+    },
+    {
+      "id": "ch-carac1",
+      "name": "Carac 1",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "fr"
+      ],
+      "page": "https://carac.tv/",
+      "provider": "Carac 1",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-romandie",
+        "name": "Romandie"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "CARAC1.ch"
+    },
+    {
+      "id": "ch-carac2",
+      "name": "Carac 2",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "fr"
+      ],
+      "page": "https://carac.tv/lives/carac-2",
+      "provider": "Carac 2",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-romandie",
+        "name": "Romandie"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "CARAC2.ch"
+    },
+    {
+      "id": "ch-carac3",
+      "name": "Carac 3",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "fr"
+      ],
+      "page": "https://carac.tv/lives/carac-3",
+      "provider": "Carac 3",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-romandie",
+        "name": "Romandie"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "CARAC3.ch"
+    },
+    {
+      "id": "ch-carac4",
+      "name": "Carac 4",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "fr"
+      ],
+      "page": "https://carac.tv/lives/carac-4",
+      "provider": "Carac 4",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-romandie",
+        "name": "Romandie"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "CARAC4.ch"
+    },
+    {
+      "id": "ch-carac5",
+      "name": "Carac 5",
+      "group": "regional",
+      "countryCode": "CH",
+      "languageCodes": [
+        "fr"
+      ],
+      "page": "https://carac.tv/lives/carac-5",
+      "provider": "Carac 5",
+      "access": "freeProvider",
+      "region": {
+        "code": "CH-romandie",
+        "name": "Romandie"
+      },
+      "broadcasterType": "privateService",
+      "programmeID": "CARAC5.ch"
+    }
+  ],
+  "mediatheken": [
+    {
+      "id": "ard",
+      "name": "ARD Mediathek",
+      "page": "https://www.ardmediathek.de/",
+      "entries": []
+    },
+    {
+      "id": "zdf",
+      "name": "ZDF",
+      "page": "https://www.zdf.de/",
+      "entries": []
+    },
+    {
+      "id": "arte",
+      "name": "ARTE",
+      "page": "https://www.arte.tv/de/",
+      "entries": []
+    },
+    {
+      "id": "orf",
+      "name": "ORF ON",
+      "page": "https://on.orf.at/",
+      "entries": []
+    },
+    {
+      "id": "srf",
+      "name": "Play SRF",
+      "page": "https://www.srf.ch/play/tv",
+      "entries": []
+    }
+  ],
+  "radio": [
+    {
+      "id": "deutschlandfunk",
+      "name": "Deutschlandfunk",
+      "continentCode": "150",
+      "countryCode": "DE",
+      "reception": [
+        "fm",
+        "dabPlus",
+        "webRadio"
+      ],
+      "programmeSource": {
+        "format": "officialSchedule",
+        "url": "https://www.deutschlandfunk.de/programm/"
+      },
+      "status": "available",
+      "updatedAt": 818017600,
+      "playback": {
+        "kind": "officialProvider",
+        "url": "https://www.deutschlandfunk.de/livestream-100.html"
+      }
+    },
+    {
+      "id": "deutschlandfunk-kultur",
+      "name": "Deutschlandfunk Kultur",
+      "continentCode": "150",
+      "countryCode": "DE",
+      "reception": [
+        "fm",
+        "dabPlus",
+        "webRadio"
+      ],
+      "programmeSource": {
+        "format": "officialSchedule",
+        "url": "https://www.deutschlandfunkkultur.de/programm"
+      },
+      "status": "available",
+      "updatedAt": 817948800
+    },
+    {
+      "id": "orf-oe1",
+      "programmeSource": {
+        "format": "officialSchedule",
+        "url": "https://oe1.orf.at/programm/heute"
+      },
+      "name": "Ö1",
+      "continentCode": "150",
+      "countryCode": "AT",
+      "reception": [
+        "webRadio"
+      ],
+      "playback": {
+        "kind": "officialProvider",
+        "url": "https://oe1.orf.at/player/live"
+      },
+      "status": "available",
+      "updatedAt": 818017600
+    },
+    {
+      "id": "radio-srf-1",
+      "programmeSource": {
+        "format": "officialSchedule",
+        "url": "https://www.srf.ch/radio-programm/radio-programm-srf-1"
+      },
+      "name": "Radio SRF 1",
+      "continentCode": "150",
+      "countryCode": "CH",
+      "reception": [
+        "webRadio"
+      ],
+      "playback": {
+        "kind": "officialProvider",
+        "url": "https://www.srf.ch/audio/radio-srf-1-live-hoeren"
+      },
+      "status": "available",
+      "updatedAt": 818017600
+    }
+  ]
+}
