@@ -53,6 +53,7 @@ h2 { margin-top: 1.65rem; }
 <label>Broadcaster<select name="type"><option value="">All</option><option value="public">Public service</option><option value="private">Private</option><option value="unknown">Unknown</option></select></label>
 <label>Access<select name="access"><option value="">All</option><option value="free">Free</option><option value="pay">Pay-TV</option><option value="unknown">Unknown</option></select></label>
 <label>Category<select name="media"><option value="">All</option><option value="tv">TV</option><option value="radio">Radio</option><option value="library">Media libraries</option></select></label>
+<div class="station-shortcuts"><label><input type="checkbox" name="hideInactive"><span>Hide inactive</span></label><label><input type="checkbox" name="hidePaid"><span>Hide paid</span></label></div>
 </form>
 <p class="station-empty" role="status" hidden>No matching entries.</p>
 <section class="station-key" aria-label="Colour key"><h2>Colour key</h2><dl><div><dt>Broadcaster</dt><dd><span class="station-field broadcaster-public">Public service</span><span class="station-field broadcaster-private">Private</span></dd></div><div><dt>Access</dt><dd><span class="station-field access-free">Free</span><span class="station-field access-pay">Pay TV</span></dd></div><div><dt>Playback</dt><dd><span class="station-field route-app">In app</span><span class="station-field route-provider">External provider</span></dd></div></dl><p>The activity date refers to the individual entry, when recorded. The date at the top is the catalogue update.</p></section>
