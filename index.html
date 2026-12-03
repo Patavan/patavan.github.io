@@ -133,15 +133,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .account-preview::backdrop { background: #14213d99; }
 .account-preview header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .account-preview h2 { margin: 0; }
- .account-preview-field {
-  display: grid; gap: .45rem; padding: 1rem; border-radius: .65rem;
-  background: light-dark(#edf2fc, #2c3851); font-weight: 650;
-}
-.account-preview-field input {
-  min-width: 0; box-sizing: border-box; width: 100%; padding: .6rem .75rem;
-  font: inherit; font-weight: 400; color: inherit;
-  background: light-dark(#fff, #202536); border: 1px solid #8797bc; border-radius: .45rem;
-}
 @media (width < 46rem) {
   .hero { flex-direction: column; }
   .hero-title-card, .hero-apps { width: 100%; }
@@ -179,17 +170,11 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <h2 id="account-preview-title">Mein Konto</h2>
     <form method="dialog"><button class="account-preview-button" autofocus>Schließen</button></form>
   </header>
-  <p id="account-preview-note">Vorschau mit Beispieldaten. Eine Anmeldung ist hier noch nicht verfügbar.</p>
-  <label class="account-preview-field">
-    Demo-Anzeigename
-    <input type="text" value="Demo-Konto" maxlength="60" autocomplete="off">
-  </label>
+  <p id="account-preview-note">Anmeldung derzeit nicht verfügbar.</p>
 </dialog>
 <script>
   document.getElementById("account-preview-open").addEventListener("click", () => {
     const preview = document.getElementById("account-preview");
-    const field = preview.querySelector("input");
-    field.value = field.defaultValue;
     preview.showModal();
   });
 </script>
