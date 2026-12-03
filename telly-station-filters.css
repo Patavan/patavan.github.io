@@ -14,3 +14,16 @@
 .station-field dt { font-weight: 650; }
 .station-field dd { margin: 0; }
 .station-date { font-size: .85rem; }
+.station-key { margin-block: 0 1.15rem; padding: .8rem 1rem; border: 1px solid light-dark(#cbd4e4, #414b65); border-radius: .75rem; background: light-dark(#fafbff, #252c3e); }
+.station-key h2 { margin: 0 0 .45rem; font-size: 1.05rem; }
+.station-key dl { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; margin: 0; }
+.station-key dl div { display: grid; gap: .25rem; }
+.station-key dt { font-weight: 650; font-size: .85rem; }
+.station-key dd { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; font-size: .84rem; }
+.station-field.broadcaster-public { background: light-dark(#e8efff, #283c63); border-color: light-dark(#a6bbea, #758ab7); }
+.station-field.broadcaster-private { background: light-dark(#f2eafb, #46345d); border-color: light-dark(#c4addc, #9b82b7); }
+.station-field.access-free { background: light-dark(#e5f6e8, #284736); border-color: light-dark(#9cc3a4, #729b7b); }
+.station-field.access-pay { background: light-dark(#fce8ef, #563247); border-color: light-dark(#dca5ba, #b47e97); }
+.station-field.route-app { background: light-dark(#e2f5f6, #244549); border-color: light-dark(#97c7cb, #719ea3); }
+.station-field.route-provider { background: light-dark(#fff0db, #4d3a28); border-color: light-dark(#d9b786, #b48c61); }
+.station-key p { margin: .55rem 0 0; font-size: .85rem; }
