@@ -62,7 +62,13 @@ function refresh() {
 
 // Reviewed catalogue additions for the two public directory pages.
 const reviewedDirectoryEntries = [
-  ["🇩🇪", "radio", "BR24live", "nachrichten", "public", "free", false],
+    ["🇩🇪", "tv", "HSE", "shopping", "private", "free", true],
+  ["🇩🇪", "radio", "egoFM", "musik", "private", "free", true],
+  ["🇦🇹", "tv", "FS1", "regional", "private", "free", true],
+  ["🇨🇭", "radio", "Radio X", "regional", "private", "free", true],
+  ["🇨🇭", "tv", "SAT.1 Schweiz", "allgemein", "private", "unknown", true],
+  ["🇨🇭", "tv", "Kabel Eins Schweiz", "allgemein", "private", "unknown", true],
+["🇩🇪", "radio", "BR24live", "nachrichten", "public", "free", false],
   ["🇩🇪", "radio", "PULS", "musik", "public", "free", false],
   ["🇩🇪", "radio", "BR Schlager", "musik", "public", "free", false],
   ["🇩🇪", "radio", "MDR Klassik", "musik", "public", "free", false],
