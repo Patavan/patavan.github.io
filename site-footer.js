@@ -7,6 +7,15 @@ const supportedLocales = new Set(["zh-CN", "ru", "ar", "he", "it", "es", "pt", "
 
 async function applyLocale(locale) {
   const languageCode = locale === "zh-CN" ? locale : locale.split("-")[0];
+  const ideaLabels = {"ar": ["أرسل فكرة", "عبر البريد الإلكتروني"], "he": ["שליחת רעיון", "בדוא״ל"], "ru": ["Предложить идею", "По электронной почте"], "zh-CN": ["提交创意", "通过电子邮件"], "es": ["Enviar una idea", "Por correo electrónico"], "it": ["Invia un’idea", "Via email"], "pt": ["Enviar uma ideia", "Por e-mail"], "fr": ["Proposer une idée", "Par e-mail"], "el": ["Υποβολή ιδέας", "Μέσω email"], "ja": ["アイデアを送る", "メールで送信"], "nl": ["Dien een idee in", "Per e-mail"], "no": ["Send inn en idé", "På e-post"]};
+  const idea = ideaLabels[languageCode];
+  if (idea) {
+    const action = document.querySelector(".site-ideas");
+    if (action) {
+      action.querySelector("strong").textContent = idea[0];
+      action.querySelector("small").textContent = idea[1];
+    }
+  }
   let dictionary = {};
   if (supportedLocales.has(languageCode)) {
     const request = await fetch(`/locale-${languageCode}.json`);

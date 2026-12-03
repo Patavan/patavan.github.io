@@ -192,3 +192,23 @@
   font-size: .78rem;
   font-weight: 750;
 }
+
+.site-footer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-inline-start: auto; }
+.site-footer-actions .site-language { margin-inline-start: 0; }
+.site-ideas {
+  display: grid;
+  padding: .5rem .85rem;
+  border: 1px solid light-dark(#906637, #c79964);
+  border-radius: .65rem;
+  background: light-dark(#fff0d9, #513922);
+  color: light-dark(#513419, #fff1d8);
+  line-height: 1.3;
+  text-decoration: none;
+}
+.site-ideas small { font-size: .82em; }
+.site-ideas:hover strong { text-decoration: underline; }
+.site-ideas:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+[dir="rtl"] .site-ideas { direction: rtl; }
+@media (max-width: 40rem) {
+  .site-footer-actions { margin-inline-start: 0; width: 100%; }
+}
