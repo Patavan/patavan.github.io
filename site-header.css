@@ -63,3 +63,18 @@
 .site-feedback:hover, .page-nav a:hover { text-decoration: underline; }
 
 .page-nav a[href="/"] { padding: .55rem .85rem; }
+
+.site-feedback {
+  border-color: #b3324e;
+  color: #fff;
+  background: linear-gradient(110deg, #831b38 12%, #a12243 38%, #b93851 50%, #9a1f40 62%, #831b38 88%);
+  background-size: 240% 100%;
+  box-shadow: 0 2px 8px #831b3830;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-feedback { animation: feedback-shimmer 5s ease-in-out infinite alternate; }
+  @keyframes feedback-shimmer {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+  }
+}
