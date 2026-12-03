@@ -52,6 +52,7 @@ h2 { margin-top: 1.65rem; }
 <label>Status<select name="status"><option value="">All</option><option value="1">Active</option><option value="0">Inactive</option></select></label>
 <label>Broadcaster<select name="type"><option value="">All</option><option value="public">Public service</option><option value="private">Private</option><option value="unknown">Unknown</option></select></label>
 <label>Access<select name="access"><option value="">All</option><option value="free">Free</option><option value="pay">Pay-TV</option><option value="unknown">Unknown</option></select></label>
+<label>Category<select name="media"><option value="">All</option><option value="tv">TV</option><option value="radio">Radio</option></select></label>
 </form>
 <p class="station-empty" role="status" hidden>No matching entries.</p>
 <section class="channel-region">
@@ -59,8 +60,12 @@ h2 { margin-top: 1.65rem; }
   <details class="channel-country" open>
     <summary><span aria-hidden="true">🇩🇪</span><span>Germany</span></summary>
     <div class="channel-country-body">
+    <h3>Radio schedules</h3>
+    <ul class="channel-status" data-media="radio">
+      <li data-name="Deutschlandfunk" data-active="1" data-kind="public" data-access="free"><div><strong>Deutschlandfunk</strong><div class="station-meta"><span>Public service</span><span>Free</span><span>Official schedule available</span><span>Checked <time datetime="2026-12-03">2026-12-03</time></span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+    </ul>
     <h3>Channels</h3>
-    <ul class="channel-status">
+    <ul class="channel-status" data-media="tv">
       <li data-name="21 Jump Street" data-active="0" data-kind="private" data-access="free"><div><strong>21 Jump Street</strong><div class="station-meta"><span>Private</span><span>Free</span><span>External provider</span><span>Last activity not recorded</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
       <li data-name="3sat" data-active="1" data-kind="public" data-access="unknown"><div><strong>3sat</strong><div class="station-meta"><span>Public service</span><span>Access unknown</span><span>In app</span><span>Last activity not recorded</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
       <li data-name="a.tv" data-active="1" data-kind="private" data-access="unknown"><div><strong>a.tv</strong><div class="station-meta"><span>Private</span><span>Access unknown</span><span>In app</span><span>Last activity not recorded</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
@@ -281,8 +286,12 @@ h2 { margin-top: 1.65rem; }
   <details class="channel-country">
     <summary><span aria-hidden="true">🇦🇹</span><span>Austria</span></summary>
     <div class="channel-country-body">
+    <h3>Radio schedules</h3>
+    <ul class="channel-status" data-media="radio">
+      <li data-name="Ö1" data-active="1" data-kind="public" data-access="free"><div><strong>Ö1</strong><div class="station-meta"><span>Public service</span><span>Free</span><span>Official schedule available</span><span>Checked <time datetime="2026-12-03">2026-12-03</time></span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+    </ul>
     <h3>Channels</h3>
-    <ul class="channel-status">
+    <ul class="channel-status" data-media="tv">
       <li data-name="ATV" data-active="1" data-kind="private" data-access="free"><div><strong>ATV</strong><div class="station-meta"><span>Private</span><span>Free</span><span>External provider</span><span>Last activity not recorded</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
       <li data-name="ATV2" data-active="1" data-kind="private" data-access="free"><div><strong>ATV2</strong><div class="station-meta"><span>Private</span><span>Free</span><span>External provider</span><span>Last activity not recorded</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
       <li data-name="FS1 Salzburg" data-active="0" data-kind="private" data-access="unknown"><div><strong>FS1 Salzburg</strong><div class="station-meta"><span>Private</span><span>Access unknown</span><span>In app</span><span>Last activity not recorded</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Inactive</span></li>
@@ -311,8 +320,12 @@ h2 { margin-top: 1.65rem; }
   <details class="channel-country">
     <summary><span aria-hidden="true">🇨🇭</span><span>Switzerland</span></summary>
     <div class="channel-country-body">
+    <h3>Radio schedules</h3>
+    <ul class="channel-status" data-media="radio">
+      <li data-name="Radio SRF 1" data-active="1" data-kind="public" data-access="free"><div><strong>Radio SRF 1</strong><div class="station-meta"><span>Public service</span><span>Free</span><span>Official schedule available</span><span>Checked <time datetime="2026-12-03">2026-12-03</time></span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
+    </ul>
     <h3>Channels</h3>
-    <ul class="channel-status">
+    <ul class="channel-status" data-media="tv">
       <li data-name="Canal 9" data-active="1" data-kind="private" data-access="free"><div><strong>Canal 9</strong><div class="station-meta"><span>Private</span><span>Free</span><span>External provider</span><span>Last activity not recorded</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
       <li data-name="Canal Alpha" data-active="1" data-kind="private" data-access="free"><div><strong>Canal Alpha</strong><div class="station-meta"><span>Private</span><span>Free</span><span>External provider</span><span>Last activity not recorded</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>
       <li data-name="Carac 1" data-active="1" data-kind="private" data-access="free"><div><strong>Carac 1</strong><div class="station-meta"><span>Private</span><span>Free</span><span>External provider</span><span>Last activity not recorded</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Active</span></li>

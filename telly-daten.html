@@ -52,6 +52,7 @@ h2 { margin-top: 1.65rem; }
 <label>Status<select name="status"><option value="">Alle</option><option value="1">Aktiv</option><option value="0">Nicht aktiv</option></select></label>
 <label>Senderart<select name="type"><option value="">Alle</option><option value="public">Öffentlich-rechtlich</option><option value="private">Privat</option><option value="unknown">Unbekannt</option></select></label>
 <label>Zugang zum Angebot<select name="access"><option value="">Alle</option><option value="free">Kostenlos</option><option value="pay">Pay-TV / Bezahlfernsehen</option><option value="unknown">Unbekannt</option></select></label>
+<label>Bereich<select name="media"><option value="">Alle</option><option value="tv">Fernsehen</option><option value="radio">Radio</option><option value="library">Mediatheken</option></select></label>
 </form>
 <p class="station-empty" role="status" hidden>Keine passenden Einträge.</p>
 <section class="channel-region">
@@ -59,8 +60,18 @@ h2 { margin-top: 1.65rem; }
   <details class="channel-country" open>
     <summary><span aria-hidden="true">🇩🇪</span><span>Deutschland</span></summary>
     <div class="channel-country-body">
+    <h3>Radio</h3>
+    <ul class="channel-status" data-media="radio">
+      <li data-name="Deutschlandfunk" data-active="1" data-kind="public" data-access="free"><div><strong>Deutschlandfunk</strong><div class="station-meta"><span>Öffentlich-rechtlich</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Geprüft <time datetime="2026-12-03">2026-12-03</time></span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
+    </ul>
+    <h3>Mediatheken</h3>
+    <ul class="channel-status" data-media="library">
+      <li data-name="ARD Mediathek" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>ARD Mediathek</strong><div class="station-meta"><span>Mediathek</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
+      <li data-name="ZDF" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>ZDF</strong><div class="station-meta"><span>Mediathek</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
+      <li data-name="ARTE" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>ARTE</strong><div class="station-meta"><span>Mediathek</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
+    </ul>
     <h3>Live-TV</h3>
-    <ul class="channel-status">
+    <ul class="channel-status" data-media="tv">
       <li data-name="21 Jump Street" data-active="0" data-kind="private" data-access="free"><div><strong>21 Jump Street</strong><div class="station-meta"><span>Privat</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
       <li data-name="3sat" data-active="1" data-kind="public" data-access="unknown"><div><strong>3sat</strong><div class="station-meta"><span>Öffentlich-rechtlich</span><span>Zugang unbekannt</span><span>In der App</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
       <li data-name="a.tv" data-active="1" data-kind="private" data-access="unknown"><div><strong>a.tv</strong><div class="station-meta"><span>Privat</span><span>Zugang unbekannt</span><span>In der App</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
@@ -276,19 +287,21 @@ h2 { margin-top: 1.65rem; }
       <li data-name="ZDFneo" data-active="1" data-kind="public" data-access="unknown"><div><strong>ZDFneo</strong><div class="station-meta"><span>Öffentlich-rechtlich</span><span>Zugang unbekannt</span><span>In der App</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
       <li data-name="Zwei Music Television" data-active="0" data-kind="private" data-access="free"><div><strong>Zwei Music Television</strong><div class="station-meta"><span>Privat</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
     </ul>
-    <h3>Mediatheken</h3>
-    <ul class="channel-status">
-      <li data-name="ARD Mediathek" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>ARD Mediathek</strong><div class="station-meta"><span>Mediathek</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
-      <li data-name="ZDF" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>ZDF</strong><div class="station-meta"><span>Mediathek</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
-      <li data-name="ARTE" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>ARTE</strong><div class="station-meta"><span>Mediathek</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
-    </ul>
     </div>
   </details>
   <details class="channel-country">
     <summary><span aria-hidden="true">🇦🇹</span><span>Österreich</span></summary>
     <div class="channel-country-body">
+    <h3>Radio</h3>
+    <ul class="channel-status" data-media="radio">
+      <li data-name="Ö1" data-active="1" data-kind="public" data-access="free"><div><strong>Ö1</strong><div class="station-meta"><span>Öffentlich-rechtlich</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Geprüft <time datetime="2026-12-03">2026-12-03</time></span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
+    </ul>
+    <h3>Mediatheken</h3>
+    <ul class="channel-status" data-media="library">
+      <li data-name="ORF ON" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>ORF ON</strong><div class="station-meta"><span>Mediathek</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
+    </ul>
     <h3>Live-TV</h3>
-    <ul class="channel-status">
+    <ul class="channel-status" data-media="tv">
       <li data-name="ATV" data-active="0" data-kind="private" data-access="free"><div><strong>ATV</strong><div class="station-meta"><span>Privat</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
       <li data-name="ATV2" data-active="0" data-kind="private" data-access="free"><div><strong>ATV2</strong><div class="station-meta"><span>Privat</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
       <li data-name="FS1 Salzburg" data-active="1" data-kind="private" data-access="unknown"><div><strong>FS1 Salzburg</strong><div class="station-meta"><span>Privat</span><span>Zugang unbekannt</span><span>In der App</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
@@ -312,17 +325,21 @@ h2 { margin-top: 1.65rem; }
       <li data-name="TV1 Oberösterreich" data-active="1" data-kind="private" data-access="unknown"><div><strong>TV1 Oberösterreich</strong><div class="station-meta"><span>Privat</span><span>Zugang unbekannt</span><span>In der App</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
       <li data-name="W24" data-active="0" data-kind="private" data-access="free"><div><strong>W24</strong><div class="station-meta"><span>Privat</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
     </ul>
-    <h3>Mediatheken</h3>
-    <ul class="channel-status">
-      <li data-name="ORF ON" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>ORF ON</strong><div class="station-meta"><span>Mediathek</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
-    </ul>
     </div>
   </details>
   <details class="channel-country">
     <summary><span aria-hidden="true">🇨🇭</span><span>Schweiz</span></summary>
     <div class="channel-country-body">
+    <h3>Radio</h3>
+    <ul class="channel-status" data-media="radio">
+      <li data-name="Radio SRF 1" data-active="1" data-kind="public" data-access="free"><div><strong>Radio SRF 1</strong><div class="station-meta"><span>Öffentlich-rechtlich</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Geprüft <time datetime="2026-12-03">2026-12-03</time></span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
+    </ul>
+    <h3>Mediatheken</h3>
+    <ul class="channel-status" data-media="library">
+      <li data-name="Play SRF" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>Play SRF</strong><div class="station-meta"><span>Mediathek</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
+    </ul>
     <h3>Live-TV</h3>
-    <ul class="channel-status">
+    <ul class="channel-status" data-media="tv">
       <li data-name="Canal 9" data-active="0" data-kind="private" data-access="free"><div><strong>Canal 9</strong><div class="station-meta"><span>Privat</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
       <li data-name="Canal Alpha" data-active="0" data-kind="private" data-access="free"><div><strong>Canal Alpha</strong><div class="station-meta"><span>Privat</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
       <li data-name="Carac 1" data-active="0" data-kind="private" data-access="free"><div><strong>Carac 1</strong><div class="station-meta"><span>Privat</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
@@ -348,10 +365,6 @@ h2 { margin-top: 1.65rem; }
       <li data-name="TeleTicino" data-active="0" data-kind="private" data-access="free"><div><strong>TeleTicino</strong><div class="station-meta"><span>Privat</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
       <li data-name="TeleZüri" data-active="0" data-kind="private" data-access="free"><div><strong>TeleZüri</strong><div class="station-meta"><span>Privat</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
       <li data-name="TVO" data-active="0" data-kind="private" data-access="free"><div><strong>TVO</strong><div class="station-meta"><span>Privat</span><span>Kostenlos</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
-    </ul>
-    <h3>Mediatheken</h3>
-    <ul class="channel-status">
-      <li data-name="Play SRF" data-active="1" data-kind="unknown" data-access="unknown"><div><strong>Play SRF</strong><div class="station-meta"><span>Mediathek</span><span>Beim Anbieter</span><span>Letzte Aktivität nicht erfasst</span></div></div><span class="status-active"><span aria-hidden="true">✓</span> Aktiv</span></li>
     </ul>
     </div>
   </details>

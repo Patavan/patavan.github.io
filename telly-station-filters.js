@@ -5,6 +5,7 @@ const sort = filters.querySelector("[name=sort]");
 const status = filters.querySelector("[name=status]");
 const type = filters.querySelector("[name=type]");
 const access = filters.querySelector("[name=access]");
+const media = filters.querySelector("[name=media]");
 const empty = main.querySelector(".station-empty");
 const countries = [...main.querySelectorAll(".channel-country")];
 const collator = new Intl.Collator(document.documentElement.lang, { numeric: true, sensitivity: "base" });
@@ -12,7 +13,7 @@ const normalize = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "
 
 function refresh() {
   const query = normalize(search.value);
-  const filtering = Boolean(query || status.value || type.value || access.value);
+  const filtering = Boolean(query || status.value || type.value || access.value || media?.value);
   let matches = 0;
   for (const country of countries) {
     let countryMatches = 0;
@@ -27,7 +28,8 @@ function refresh() {
       });
       let listMatches = 0;
       for (const row of rows) {
-        const visible = normalize(row.dataset.name).includes(query)
+        const visible = (!media?.value || media.value === list.dataset.media)
+          && normalize(row.dataset.name).includes(query)
           && (!status.value || status.value === row.dataset.active)
           && (!type.value || type.value === row.dataset.kind)
           && (!access.value || access.value === row.dataset.access);
