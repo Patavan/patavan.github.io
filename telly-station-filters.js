@@ -4,6 +4,8 @@ const search = filters.querySelector("[type=search]");
 const sort = filters.querySelector("[name=sort]");
 const type = filters.querySelector("[name=type]");
 const category = filters.elements.namedItem("category");
+const categoryOrder = new Map(Array.from(category?.options ?? [], (option, index) => [option.value, index]));
+const categoryRank = (row) => categoryOrder.get(row.dataset.category) ?? categoryOrder.size;
 const mediaLinks = [...main.querySelectorAll("[data-station-media]")];
 const mediaTypes = new Map([["fernsehen", "tv"], ["radio", "radio"], ["mediatheken", "library"]]);
 let selectedMedia = "";
@@ -25,6 +27,7 @@ function refresh() {
       const rows = [...list.children];
       rows.sort((a, b) => {
         const alpha = collator.compare(a.dataset.name, b.dataset.name);
+        if (sort.value === "category") return categoryRank(a) - categoryRank(b) || alpha;
         if (sort.value === "desc") return -alpha;
         if (sort.value === "active") return Number(b.dataset.active) - Number(a.dataset.active) || alpha;
         if (sort.value === "inactive") return Number(a.dataset.active) - Number(b.dataset.active) || alpha;
@@ -36,6 +39,7 @@ function refresh() {
           && normalize(row.dataset.name).includes(query)
           && (!type.value || type.value === row.dataset.kind)
           && (!category?.value || category.value === row.dataset.category)
+          && (row.dataset.category !== "erwachsene" || category?.value === "erwachsene")
           && (!hideInactive?.checked || row.dataset.active === "1")
           && (!hidePaid?.checked || row.dataset.access !== "pay");
         row.hidden = !visible;
