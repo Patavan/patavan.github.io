@@ -254,16 +254,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-store a[href*="play.google.com"]::before { background: linear-gradient(140deg, #008dd2 20%, #13885e 46%, #f0ad00 62%, #e63840 82%); }
 
 .group-development { --accent: light-dark(#4e60a1, #a9b8ff); --tint: light-dark(#edf0ff, #2c3555); }
-.group-development li {
-  padding: .85rem;
-  border: 1px solid light-dark(#afbee6, #6778aa);
-  border-radius: .75rem;
-  background: var(--tint);
-  text-align: center;
-}
-.group-development h3 { margin: .25rem 0; font-size: 1rem; }
-.group-development p { margin: 0; font-size: .9rem; }
-.group-development .development-icon { color: var(--accent); font-size: 1.35rem; line-height: 1.25; }
+.group-development li a::before { content: none; }
+.group-development .development-icon { display: block; color: var(--accent); font-size: 1.35rem; line-height: 1.25; }
 </style>
 <script src="/site-footer.js?v=footer-aligned" defer></script>
 </head>
@@ -425,9 +417,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   <section class="link-group group-development" id="app-entwicklung" tabindex="-1" aria-labelledby="entwicklung-heading">
     <h2 id="entwicklung-heading">App-Entwicklung</h2>
     <ul>
-      <li><span class="development-icon" aria-hidden="true">↻</span><h3>Versionen</h3><p>Website-Version 1.3.215</p></li>
-      <li><span class="development-icon" aria-hidden="true">◇</span><h3>Zukunftsplanung</h3><p>Geplante Funktionen werden hier ergänzt.</p></li>
-      <li><span class="development-icon" aria-hidden="true">✓</span><h3>Aktueller Funktionsumfang</h3><p><a href="/apps.html">Zur App-Übersicht</a></p></li>
+      <li><a href="/versionen.html"><span class="development-icon" aria-hidden="true">↻</span>Versionen</a></li>
+      <li><a href="/zukunftsplanung.html"><span class="development-icon" aria-hidden="true">◇</span>Zukunftsplanung</a></li>
+      <li><a href="/funktionsumfang.html"><span class="development-icon" aria-hidden="true">✓</span>Aktueller Funktionsumfang</a></li>
     </ul>
   </section>
 </main>
