@@ -219,6 +219,71 @@ for (const row of main.querySelectorAll('.channel-status:is([data-media="tv"], [
   completeDirectoryMetadata(row);
 }
 
+// Verified against broadcaster live-player listings and published schedules on 2026-12-03.
+// A provider player is distinct from playback built into TellyBeam.
+const confirmedBroadcastDetails = [
+  // ARD Sounds: live radio directory; station-specific schedules are recorded below.
+  ["🇩🇪", "radio", { access: "free", provider: true }, "1LIVE|1LIVE diGGi|Antenne Brandenburg|Bayern 1|Bayern 2|Bayern 3|BR Heimat|BR-Klassik|BR24|Bremen Eins|Bremen NEXT|Bremen Vier|Bremen Zwei|COSMO|DASDING|DASDING vom hr|DASDING vom SR|Die Maus|Fritz|hr-iNFO|hr1|hr2-kultur|hr3|hr4|MDR Aktuell|MDR JUMP|MDR Kultur|MDR Sachsen|MDR Sachsen-Anhalt|MDR Schlagerwelt|MDR SPUTNIK|MDR Thüringen|N-JOY|NDR 1 Niedersachsen|NDR 1 Radio MV|NDR 1 Welle Nord|NDR 2|NDR 90,3|NDR Info|NDR Kultur|NDR Schlager|radio3|radioeins|rbb 88.8|rbb24 Inforadio|SR 1|SR 3 Saarlandwelle|SR Kultur|SWR Aktuell|SWR Kultur|SWR1 Baden-Württemberg|SWR1 Rheinland-Pfalz|SWR3|WDR 2|WDR 3|WDR 4|WDR 5"],
+  ["🇩🇪", "radio", { schedule: true }, "COSMO|DASDING"],
+  ["🇩🇪", "radio", { access: "free", provider: true, schedule: true }, "Deutschlandfunk|Deutschlandfunk Kultur|Deutschlandfunk Nova|Antenne Bayern|ffn|Radio Regenbogen"],
+  // ORF Sound lists the three national and nine regional stations.
+  ["🇦🇹", "radio", { access: "free", provider: true }, "Ö1|Hitradio Ö3|FM4|Radio Burgenland|Radio Kärnten|Radio Niederösterreich|Radio Oberösterreich|Radio Salzburg|Radio Steiermark|Radio Tirol|Radio Vorarlberg|Radio Wien"],
+  ["🇦🇹", "radio", { schedule: true }, "Ö1|Hitradio Ö3|FM4"],
+  ["🇦🇹", "radio", { access: "free", provider: true }, "ENERGY Österreich|ROCK ANTENNE Österreich|Radio Maria Österreich"],
+  // Play SRF, SRF Radio and the SRF programme guides.
+  ["🇨🇭", "radio", { access: "free", provider: true, schedule: true }, "Radio SRF 1|Radio SRF 2 Kultur|Radio SRF 3|Radio SRF 4 News|Radio SRF Musikwelle|Radio SRF Virus"],
+  ["🇨🇭", "tv", { access: "free", provider: true, schedule: true }, "SRF 1|SRF zwei|SRF info"],
+  // ARD Mediathek and ZDF live TV programme grids.
+  ["🇩🇪", "tv", { access: "free", provider: true, schedule: true }, "Das Erste|tagesschau24|phoenix|ONE|ARD alpha|BR Fernsehen|hr-fernsehen|MDR Fernsehen|NDR Fernsehen|Radio Bremen TV|rbb Fernsehen|SR Fernsehen|SWR Fernsehen|WDR Fernsehen|ZDF|ZDFneo|ZDFinfo|3sat|arte|KiKA"],
+  // DAZN 1/2 require a subscription with a distribution partner; the online event calendar does not establish a channel schedule.
+  ["🇩🇪", "tv", { access: "pay", provider: true }, "DAZN 1|DAZN 2"],
+  // Official ORF TV schedule and the JOYN ATV and PULS 4 live pages.
+  ["🇦🇹", "tv", { schedule: true }, "ORF 1|ORF 2|ORF III|ORF Sport+|ORF Kids"],
+  ["🇦🇹", "tv", { access: "free", provider: true, schedule: true }, "ATV|PULS 4"],
+];
+
+for (const [flag, medium, details, names] of confirmedBroadcastDetails) {
+  const country = countries.find((section) => section.querySelector("summary")?.textContent.includes(flag));
+  const list = country?.querySelector('.channel-status[data-media="' + medium + '"]');
+  if (!list) continue;
+  const confirmedNames = new Set(names.split("|"));
+  for (const row of list.children) {
+    if (!confirmedNames.has(row.dataset.name) || row.dataset.active !== "1") continue;
+    const metadata = row.querySelector(".station-meta");
+    if (!metadata) continue;
+    const field = (label) => Array.from(metadata.children).find((element) =>
+      element.querySelector("dt")?.textContent.trim() === label);
+    if (details.access) {
+      const access = field(directoryText("Zugang", "Access"));
+      row.dataset.access = details.access;
+      if (access) {
+        access.classList.remove("access-free", "access-pay");
+        access.classList.add("access-" + details.access);
+        access.querySelector("dd").textContent = directoryAccess[details.access];
+      }
+    }
+    if (details.provider) {
+      const playback = field(directoryText("Wiedergabe", "Playback"));
+      if (playback?.querySelector("dd")?.textContent === directoryUnconfirmed) {
+        playback.classList.add("route-provider");
+        playback.querySelector("dd").textContent = directoryText("Beim Anbieter", "With the provider");
+      }
+    }
+    if (details.schedule) {
+      const schedule = field(directoryText("Programm", "Schedule"));
+      if (schedule) schedule.querySelector("dd").textContent =
+        directoryText("Offizieller Sendeplan vorhanden", "Official schedule available");
+    }
+    const activity = row.querySelector(".station-date");
+    if (activity && !activity.querySelector("time")) {
+      const date = document.createElement("time");
+      date.dateTime = "2026-12-03";
+      date.textContent = verifiedDirectoryEnglish ? "3 Dec 2026" : "03.12.2026";
+      activity.append(" · " + directoryText("Angaben geprüft ", "Details checked "), date);
+    }
+  }
+}
+
 refresh();
 
 function updateMedia() {
