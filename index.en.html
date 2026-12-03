@@ -90,17 +90,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 .hero-title-card p { color: light-dark(#473b73, #e1d9ff); font-weight: 550; }
 @media (max-width: 40rem) { .hero-title-card { width: 100%; } }
-.group-images { --accent: #427666; --tint: light-dark(#e4f2eb, #283c34); }
-.group-icons { --accent: #6a57a4; --tint: light-dark(#eee9fa, #362e50); }
-.group-media ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.group-media li figure { width: 100%; margin: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: .75rem; background: light-dark(#fff, #202536); }
-.group-media li a { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; border: 0; border-radius: 0; min-height: 0; gap: .55rem; }
-.group-media li a::before { display: none; }
-.group-media li img { display: block; justify-self: center; object-fit: contain; }
-.group-images li img { width: 100%; height: auto; aspect-ratio: 2 / 1; }
-.group-icons li img { width: 4rem; height: 4rem; }
-.group-media figcaption { padding: .75rem 1rem; text-align: center; font-size: .94rem; }
-@media (max-width: 40rem) { .group-media ul { grid-template-columns: 1fr; } }
+.group-gallery { --accent: #6a57a4; --tint: light-dark(#fff, #273148); }
+.group-gallery li a::before { content: "▧" / ""; mask: none; -webkit-mask: none; background: none; color: light-dark(#4a358c, #e2ebff); line-height: 1; font-size: 1.65rem; }
+.group-gallery li + li a::before { content: "✦" / ""; }
 </style>
 <script src="/site-footer.js?v=footer-aligned" defer></script>
 </head>
@@ -172,20 +164,11 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="/werbung.en.html">Advertising in MO Apps</a></li>
   </ul>
   </section>
-  <section class="link-group group-media group-images">
-  <h2>Images</h2>
+  <section class="link-group group-gallery">
+  <h2>Media</h2>
   <ul>
-    <li><figure><a href="/ideenpruefung.jpg"><img src="/ideenpruefung.jpg" alt="" loading="lazy"><strong>Human dignity and responsibility</strong></a><figcaption>Three people in front of a globe and a golden compass rose. Illustration for the principles used to review ideas.</figcaption></figure></li>
-    <li><figure><a href="/weltanschauung.png"><img src="/weltanschauung.png" alt="" loading="lazy"><strong>Our worldview</strong></a><figcaption>An illuminated world map with people in the foreground. Cover artwork for our page about coexistence and responsibility.</figcaption></figure></li>
-  </ul>
-  </section>
-  <section class="link-group group-media group-icons">
-  <h2>Icons</h2>
-  <ul>
-    <li><figure><a href="/mo-apps-logo.png"><img src="/mo-apps-logo.png" alt="" loading="lazy"><strong>MO Apps logo</strong></a><figcaption>The MO Apps brand mark, shown on the right of the page header.</figcaption></figure></li>
-    <li><figure><a href="/template-logo.png"><img src="/template-logo.png" alt="" loading="lazy"><strong>Template logo</strong></a><figcaption>The iPhone and iPad template logo, shown on the left of the page header.</figcaption></figure></li>
-    <li><figure><a href="/template-logo-alt.png"><img src="/template-logo-alt.png" alt="" loading="lazy"><strong>Yellow Template logo</strong></a><figcaption>An earlier Mac template logo with three glowing spheres, displayed in the homepage banner.</figcaption></figure></li>
-    <li><figure><a href="/aufsmaulwurf-logo.png"><img src="/aufsmaulwurf-logo.png" alt="" loading="lazy"><strong>AufsMaulWurf</strong></a><figcaption>The mole with a shovel represents our music partner and appears in the center of the page header.</figcaption></figure></li>
+    <li><a href="/bilder.en.html">Images</a></li>
+    <li><a href="/icons.en.html">Icons</a></li>
   </ul>
   </section>
   <section class="link-group group-sources">
