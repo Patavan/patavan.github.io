@@ -66,6 +66,12 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-values { --accent: #a26d37; --tint: light-dark(#fff0db, #483720); }
 .external-notice { margin: 1rem 0 0; padding: .8rem 1rem; border: 1px solid light-dark(#e4bacb, #865d70); border-radius: .65rem; background: light-dark(#fff1f6, #382632); font-size: .95rem; }
 .group-sources { --accent: #427666; --tint: light-dark(#e4f2eb, #283c34); }
+.hero-template-logo {
+  width: clamp(4.5rem, 11vw, 7rem);
+  height: auto;
+  border-radius: 22%;
+  box-shadow: 0 .4rem 1rem #172a6540;
+}
 </style>
 <script src="/site-footer.js?v=locales-2" defer></script>
 </head>
@@ -82,6 +88,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   <h1>MO Apps</h1>
   <p>Apps by Michael Orend</p>
   </div>
+  <img class="hero-template-logo" src="/template-logo-alt.png" alt="Earlier Template logo" width="112" height="112">
   <a class="hero-apps" href="/apps.en.html">
     <span><strong>All apps</strong><small>Browse by platform</small></span>
     <span class="arrow" aria-hidden="true">→</span>
