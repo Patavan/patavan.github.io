@@ -3,6 +3,7 @@ const filters = main.querySelector(".station-filters");
 const search = filters.querySelector("[type=search]");
 const sort = filters.querySelector("[name=sort]");
 const type = filters.querySelector("[name=type]");
+const category = filters.elements.namedItem("category");
 const mediaLinks = [...main.querySelectorAll("[data-station-media]")];
 const mediaTypes = new Map([["fernsehen", "tv"], ["radio", "radio"], ["mediatheken", "library"]]);
 let selectedMedia = "";
@@ -15,7 +16,7 @@ const normalize = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "
 
 function refresh() {
   const query = normalize(search.value);
-  const filtering = Boolean(query || type.value || selectedMedia
+  const filtering = Boolean(query || type.value || category?.value || selectedMedia
     || hideInactive?.checked || hidePaid?.checked);
   let matches = 0;
   for (const country of countries) {
@@ -34,6 +35,7 @@ function refresh() {
         const visible = (!selectedMedia || selectedMedia === list.dataset.media)
           && normalize(row.dataset.name).includes(query)
           && (!type.value || type.value === row.dataset.kind)
+          && (!category?.value || category.value === row.dataset.category)
           && (!hideInactive?.checked || row.dataset.active === "1")
           && (!hidePaid?.checked || row.dataset.access !== "pay");
         row.hidden = !visible;
