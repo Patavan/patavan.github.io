@@ -168,8 +168,10 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   inset-block-start: calc(100% + .35rem);
   inset-inline-start: 0;
   display: grid;
-  min-width: 13rem;
-  max-height: min(60vh, 23rem);
+  width: min(16rem, calc(100vw - 3rem));
+  box-sizing: border-box;
+  max-height: min(70vh, 29rem);
+  gap: .17rem;
   overflow: auto;
   padding: .35rem;
   border: 1px solid light-dark(#a6b8d7, #7282a8);
@@ -177,8 +179,43 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   background: light-dark(#fff, #202536);
   box-shadow: 0 .45rem 1.2rem #172a6530;
 }
-.quick-jump nav a { padding: .4rem .55rem; border-radius: .35rem; }
-.quick-jump nav a:hover, .quick-jump nav a:focus-visible { background: light-dark(#e8edff, #303d68); }
+.quick-jump nav a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem;
+  padding: .36rem .65rem;
+  border-radius: .45rem;
+  color: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.quick-jump nav a::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: var(--jump-accent, #6a57a4);
+}
+.quick-jump nav a::after {
+  content: "↓" / "";
+  color: light-dark(#44557c, #c0cff2);
+}
+.quick-jump nav a:hover, .quick-jump nav a:focus-visible {
+  background: light-dark(#e8edff, #303d68);
+}
+.quick-jump nav a:nth-child(1) { --jump-accent: #18877d; }
+.quick-jump nav a:nth-child(2) { --jump-accent: #a36722; }
+.quick-jump nav a:nth-child(3) { --jump-accent: #7751aa; }
+.quick-jump nav a:nth-child(4) { --jump-accent: #a94d6b; }
+.quick-jump nav a:nth-child(5) { --jump-accent: #a26d37; }
+.quick-jump nav a:nth-child(6) { --jump-accent: #357b52; }
+.quick-jump nav a:nth-child(7) { --jump-accent: #b45b32; }
+.quick-jump nav a:nth-child(8) { --jump-accent: #6a57a4; }
+.quick-jump nav a:nth-child(9) { --jump-accent: #427666; }
+.quick-jump nav a:nth-child(10) { --jump-accent: #347ca3; }
+.quick-jump nav a:nth-child(11) { --jump-accent: #a36b40; }
 .link-group:target, #social-media:target { scroll-margin-block-start: 1rem; }
 @media (max-width: 28rem) {
   .account-preview-bar { flex-wrap: wrap; }
