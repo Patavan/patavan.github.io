@@ -23,7 +23,6 @@ li a { display: grid; place-content: center; flex: 1; min-height: 4.5rem; paddin
 @media (max-width: 40rem) { ul { grid-template-columns: 1fr; gap: .6rem; } li a { min-height: 2.75rem; } }
 li a:hover { text-decoration: underline; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.site-footer { margin-top: 1.5rem; padding: 1rem 0; border-top: 1px solid light-dark(#cbd4e4, #414b65); text-align: center; font-size: .9rem; }
 .group-store { --accent: #18877d; --tint: light-dark(#dff3ef, #203e3b); }
 .group-help { --accent: #a36722; --tint: light-dark(#fff0db, #483720); }
 .group-legal { --accent: #7751aa; --tint: light-dark(#f1e7fc, #3d2c50); }
@@ -64,7 +63,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .hero-apps:hover strong { text-decoration: underline; }
 .hero-apps:focus-visible { outline-color: light-dark(#293e87, #b4c3ff); }
 @media (max-width: 40rem) { .hero-apps { width: 100%; } }
+.group-values { --accent: #a26d37; --tint: light-dark(#fff0db, #483720); }
 </style>
+<script src="/site-footer.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -112,7 +113,12 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   <h2>Ideen, Gutscheine und Produkttests</h2>
   <ul>
     <li><a href="/appwish-teilnahmebedingungen.html">Teilnahmebedingungen</a></li>
-    <li><a href="/ideenpruefung.html">Wie wir Ideen prüfen</a></li>
+  </ul>
+  </section>
+  <section class="link-group group-values">
+  <h2>Unsere Haltung</h2>
+  <ul>
+    <li><a href="/ideenpruefung.html">Menschenwürde und Verantwortung</a></li>
   </ul>
   </section>
   <section class="link-group group-music">
@@ -138,10 +144,11 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   </section>
 </nav>
 </main>
-<footer class="site-footer">© 2025–<span id="copyright-year">2026</span> MO Apps · Designed and Developed by Michael Orend · Version 1.3.215</footer>
+<footer class="site-footer">
+  <span>© 2025–<span data-copyright-year>2026</span> MO Apps · Designed and Developed by Michael Orend · Version 1.3.215</span>
+  <a class="site-feedback" href="mailto:moapps-support@proton.me?subject=Feedback%20zur%20MO-Apps-Website%20%C2%B7%20MO%20Apps">Feedback geben <small>per E-Mail</small></a>
+</footer>
+
 </div>
-<script>
-  document.getElementById("copyright-year").textContent = new Date().getFullYear();
-</script>
 </body>
 </html>

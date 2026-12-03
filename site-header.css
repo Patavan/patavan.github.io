@@ -33,3 +33,29 @@
   height: clamp(3rem, 11vw, 4.5rem);
 }
 .site-header:has(.partner-logo) > :last-child { justify-self: end; }
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid light-dark(#cbd4e4, #414b65);
+  text-align: left;
+  font-size: .9rem;
+}
+.site-feedback {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .4rem;
+  margin-inline-start: auto;
+  padding: .55rem .85rem;
+  border: 1px solid light-dark(#b4c3e6, #677ba8);
+  border-radius: .65rem;
+  background: light-dark(#e4ecff, #253451);
+  color: inherit;
+  font-weight: 650;
+}
+.site-feedback small { font-weight: 400; }
