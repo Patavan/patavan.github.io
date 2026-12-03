@@ -181,3 +181,14 @@
   -webkit-mask: var(--action-icon) center / contain no-repeat;
 }
 [dir="rtl"] .hero-apps .arrow { transform: scaleX(-1); }
+
+.language-group + .language-group {
+  border-top: 1px solid light-dark(#cbd4e4, #586583);
+  margin-top: .3rem;
+  padding-top: .3rem;
+}
+.language-group p {
+  margin: .35rem .85rem .15rem;
+  font-size: .78rem;
+  font-weight: 750;
+}
