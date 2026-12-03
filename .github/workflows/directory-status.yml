@@ -1,0 +1,65 @@
+name: Öffentliche Verzeichnisse prüfen
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-directory-status
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prüfzweig vorbereiten
+        run: |
+          if git ls-remote --exit-code --heads origin directory-status > /dev/null; then
+            git fetch --depth=1 origin directory-status
+            git switch -c directory-status FETCH_HEAD
+          else
+            git switch --orphan directory-status
+          fi
+      - name: Öffentliche Listen abrufen
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          file = Path("directory-status.json")
+          status = json.loads(file.read_text()) if file.exists() else {}
+          checks = {
+              "tellybeam": ("telly-daten.html", "TellyBeam – Senderquellen"),
+              "tellyfolio": ("tellyfolio-sender.html", "TellyFolio – Programmquellen"),
+              "vpn": ("vpn-server.html", "VPN-Anbieterverzeichnis"),
+          }
+          failed = []
+          for key, (path, title) in checks.items():
+              try:
+                  request = urllib.request.Request("https://patavan.github.io/" + path, headers={"User-Agent": "MOAppsDirectoryCheck/1.0"})
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      data = response.read(2_000_001)
+                  if len(data) > 2_000_000 or title not in data.decode("utf-8"):
+                      raise ValueError("unexpected page content")
+                  status[key] = {"checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+                  print(key, status[key]["checkedAt"])
+              except (OSError, ValueError) as error:
+                  failed.append(key)
+                  print(key, type(error).__name__)
+          file.write_text(json.dumps(status, indent=2, sort_keys=True) + "\n")
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write("DIRECTORY_FAILURES=" + ",".join(failed) + "\n")
+          PY
+      - name: Prüfzeiten veröffentlichen
+        run: |
+          git add directory-status.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "MO Apps Directory Check"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update public directory check times"
+          git push origin HEAD:refs/heads/directory-status
+      - name: Fehlgeschlagene Abrufe melden
+        run: test -z "$DIRECTORY_FAILURES"
