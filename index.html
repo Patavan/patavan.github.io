@@ -119,11 +119,17 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .account-preview-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-block: 1rem; }
 .account-preview-bar > a:has(.patavan-banner) {
   width: clamp(5rem, 26vw, 15rem);
-  margin-inline-start: clamp(.4rem, 3vw, 2rem);
-  overflow: hidden;
-  border-radius: .65rem;
+  margin-inline-start: min(29vw, 17rem);
 }
-.patavan-banner { display: block; width: 100%; height: auto; border-radius: .65rem; }
+.patavan-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(ellipse 75% 69% at center, #000 65%, transparent 100%);
+}
+@media (max-width: 40rem) {
+  .account-preview-bar > a:has(.patavan-banner) { margin-inline-start: min(18vw, 5rem); }
+}
 .account-preview-button {
   font: inherit; font-weight: 650; color: light-dark(#503477, #f3e5ff);
   background: light-dark(#f2e8fc, #403052); border: 1px solid light-dark(#ad92ca, #c5a9e3);
