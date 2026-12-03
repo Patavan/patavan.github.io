@@ -153,6 +153,72 @@ for (const [flag, medium, name, categoryKey, kind, access, active, aliases] of r
   row.append(title, status);
   list.append(row);
 }
+// Complete the public metadata from the values already used by the filters.
+const directoryText = (german, english) => verifiedDirectoryEnglish ? english : german;
+const directoryUnknown = directoryText("Unbekannt", "Unknown");
+const directoryUnconfirmed = directoryText("Nicht bestätigt", "Unconfirmed");
+const directoryOperators = {
+  public: directoryText("Öffentlich-rechtlich", "Public service"),
+  private: directoryText("Privat", "Private"),
+};
+const directoryAccess = {
+  free: directoryText("Kostenlos", "Free"),
+  pay: directoryText("Pay-TV / Bezahlfernsehen", "Pay-TV"),
+};
+const directoryCategories = new Map(Array.from(category?.options ?? [], (option) => [option.value, option.textContent.trim()]));
+
+function completeDirectoryMetadata(row) {
+  const title = row.querySelector("strong");
+  if (!title) return;
+  let content = row.querySelector(":scope > div");
+  if (!content) {
+    content = document.createElement("div");
+    row.prepend(content);
+    content.append(title);
+  }
+  let metadata = content.querySelector(".station-meta");
+  if (!metadata) {
+    metadata = document.createElement("dl");
+    metadata.className = "station-meta";
+    title.after(metadata);
+  }
+  const addField = (prefix, valueClass, label, value) => {
+    const existing = Array.from(metadata.children).find((field) =>
+      field.querySelector("dt")?.textContent.trim() === label ||
+      (prefix && Array.from(field.classList).some((className) => className.startsWith(prefix))));
+    if (existing) return;
+    const field = document.createElement("div");
+    field.className = valueClass ? "station-field " + valueClass : "station-field";
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = label;
+    description.textContent = value;
+    field.append(term, description);
+    metadata.append(field);
+  };
+  const { kind, access, category: categoryKey } = row.dataset;
+  const operator = directoryOperators[kind];
+  const tariff = directoryAccess[access];
+  addField("broadcaster-", operator && "broadcaster-" + kind,
+    directoryText("Senderart", "Broadcaster"), operator ?? directoryUnknown);
+  addField("access-", tariff && "access-" + access,
+    directoryText("Zugang", "Access"), tariff ?? directoryUnknown);
+  addField("", "", directoryText("Kategorie", "Category"),
+    (categoryKey && directoryCategories.get(categoryKey)) || directoryUnknown);
+  addField("route-", "", directoryText("Wiedergabe", "Playback"), directoryUnconfirmed);
+  addField("programme-", "", directoryText("Programm", "Programme"), directoryUnconfirmed);
+  if (!content.querySelector(".station-date")) {
+    const activity = document.createElement("div");
+    activity.className = "station-date";
+    activity.textContent = directoryText("Letzte Aktivität nicht erfasst", "Last activity not recorded");
+    metadata.after(activity);
+  }
+}
+
+for (const row of main.querySelectorAll('.channel-status:is([data-media="tv"], [data-media="radio"]) > li')) {
+  completeDirectoryMetadata(row);
+}
+
 refresh();
 
 function updateMedia() {
