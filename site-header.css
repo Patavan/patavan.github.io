@@ -103,10 +103,10 @@
   box-sizing: border-box;
   max-width: 100%;
   padding: .55rem .85rem;
-  border: 1px solid #cbd4e4;
-  border-color: light-dark(#cbd4e4, #586583);
+  border: 1px solid #e4bacb;
+  border-color: light-dark(#e4bacb, #865d70);
   border-radius: .65rem;
-  background-color: light-dark(#f8faff, #202536);
+  background-color: light-dark(#fff1f6, #382632);
   overflow-wrap: anywhere;
 }
 
