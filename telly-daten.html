@@ -15,6 +15,10 @@ h2 { margin-top: 1.65rem; }
 .channel-status span { font-weight: 650; }
 .status-active { color: light-dark(#21663a, #a4e1b5); }
 .status-inactive { color: light-dark(#a32335, #ffa8b3); }
+.telly-title { display: flex; align-items: center; gap: .75rem; }
+.telly-title img { width: 36px; height: 36px; border-radius: 8px; flex: none; }
+.channel-region h2 { margin-top: 1.15rem; }
+.channel-region h3 { margin: .45rem 0 .4rem; font-size: 1.05rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
@@ -27,12 +31,18 @@ h2 { margin-top: 1.65rem; }
 </header>
 <nav class="page-nav" aria-label="Seitennavigation"><a href="/">← Zur Startseite</a></nav>
 <main>
-<h1>TellyBeam – Senderquellen</h1>
+<h1 class="telly-title"><img src="/tellybeam-source-icon.png" alt="" width="36" height="36"><span>TellyBeam – Senderquellen</span></h1>
 <p>Aktualisiert <time datetime="2026-12-03">3. Dezember 2026</time></p>
+<section class="channel-region">
+<h2>Europa</h2>
+<section>
+<h3>Deutschland</h3>
 <ul class="channel-status">
   <li><strong>Das Erste</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
   <li><strong>ZDF</strong><span class="status-inactive"><span aria-hidden="true">⛔</span> Nicht aktiv</span></li>
 </ul>
+</section>
+</section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/">← Zur Startseite</a></nav>
 <footer class="site-footer">
