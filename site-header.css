@@ -109,3 +109,11 @@
   background-color: light-dark(#f8faff, #202536);
   overflow-wrap: anywhere;
 }
+
+.language-options {
+  width: max-content;
+  max-width: min(17rem, 80vw);
+  max-height: min(24rem, 55vh);
+  overflow-y: auto;
+}
+.language-note { margin: .4rem .65rem .15rem; font-size: .78rem; font-weight: 600; }
