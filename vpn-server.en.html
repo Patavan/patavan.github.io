@@ -5,35 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VPN provider directory · MO Apps</title>
 <link rel="stylesheet" href="/site-header.css?v=feedback-contrast">
-<style>
-:root { color-scheme: light dark; }
-body { font: 1rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
-h1, h2 { line-height: 1.25; }
-h2 { margin-top: 1.65rem; }
-.channel-status { list-style: none; padding: 0; margin: 0; }
-.channel-status li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; padding: .8rem 1rem; border-bottom: 1px solid light-dark(#cbd4e4, #414b65); }
-.channel-status span { font-weight: 650; }
-.status-active { color: light-dark(#21663a, #a4e1b5); }
-.status-inactive { color: light-dark(#a32335, #ffa8b3); }
-.telly-title { display: flex; align-items: center; gap: .75rem; }
-.telly-title img { width: 36px; height: 36px; border-radius: 8px; flex: none; }
-.channel-region h2 { margin-top: 1.15rem; }
-.channel-region h3 { margin: .45rem 0 .4rem; font-size: 1.05rem; }
-
-.channel-region { margin-top: 1.25rem; }
-.channel-region h2 { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; margin: 0 0 .65rem; border-radius: .75rem; background: light-dark(#e4ecff, #253451); }
-.channel-country { margin: .65rem 0 0; border: 1px solid light-dark(#cbd4e4, #414b65); border-radius: .75rem; overflow: hidden; }
-.channel-country summary { display: flex; align-items: center; gap: .65rem; padding: .7rem 1rem; background: light-dark(#f0f4fc, #2a3246); cursor: pointer; font-weight: 650; }
-.channel-country summary::after { content: "▸"; margin-inline-start: auto; }
-.channel-country[open] summary::after { content: "▾"; }
-.channel-country-body { padding: .75rem 1rem 1rem; }
-.channel-country-body h3 { margin: .65rem 0 .4rem; }
-.channel-status { max-width: none; }
-.channel-status li { padding-inline: .5rem; }
-</style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
 <link rel="stylesheet" href="/telly-station-filters.css">
+<link rel="stylesheet" href="/vpn-directory.css">
+<script src="/vpn-directory.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -46,30 +22,35 @@ h2 { margin-top: 1.65rem; }
 <h1>VPN provider directory</h1>
 <p>Plan details checked <time datetime="2026-12-03">3 December 2026</time></p>
 <p class="station-date">Monthly-plan prices are shown in US dollars. Billing currency, taxes and promotions may vary.</p>
+<form class="vpn-filters" hidden>
+<label>Search providers or plans<input type="search" name="query" placeholder="e.g. Proton"></label>
+<label>Cost<select name="cost"><option value="">All plans</option><option value="free">Free</option><option value="paid">Paid</option></select></label>
+</form>
+<p class="vpn-empty" role="status" hidden>No matching plans.</p>
 <section class="channel-region">
 <h2><span aria-hidden="true">🌍</span><span>Europe</span></h2>
 <details class="channel-country" open>
-<summary><span aria-hidden="true">🇩🇪</span><span>Germany</span></summary>
+<summary><span aria-hidden="true">🇩🇪</span><span>Germany</span><span class="vpn-count"><span>3</span> plans</span></summary>
 <div class="channel-country-body">
-<section class="station-section"><h3>Free</h3>
+<section class="station-section vpn-free" data-cost="free"><h3>Free</h3>
 <ul class="channel-status">
 <li><div><strong>PrivadoVPN Free</strong><div class="station-meta"><span class="station-field access-free">Free</span><span class="station-field">10 GB per month</span></div><div class="station-date">Playback not tested</div></div></li>
 <li><div><strong>Windscribe Free</strong><div class="station-meta"><span class="station-field access-free">Free</span><span class="station-field">10 GB per month with confirmed email, otherwise 2 GB</span></div><div class="station-date">Playback not tested</div></div></li>
 </ul>
 </section>
-<section class="station-section"><h3>Paid</h3>
+<section class="station-section vpn-paid" data-cost="paid"><h3>Paid</h3>
 <ul class="channel-status">
 <li><div><strong>Proton VPN Plus</strong><div class="station-meta"><span class="station-field access-pay">Paid</span><span class="station-field">No monthly data limit</span><span class="station-field">US$9.99 per month on the monthly plan</span></div><div class="station-date">Playback not tested</div></div></li>
 </ul>
 </section>
 </div></details>
 <details class="channel-country">
-<summary><span aria-hidden="true">🇦🇹</span><span>Austria</span></summary>
+<summary><span aria-hidden="true">🇦🇹</span><span>Austria</span><span class="vpn-count"><span>2</span> plans</span></summary>
 <div class="channel-country-body">
-<section class="station-section"><h3>Free</h3>
+<section class="station-section vpn-free" data-cost="free"><h3>Free</h3>
 <p>No selectable free location confirmed yet.</p>
 </section>
-<section class="station-section"><h3>Paid</h3>
+<section class="station-section vpn-paid" data-cost="paid"><h3>Paid</h3>
 <ul class="channel-status">
 <li><div><strong>Proton VPN Plus</strong><div class="station-meta"><span class="station-field access-pay">Paid</span><span class="station-field">No monthly data limit</span><span class="station-field">US$9.99 per month on the monthly plan</span></div><div class="station-date">Playback not tested</div></div></li>
 <li><div><strong>PrivadoVPN Premium</strong><div class="station-meta"><span class="station-field access-pay">Paid</span><span class="station-field">No monthly data limit</span><span class="station-field">US$10.99 per month on the monthly plan</span></div><div class="station-date">Playback not tested</div></div></li>
@@ -77,16 +58,16 @@ h2 { margin-top: 1.65rem; }
 </section>
 </div></details>
 <details class="channel-country">
-<summary><span aria-hidden="true">🇨🇭</span><span>Switzerland</span></summary>
+<summary><span aria-hidden="true">🇨🇭</span><span>Switzerland</span><span class="vpn-count"><span>4</span> plans</span></summary>
 <div class="channel-country-body">
-<section class="station-section"><h3>Free</h3>
+<section class="station-section vpn-free" data-cost="free"><h3>Free</h3>
 <ul class="channel-status">
 <li><div><strong>PrivadoVPN Free</strong><div class="station-meta"><span class="station-field access-free">Free</span><span class="station-field">10 GB per month</span></div><div class="station-date">Playback not tested</div></div></li>
 <li><div><strong>Windscribe Free</strong><div class="station-meta"><span class="station-field access-free">Free</span><span class="station-field">10 GB per month with confirmed email, otherwise 2 GB</span></div><div class="station-date">Playback not tested</div></div></li>
 <li><div><strong>Proton VPN Free</strong><div class="station-meta"><span class="station-field access-free">Free</span><span class="station-field">No monthly data limit</span><span class="station-field">Country cannot be selected directly</span></div><div class="station-date">Playback not tested</div></div></li>
 </ul>
 </section>
-<section class="station-section"><h3>Paid</h3>
+<section class="station-section vpn-paid" data-cost="paid"><h3>Paid</h3>
 <ul class="channel-status">
 <li><div><strong>Proton VPN Plus</strong><div class="station-meta"><span class="station-field access-pay">Paid</span><span class="station-field">No monthly data limit</span><span class="station-field">US$9.99 per month on the monthly plan</span></div><div class="station-date">Playback not tested</div></div></li>
 </ul>
