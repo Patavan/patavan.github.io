@@ -38,7 +38,7 @@ function refresh() {
         if (visible) listMatches++;
       }
       list.hidden = listMatches === 0;
-      list.previousElementSibling.hidden = list.hidden;
+      list.closest(".station-section").hidden = list.hidden;
       countryMatches += listMatches;
     }
     country.hidden = countryMatches === 0;

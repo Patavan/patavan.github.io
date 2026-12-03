@@ -4,3 +4,13 @@
 .channel-status li[hidden] { display: none; }
 .station-meta { display: flex; flex-wrap: wrap; gap: .25rem .7rem; font-size: .88rem; font-weight: 450; }
 .station-meta span { font-weight: 450; }
+.station-section { margin: 0 0 1rem; padding: .8rem 1rem; border: 1px solid light-dark(#cbd4e4, #414b65); border-radius: .75rem; background: light-dark(#f8faff, #242c40); }
+.station-section-radio { background: light-dark(#edf7f1, #253b34); }
+.station-section-library { background: light-dark(#f4effa, #392f49); }
+.station-section h3 { margin: 0 0 .45rem; }
+.channel-status li:last-child { border-bottom: 0; }
+.station-meta { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 .25rem; }
+.station-field { display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: .2rem .5rem; border: 1px solid light-dark(#ccd6e8, #55627d); border-radius: .45rem; background: light-dark(white, #222b40); }
+.station-field dt { font-weight: 650; }
+.station-field dd { margin: 0; }
+.station-date { font-size: .85rem; }
