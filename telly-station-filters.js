@@ -206,7 +206,7 @@ function completeDirectoryMetadata(row) {
   addField("", "", directoryText("Kategorie", "Category"),
     (categoryKey && directoryCategories.get(categoryKey)) || directoryUnknown);
   addField("route-", "", directoryText("Wiedergabe", "Playback"), directoryUnconfirmed);
-  addField("programme-", "", directoryText("Programm", "Programme"), directoryUnconfirmed);
+  addField("programme-", "", directoryText("Programm", "Schedule"), directoryUnconfirmed);
   if (!content.querySelector(".station-date")) {
     const activity = document.createElement("div");
     activity.className = "station-date";
