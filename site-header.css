@@ -64,13 +64,16 @@
 
 .page-nav a[href="/"] { padding: .55rem .85rem; }
 
-.site-feedback {
+.site-footer a.site-feedback {
   border-color: #b3324e;
   color: #fff;
-  background-color: #9a1f40;
-  background-image: linear-gradient(110deg, #831b38 12%, #a12243 38%, #b93851 50%, #9a1f40 62%, #831b38 88%);
+  background: #8b1738;
+  background-image: linear-gradient(110deg, #781332 12%, #951b3c 38%, #a52b49 50%, #8b1738 62%, #781332 88%);
   background-size: 240% 100%;
   box-shadow: 0 2px 8px #831b3830;
+}
+@media (forced-colors: active) {
+  .site-footer a.site-feedback { color: LinkText; background: Canvas; border-color: LinkText; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .site-feedback { animation: feedback-shimmer 5s ease-in-out infinite alternate; }
