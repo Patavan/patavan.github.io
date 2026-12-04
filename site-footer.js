@@ -17,7 +17,7 @@ async function applyLocale(locale) {
   }
   let dictionary = {};
   if (supportedLocales.has(languageCode)) {
-    const request = await fetch(`/locale-${languageCode}.json`);
+    const request = await fetch(`/locale-${languageCode}.json?v=all-site-languages`);
     if (!request.ok) throw new Error("Language unavailable");
     dictionary = await request.json();
     if (location.pathname === "/video-im-fahrzeug.en.html" ||
@@ -49,21 +49,21 @@ async function applyLocale(locale) {
     if (!root) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
-        return node.parentElement.closest('.app-name, #jump-program option:not([value=""]), script, style')
+        return node.parentElement.closest('.app-name, #jump-program option:not([value=""]), script, style, code, .channel-status li strong')
           ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
       }
     });
     let textNode;
     while ((textNode = walker.nextNode())) translateNode(textNode);
-    for (const element of [root, ...root.querySelectorAll("[alt], [aria-label], optgroup[label]")]) {
-      for (const attribute of ["alt", "aria-label", "label"]) {
+    for (const element of [root, ...root.querySelectorAll("[alt], [aria-label], [placeholder], [title], optgroup[label]")]) {
+      for (const attribute of ["alt", "aria-label", "placeholder", "title", "label"]) {
         const value = element.getAttribute(attribute);
         if (value && dictionary[value]) element.setAttribute(attribute, dictionary[value]);
       }
     }
   }
 
-  for (const section of document.querySelectorAll("title, .site-header, main, .page-nav, .site-feedback")) translate(section);
+  for (const section of document.querySelectorAll("title, .site-header, main, .page-nav, .site-feedback, .site-ideas")) translate(section);
   document.addEventListener("mo-app-catalog-rendered", () => {
     translate(document.getElementById("jump-program"));
     translate(document.getElementById("catalog-status"));
