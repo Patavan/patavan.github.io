@@ -318,3 +318,22 @@
 }
 [dir="rtl"] .md-counted-summary::before { transform: rotate(135deg); }
 :root details[open] > .md-counted-summary::before { transform: rotate(45deg); }
+.channel-country > summary:has(> .directory-row-count)::after { margin-inline-start: 0; }
+:is(.channel-country, .station-section) > summary > span:first-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 430px) {
+  #media-directory .md-counted-summary,
+  main :is(.channel-country, .station-section) > summary {
+    column-gap: .35rem;
+    padding-inline: .55rem;
+  }
+  .md-group > .md-entry { margin-inline: .15rem; }
+  .md-entry-content { padding-inline: .5rem; }
+  :is(.directory-row-count, .station-section-count, .vpn-count) {
+    padding-inline: .35rem;
+    font-size: .75rem;
+  }
+}

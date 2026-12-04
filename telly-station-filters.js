@@ -13,6 +13,13 @@ const hideInactive = filters.elements.namedItem("hideInactive");
 const hidePaid = filters.elements.namedItem("hidePaid");
 const empty = main.querySelector(".station-empty");
 const countries = [...main.querySelectorAll(".channel-country")];
+const countFormatter = new Intl.NumberFormat(document.documentElement.lang);
+const countryCounts = countries.map(country => {
+  const count = document.createElement("span");
+  count.className = "directory-row-count";
+  country.querySelector(":scope > summary").append(count);
+  return count;
+});
 const collator = new Intl.Collator(document.documentElement.lang, { numeric: true, sensitivity: "base" });
 const normalize = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
 
@@ -21,7 +28,7 @@ function refresh() {
   const filtering = Boolean(query || type.value || category?.value || selectedMedia
     || hideInactive?.checked || hidePaid?.checked);
   let matches = 0;
-  for (const country of countries) {
+  for (const [index, country] of countries.entries()) {
     let countryMatches = 0;
     for (const list of country.querySelectorAll(".channel-status")) {
       const rows = [...list.children];
@@ -53,6 +60,7 @@ function refresh() {
       if (filtering && listMatches) section.open = true;
       countryMatches += listMatches;
     }
+    countryCounts[index].textContent = countFormatter.format(countryMatches);
     country.hidden = countryMatches === 0;
     if (filtering && countryMatches) country.open = true;
     matches += countryMatches;
