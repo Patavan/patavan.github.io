@@ -183,14 +183,14 @@ function renderEntry(entry) {
 }
 
 async function start() {
-  const response = await fetch("/medien-katalog.json?v=20261204-2");
+  const response = await fetch("/medien-katalog.json?v=20261204-3");
   if (!response.ok) throw new Error("Catalogue unavailable");
   const [catalogue, destinations, rssEntries] = await Promise.all([
     response.json(),
     fetch("/medien-anbieterziele.json?v=3")
       .then(result => result.ok ? result.json() : {})
       .catch(() => ({})),
-    section === "rss" ? fetch("/rss-verzeichnis.json?v=1").then(result => {
+    section === "rss" ? fetch("/rss-verzeichnis.json?v=2").then(result => {
       if (!result.ok) throw new Error("RSS directory unavailable");
       return result.json();
     }) : Promise.resolve(null),
