@@ -116,10 +116,12 @@ async function start() {
   const stamp = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" })
     .format(new Date(catalogue.date + "T00:00:00Z"));
   directory.append(node("p", t("Datenstand ", "Data as of ") + stamp));
-  const navigation = node("nav", "", "md-areas");
-  navigation.setAttribute("aria-label", t("Medienbereiche", "Media categories"));
-  for (const key of Object.keys(areas)) navigation.append(sectionLink(key));
-  directory.append(navigation);
+  if (!section) {
+    const navigation = node("nav", "", "md-areas");
+    navigation.setAttribute("aria-label", t("Medienbereiche", "Media categories"));
+    for (const key of Object.keys(areas)) navigation.append(sectionLink(key));
+    directory.append(navigation);
+  }
 
   const entries = catalogue.entries.filter(entry => !section || entry.areas[section]).map(entry => ({
     ...entry,
