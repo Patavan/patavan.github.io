@@ -20,6 +20,21 @@ async function applyLocale(locale) {
     const request = await fetch(`/locale-${languageCode}.json`);
     if (!request.ok) throw new Error("Language unavailable");
     dictionary = await request.json();
+    if (location.pathname === "/video-im-fahrzeug.en.html" ||
+        document.querySelector('main a[href="/video-im-fahrzeug.en.html"]')) {
+      try {
+        const response = await fetch("/video-im-fahrzeug-locales.json");
+        if (response.ok) {
+          const { keys, locales } = await response.json();
+          const translations = locales[languageCode];
+          if (translations?.length === keys.length) {
+            keys.forEach((key, index) => { dictionary[key] = translations[index]; });
+          }
+        }
+      } catch {
+        // Retain the general site translations and the English page as a fallback.
+      }
+    }
   }
   document.documentElement.lang = locale;
   if (locale === "ar" || locale === "he") document.documentElement.dir = "rtl";
