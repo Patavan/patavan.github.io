@@ -24,6 +24,8 @@ main code { overflow-wrap: anywhere; }
 .car-video-flow .flow-allow .flow-arrow, .car-video-flow .flow-allow .flow-result span { color: light-dark(#176139, #8de3aa); }
 .car-video-flow .flow-block .flow-arrow, .car-video-flow .flow-block .flow-result span { color: light-dark(#a52032, #ffabb7); }
 .car-video-flow .flow-branches .flow-arrow { margin-bottom: .35rem; }
+.car-video-reliability th, .car-video-reliability td { border-width: 0 0 1px; border-color: color-mix(in srgb, currentColor 20%, transparent); }
+.car-video-reliability tbody th { font-weight: normal; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
@@ -38,6 +40,9 @@ main code { overflow-wrap: anywhere; }
 <main>
 <h1>In-car video – Safety and privacy</h1>
 <p>Compatible vehicle systems can allow video on the car display while parked. The safety decision can be based on the vehicle state supplied by the platform. This can be done without monitoring the driver with a camera or continuously collecting their location.</p>
+<h2 id="rechtslage">Legal position in Germany</h2>
+<p>Drivers may generally watch video in a properly parked car when it is stationary and the engine is fully switched off. Section 23(1a) and (1b) of the German Road Traffic Regulations restricts the use of electronic devices while driving, including video devices and touchscreens. A stop at a red light with automatic start-stop or an idle electric drive does not qualify for the exception. This legal section applies exclusively to Germany.</p>
+<p><a href="https://www.gesetze-im-internet.de/stvo_2013/__23.html">Section 23 StVO – official German text</a></p>
 <h2>Apple CarPlay</h2>
 <p>Use the safety controls provided by CarPlay and the vehicle. <code>CPSessionConfiguration.supportsVideoPlayback</code> reports video support for the connected session.</p>
 <p><strong>Important:</strong> The property provides no information about the current parking state. The system enforces the dynamic safety restriction. Video availability can change during the session. CarPlay can fall back to audio when the picture becomes unavailable.</p>
@@ -56,18 +61,18 @@ main code { overflow-wrap: anywhere; }
 <h2>Android Automotive OS</h2>
 <p>Use <code>CarUxRestrictionsManager</code> and respect the system’s distraction restrictions and playback lifecycle. Android Automotive OS runs on the vehicle. Android Auto and standalone Android head units need separate compatibility checks.</p>
 <p><a href="https://developer.android.com/training/cars/parked/automotive-os">Android Developers – Parked apps on Android Automotive OS</a></p>
-<h2>Custom vehicle integrations</h2>
-<div class="car-video-table"><table>
-<caption>Possible signals for a custom vehicle integration</caption>
-<thead><tr><th scope="col">Signal</th><th scope="col">Suitability for deciding whether the vehicle is parked</th></tr></thead>
+<h2 id="automatic-detection">Automatic detection options</h2>
+<div class="car-video-table car-video-reliability"><table aria-labelledby="automatic-detection">
+<thead><tr><th scope="col">Signal</th><th scope="col">Reliability</th></tr></thead>
 <tbody>
-<tr><th scope="row">GPS speed</th><td>Limited. A traffic stop also reads zero.</td></tr>
-<tr><th scope="row">Accelerometer</th><td>Low as a standalone signal.</td></tr>
-<tr><th scope="row">Vehicle speed via CAN bus</th><td>Useful with a separate parking signal.</td></tr>
-<tr><th scope="row">Automatic transmission in Park</th><td>Strong signal where officially available.</td></tr>
-<tr><th scope="row">Vehicle-provided parking signal</th><td>Strong signal where officially available.</td></tr>
-<tr><th scope="row">Manual confirmation</th><td>Insufficient on its own.</td></tr>
+<tr><th scope="row">GPS speed</th><td>Medium</td></tr>
+<tr><th scope="row">Accelerometer</th><td>Low</td></tr>
+<tr><th scope="row">Vehicle speed via CAN bus</th><td>High</td></tr>
+<tr><th scope="row">Automatic transmission in Park</th><td>High</td></tr>
+<tr><th scope="row">Vehicle-provided parking signal</th><td>High</td></tr>
+<tr><th scope="row">Manual confirmation</th><td>Low</td></tr>
 </tbody></table></div>
+<p>These ratings are a technical guide. Zero speed can also occur at a red light. Video release requires a confirmed parking signal.</p>
 <p>Where supported by the vehicle, combine its parking signal with its speed signal. On a playback request, read the vehicle state. Allow video only when the system reliably confirms parking. Keep the picture blocked when driving, when briefly stopped in traffic, or when the state is unknown.</p>
 <div class="car-video-flow" role="group" aria-label="Video playback decision">
   <div class="flow-step"><strong>Video playback requested</strong></div>

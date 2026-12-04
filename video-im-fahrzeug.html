@@ -24,6 +24,8 @@ main code { overflow-wrap: anywhere; }
 .car-video-flow .flow-allow .flow-arrow, .car-video-flow .flow-allow .flow-result span { color: light-dark(#176139, #8de3aa); }
 .car-video-flow .flow-block .flow-arrow, .car-video-flow .flow-block .flow-result span { color: light-dark(#a52032, #ffabb7); }
 .car-video-flow .flow-branches .flow-arrow { margin-bottom: .35rem; }
+.car-video-reliability th, .car-video-reliability td { border-width: 0 0 1px; border-color: color-mix(in srgb, currentColor 20%, transparent); }
+.car-video-reliability tbody th { font-weight: normal; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
@@ -38,6 +40,9 @@ main code { overflow-wrap: anywhere; }
 <main>
 <h1>Video im Fahrzeug – Sicherheit und Datenschutz</h1>
 <p>Kompatible Fahrzeugsysteme können Video auf dem Fahrzeugdisplay im geparkten Fahrzeug freigeben. Die App kann sich an den Fahrzeugzustand halten, den die Plattform bereitstellt. Eine Kamera zur Überwachung des Fahrers und eine dauerhafte Standorterfassung sind dafür nicht erforderlich.</p>
+<h2 id="rechtslage">Rechtslage in Deutschland</h2>
+<p>Für Fahrende kann das Ansehen eines Videos im ordnungsgemäß geparkten Auto zulässig sein, wenn das Fahrzeug steht und der Motor vollständig ausgeschaltet ist. § 23 Abs. 1a und 1b StVO beschränkt die Nutzung elektronischer Geräte während der Fahrt und erfasst auch Videogeräte und Berührungsbildschirme. Ein Halt an einer roten Ampel mit Start-Stopp-Automatik oder ruhendem Elektroantrieb erfüllt die Ausnahme nicht. Die rechtlichen Hinweise beziehen sich ausschließlich auf die Bundesrepublik Deutschland.</p>
+<p><a href="https://www.gesetze-im-internet.de/stvo_2013/__23.html">§ 23 StVO – amtlicher Wortlaut</a></p>
 <h2>Apple CarPlay</h2>
 <p>CarPlay und das Fahrzeug steuern die Sicherheitsfreigabe. <code>CPSessionConfiguration.supportsVideoPlayback</code> meldet, ob die verbundene CarPlay-Sitzung Video grundsätzlich unterstützt.</p>
 <p><strong>Wichtig:</strong> Die Eigenschaft liefert keine Information über den aktuellen Parkzustand. Die dynamische Sicherheitssperre übernimmt das System. Die Freigabe kann sich während der Sitzung ändern. Entfällt die Bildfreigabe, kann CarPlay den Ton weiter abspielen.</p>
@@ -56,18 +61,18 @@ main code { overflow-wrap: anywhere; }
 <h2>Android Automotive OS</h2>
 <p>Die Schnittstelle <code>CarUxRestrictionsManager</code> liefert die geltenden Nutzungseinschränkungen. Die App beachtet die Sperren des Systems und die Wiedergaberegeln der Plattform. Android Automotive OS läuft direkt im Fahrzeug. Android Auto und frei programmierbare Android-Autoradios benötigen eine eigene Prüfung der verfügbaren Schnittstellen.</p>
 <p><a href="https://developer.android.com/training/cars/parked/automotive-os">Android Developers – Apps für geparkte Fahrzeuge unter Android Automotive OS</a></p>
-<h2>Eigene Fahrzeugintegration</h2>
-<div class="car-video-table"><table>
-<caption>Mögliche Signale für eine eigene Fahrzeugintegration</caption>
-<thead><tr><th scope="col">Verfahren</th><th scope="col">Eignung für die Parkerkennung</th></tr></thead>
+<h2 id="automatic-detection">Möglichkeiten der automatischen Erkennung</h2>
+<div class="car-video-table car-video-reliability"><table aria-labelledby="automatic-detection">
+<thead><tr><th scope="col">Verfahren</th><th scope="col">Zuverlässigkeit</th></tr></thead>
 <tbody>
-<tr><th scope="row">GPS-Geschwindigkeit</th><td>Begrenzt. Auch an einer roten Ampel ist die Geschwindigkeit null.</td></tr>
-<tr><th scope="row">Beschleunigungssensor</th><td>Gering als alleinige Grundlage.</td></tr>
-<tr><th scope="row">Fahrzeuggeschwindigkeit über CAN-Bus</th><td>Geeignet zusammen mit einem separaten Parksignal.</td></tr>
-<tr><th scope="row">Parkstellung des Automatikgetriebes</th><td>Aussagekräftig, sofern offiziell verfügbar.</td></tr>
-<tr><th scope="row">Fahrzeugseitiges Parksignal</th><td>Aussagekräftig, sofern offiziell verfügbar.</td></tr>
-<tr><th scope="row">Manuelle Bestätigung</th><td>Als alleinige Freigabe ungeeignet.</td></tr>
+<tr><th scope="row">GPS-Geschwindigkeit</th><td>Mittel</td></tr>
+<tr><th scope="row">Beschleunigungssensor</th><td>Gering</td></tr>
+<tr><th scope="row">Fahrzeuggeschwindigkeit über CAN-Bus</th><td>Hoch</td></tr>
+<tr><th scope="row">Parkstellung des Automatikgetriebes</th><td>Hoch</td></tr>
+<tr><th scope="row">Fahrzeugseitiges Parksignal</th><td>Hoch</td></tr>
+<tr><th scope="row">Manuelle Bestätigung durch den Nutzer</th><td>Gering</td></tr>
 </tbody></table></div>
+<p>Die Einstufung ist eine technische Orientierung. Eine Geschwindigkeit von null kann auch an einer roten Ampel auftreten. Für die Videofreigabe ist ein bestätigtes Parksignal erforderlich.</p>
 <p>Wenn das Fahrzeug beide Signale offiziell bereitstellt, lässt sich das Parksignal mit der Fahrzeuggeschwindigkeit kombinieren. Die App prüft den Fahrzeugzustand bei einer Wiedergabeanforderung und gibt das Bild nur bei eindeutig bestätigtem Parkzustand frei. Während der Fahrt, bei einem kurzen Verkehrshalt und bei unbekanntem Zustand bleibt das Bild gesperrt.</p>
 <div class="car-video-flow" role="group" aria-label="Ablauf der Videofreigabe">
   <div class="flow-step"><strong>Videowiedergabe angefordert</strong></div>
