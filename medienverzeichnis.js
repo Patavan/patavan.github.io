@@ -1,0 +1,261 @@
+"use strict";
+
+const directory = document.querySelector("#media-directory");
+const english = directory.dataset.language === "en";
+const t = (de, en) => english ? en : de;
+const locale = t("de-DE", "en-GB");
+const collator = new Intl.Collator(locale, { sensitivity: "base", numeric: true });
+const areas = {
+  web: t("Internetradio", "Internet radio"),
+  dab: "DAB+",
+  library: t("Mediatheken", "Media libraries"),
+  tv: t("TV-Programm", "TV schedules"),
+  radio: t("Radioprogramm", "Radio schedules"),
+  news: t("Nachrichten", "News"),
+  rss: "RSS & Feeds",
+};
+const fields = {
+  country: t("Land", "Country"), region: t("Region / Gebiet", "Region / area"),
+  genre: "Genre", provider: t("Anbieter", "Provider"), language: t("Sprache", "Language"),
+  access: t("Zugang", "Access"), format: "Format", account: t("Konto", "Account"),
+  contents: t("Inhalte", "Content"), reception: t("Empfang und Multiplex", "Reception and multiplex"),
+  type: t("Angebotsart", "Service type"), scope: t("Reichweite", "Coverage"),
+  classification: t("Einordnung", "Classification"), topic: t("Rubriken", "Topics"),
+};
+const countries = {DE:t("Deutschland","Germany"), AT:t("Österreich","Austria"), CH:t("Schweiz","Switzerland"), DACH:t("DACH-Raum","DACH region")};
+const query = new URLSearchParams(location.search);
+const requested = query.get("bereich");
+const section = Object.hasOwn(areas, requested) ? requested : "";
+const filterKeys = ["country", "region", "genre", "language", "access", "provider", "format"];
+const unknown = t("Keine Angabe", "Unknown");
+const PAGE_SIZE = 50;
+let limit = PAGE_SIZE;
+
+function node(tag, value, className) {
+  const element = document.createElement(tag);
+  if (value) element.textContent = value;
+  if (className) element.className = className;
+  return element;
+}
+
+function sectionLink(key) {
+  const link = node("a", areas[key]);
+  const target = new URL(location.pathname, location.origin);
+  target.searchParams.set("bereich", key);
+  if (query.has("lang")) target.searchParams.set("lang", query.get("lang"));
+  link.href = target.pathname + target.search;
+  if (key === section) link.setAttribute("aria-current", "page");
+  return link;
+}
+
+function labeled(form, label, input) {
+  const wrapper = node("label", "", "md-control");
+  wrapper.append(node("span", label), input);
+  form.append(wrapper);
+  return input;
+}
+
+function selectOptions(element, options) {
+  for (const [value, label] of options) {
+    const option = node("option", label);
+    option.value = value;
+    element.append(option);
+  }
+  return element;
+}
+
+function values(entry, key) {
+  if (key === "country") return entry.country ? [countries[entry.country] || entry.country] : [];
+  return [...new Set(Object.values(entry.areas).flatMap(detail => detail.fields[key] || []))];
+}
+
+function dateTime(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.valueOf()) ? value : new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Berlin",
+  }).format(date);
+}
+
+function showDetails(list, label, descriptions) {
+  if (descriptions.length) list.append(node("dt", label), node("dd", descriptions.join(" · ")));
+}
+
+function renderEntry(entry) {
+  const panel = node("details", "", "md-entry");
+  panel.append(node("summary", entry.name));
+  const content = node("div", "", "md-entry-content");
+  for (const [area, detail] of Object.entries(entry.areas)) {
+    const label = areas[area] + (detail.register ? t(" · Registereintrag", " · Register entry") : "");
+    const heading = node("h3");
+    if (section) heading.textContent = label;
+    else heading.append(sectionLink(area));
+    content.append(heading);
+    const list = node("dl");
+    showDetails(list, fields.country, values(entry, "country"));
+    for (const [key, descriptions] of Object.entries(detail.fields)) {
+      if (key !== "region" || !detail.fields.reception) showDetails(list, fields[key], descriptions);
+    }
+    const status = detail.checked
+      ? [detail.status, dateTime(detail.checked)].filter(Boolean)
+      : [t("Kein Prüfdatum dokumentiert", "No check date recorded")];
+    showDetails(list, t("Letzte Prüfung", "Last check"), status);
+    content.append(list);
+  }
+  panel.append(content);
+  return panel;
+}
+
+async function start() {
+  const response = await fetch("/medien-katalog.json?v=20261204");
+  if (!response.ok) throw new Error("Catalogue unavailable");
+  const catalogue = await response.json();
+  const status = directory.querySelector("[role=status]");
+  status.remove();
+  const heading = directory.querySelector("h1");
+  if (section) heading.textContent = areas[section];
+  const stamp = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" })
+    .format(new Date(catalogue.date + "T00:00:00Z"));
+  directory.append(node("p", t("Datenstand ", "Data as of ") + stamp));
+  const navigation = node("nav", "", "md-areas");
+  navigation.setAttribute("aria-label", t("Medienbereiche", "Media categories"));
+  for (const key of Object.keys(areas)) navigation.append(sectionLink(key));
+  directory.append(navigation);
+
+  const entries = catalogue.entries.filter(entry => !section || entry.areas[section]).map(entry => ({
+    ...entry,
+    areas: section ? { [section]: entry.areas[section] } : entry.areas,
+  }));
+  function normalize(value) {
+    return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replaceAll("ß", "ss");
+  }
+  const indexed = entries.map(entry => {
+    const metadata = Object.values(entry.areas).flatMap(detail => Object.values(detail.fields).flat());
+    const date = Object.values(entry.areas).map(detail => detail.checked || "").sort().at(-1);
+    const terms = normalize([entry.name, ...entry.aliases, ...values(entry, "country"), ...metadata].join(" "));
+    return {entry, date, terms};
+  });
+  const facets = Object.fromEntries(filterKeys.map(key => [
+    key, [...new Set(entries.flatMap(entry => values(entry, key)))].sort(collator.compare),
+  ]));
+  const facetKeys = filterKeys.filter(key => facets[key].length > 1);
+  const form = node("form", "", "md-controls");
+  form.addEventListener("submit", event => event.preventDefault());
+  const search = labeled(form, t("Suche", "Search"), node("input"));
+  search.type = "search";
+  search.name = "suche";
+  search.placeholder = t("Name, Rubrik oder Region", "Name, topic or region");
+  const sort = labeled(form, t("Sortieren", "Sort"), selectOptions(node("select"), [
+    ["az","A–Z"], ["za","Z–A"], ...(indexed.some(item => item.date) ? [["checked",t("Letzte Prüfung","Last check")]] : []),
+  ]));
+  const groupKeys = ["country","region","genre","provider"].filter(key => facetKeys.includes(key));
+  const grouping = labeled(form, t("Gruppieren", "Group by"), selectOptions(node("select"), [
+    ["",t("Keine Gruppierung","No grouping")], ...groupKeys.map(key => [key, fields[key]]),
+  ]));
+  const extra = node("details", "", "md-filters");
+  extra.append(node("summary", t("Weitere Filter", "More filters")));
+  const filterGrid = node("div", "", "md-controls");
+  const filters = facetKeys.map(key => [key, labeled(filterGrid, fields[key], selectOptions(node("select"), [
+    ["",t("Alle","All")], ...facets[key].map(value => [value,value]),
+  ]))]);
+  if (filters.length) {
+    extra.append(filterGrid);
+    form.append(extra);
+  }
+  directory.append(form);
+  const bar = node("div", "", "md-active");
+  const count = node("p");
+  count.setAttribute("aria-live", "polite");
+  const reset = node("button", t("Alles zurücksetzen", "Reset all"));
+  reset.type = "button";
+  directory.append(count, bar, reset);
+  const results = node("div", "", "md-results");
+  const more = node("button", t("Weitere Treffer anzeigen", "Show more results"));
+  more.type = "button";
+  directory.append(results, more);
+
+  const savedKey = "media-directory:" + locale + ":" + section;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(savedKey) || "{}");
+    search.value = query.get("suche") || saved.query || "";
+    if ([...sort.options].some(option => option.value === saved.sort)) sort.value = saved.sort;
+    if ([...grouping.options].some(option => option.value === saved.group)) grouping.value = saved.group;
+    for (const [key, control] of filters) {
+      if ([...control.options].some(option => option.value === saved.filters?.[key])) control.value = saved.filters[key];
+    }
+  } catch {}
+
+  function refresh(keepOpen = false) {
+    const opened = new Set(keepOpen ? [...results.querySelectorAll("details[open]")].map(panel => panel.firstElementChild.textContent) : []);
+    const active = filters.filter(([, control]) => control.value);
+    const tokens = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    const matches = indexed.filter(({entry, terms}) => tokens.every(token => terms.includes(token)) &&
+      active.every(([key, control]) => values(entry, key).includes(control.value)));
+    matches.sort((a,b) => {
+      const byName = collator.compare(a.entry.name,b.entry.name);
+      const registerOrder = section === "library"
+        ? Number(a.entry.areas.library.register) - Number(b.entry.areas.library.register)
+        : 0;
+      return registerOrder || (sort.value === "za" ? -byName
+        : sort.value === "checked" ? b.date.localeCompare(a.date) || byName : byName);
+    });
+    try {
+      sessionStorage.setItem(savedKey, JSON.stringify({
+        query:search.value, sort:sort.value, group:grouping.value,
+        filters:Object.fromEntries(active.map(([key, control]) => [key, control.value])),
+      }));
+    } catch {}
+    count.textContent = matches.length.toLocaleString(locale) + " " + t("Treffer","results");
+    bar.replaceChildren();
+    for (const [, control] of active) {
+      const chip = node("button", control.value + " ×");
+      chip.type = "button";
+      chip.setAttribute("aria-label", t("Filter entfernen: ","Remove filter: ") + control.value);
+      chip.addEventListener("click", () => {control.value = ""; update();});
+      bar.append(chip);
+    }
+    reset.hidden = !search.value && !active.length && sort.value === "az" && !grouping.value;
+    const groups = new Map();
+    for (const {entry} of matches.slice(0, limit)) {
+      const register = entry.areas.library?.register;
+      const registerLabel = register ? t("Weitere Registereinträge","Additional register entries") : "";
+      const groupLabel = grouping.value ? (values(entry, grouping.value)[0] || unknown) : "";
+      const label = [registerLabel, groupLabel].filter(Boolean).join(" · ");
+      if (!groups.has(label)) groups.set(label, []);
+      groups.get(label).push(entry);
+    }
+    results.replaceChildren();
+    if (!matches.length) results.append(node("p", t("Keine passenden Einträge.","No matching entries.")));
+    for (const [label, group] of groups) {
+      const container = label ? node("details", "", "md-group") : results;
+      if (label) {
+        container.append(node("summary",label));
+        if (opened.has(label) || (tokens.length && groups.size === 1)) container.open = true;
+        results.append(container);
+      }
+      container.append(...group.map(entry => {
+        const panel = renderEntry(entry);
+        if (opened.has(entry.name)) panel.open = true;
+        return panel;
+      }));
+    }
+    more.hidden = limit >= matches.length;
+  }
+
+  function update() {
+    limit = PAGE_SIZE;
+    refresh();
+  }
+  form.addEventListener("input", update);
+  more.addEventListener("click", () => { limit += PAGE_SIZE; refresh(true); });
+  reset.addEventListener("click", () => {
+    form.reset();
+    update();
+    search.focus();
+  });
+  refresh();
+}
+
+start().catch(() => {
+  const error = directory.querySelector("[role=status]") || directory.appendChild(node("p"));
+  error.textContent = t("Das Medienverzeichnis konnte gerade nicht geladen werden.", "The media directory could not be loaded.");
+});
