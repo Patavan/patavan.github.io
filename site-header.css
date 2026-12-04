@@ -282,3 +282,39 @@
   .site-footer-actions .flag { flex-shrink: 0; }
   .site-footer-actions .language-options { inset-inline-end: auto; inset-inline-start: 50%; transform: translateX(-50%); }
 }
+
+/* Counts on expandable media, station and VPN rows. */
+:is(.directory-row-count, .station-section-count, .vpn-count) {
+  justify-self: end;
+  flex: none;
+  margin-inline-start: auto;
+  padding: .18rem .55rem;
+  border: 1px solid light-dark(#bdc9df, #647393);
+  border-radius: .45rem;
+  background: light-dark(#edf2fc, #2e3b58);
+  color: light-dark(#334761, #e1eaff);
+  font-size: .82rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+#media-directory .md-counted-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .45rem;
+  min-block-size: 1.65rem;
+  list-style: none;
+}
+.md-counted-summary::-webkit-details-marker { display: none; }
+.md-counted-summary::before {
+  content: "";
+  inline-size: .4rem;
+  block-size: .4rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+[dir="rtl"] .md-counted-summary::before { transform: rotate(135deg); }
+:root details[open] > .md-counted-summary::before { transform: rotate(45deg); }

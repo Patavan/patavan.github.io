@@ -90,11 +90,17 @@ function rssCountLabel(total) {
   return total.toLocaleString(locale) + " " + (total === 1 ? t("Eintrag", "entry") : t("Einträge", "entries"));
 }
 
+function countedSummary(title, total) {
+  const summary = node("summary", "", "md-counted-summary");
+  summary.append(node("span", title, "md-summary-title"), node("span", rssCountLabel(total), "directory-row-count"));
+  return summary;
+}
+
 function renderRssTopics(sections) {
   const block = node("div", "", "md-rss-topics");
   for (const [label, topics] of Object.entries(sections)) {
     const group = node("details", "", "md-rss-rubric");
-    group.append(node("summary", label + " · " + rssCountLabel(topics.length)));
+    group.append(countedSummary(label, topics.length));
     const list = node("ul");
     for (const topic of topics) {
       const row = node("li");
@@ -118,7 +124,7 @@ function renderRssTopics(sections) {
 function renderEntry(entry, title = entry.name) {
   const panel = node("details", "", "md-entry");
   const topicCount = rssTopicCount(entry);
-  panel.append(node("summary", title + (entry.rssSections ? " · " + rssCountLabel(topicCount) : "")));
+  panel.append(entry.rssSections ? countedSummary(title, topicCount) : node("summary", title));
   const content = node("div", "", "md-entry-content");
   for (const [area, detail] of Object.entries(entry.areas)) {
     const label = areas[area] + (detail.register ? t(" · Registereintrag", " · Register entry") : "");
@@ -322,9 +328,10 @@ async function start() {
         results.append(panel);
       } else {
         const panel = node("details", "", "md-group");
-        const label = publisher + " · " + rssCountLabel(entries.reduce((total, entry) => total + rssTopicCount(entry), 0));
-        panel.append(node("summary", label));
-        panel.open = opened.has(label) || searching && publishers.size === 1;
+        const total = entries.reduce((sum, entry) => sum + rssTopicCount(entry), 0);
+        const summary = countedSummary(publisher, total);
+        panel.append(summary);
+        panel.open = opened.has(summary.textContent) || searching && publishers.size === 1;
         for (const entry of entries) {
           const newsroom = renderEntry(entry);
           newsroom.open = opened.has(newsroom.firstElementChild.textContent);
