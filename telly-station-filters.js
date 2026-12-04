@@ -73,7 +73,6 @@ const reviewedDirectoryEntries = [
   ["🇨🇭","radio","Radio Basilisk","regional","private","free",true],
   ["🇨🇭","radio","Radio Ticino","regional","private","free",true],
   ["🇦🇹","tv","KT1","regional","private","free",true],
-  ["🇦🇹","library","KT1 Videothek","regional","private","free",true],
   ["🇩🇪","radio","NIUS Radio","nachrichten","private","free",true],
   ["🇩🇪","tv","Sky Sport (Senderfamilie)","sport","private","pay",true,"Sky Sport"],
   ["🇩🇪","tv","Sky Cinema (Senderfamilie)","film-serien","private","pay",true,"Sky Cinema"],
@@ -106,7 +105,6 @@ const reviewedDirectoryEntries = [
   ["🇨🇭","radio","Rouge FM","musik","private","unknown",true,"Rouges FM"],
   ["🇨🇭","radio","LFM","regional","private","unknown",true],
   ["🇨🇭","radio","One FM","musik","private","free",true],
-  ["🇨🇭","library","Blick TV","nachrichten","private","free",true],
   ["🇩🇪","tv","Crime + Investigation","doku","private","pay",true],
   ["🇩🇪","tv","Hamburg 1","regional","private","unknown",true],
   ["🇩🇪","tv","tv.berlin","regional","private","unknown",true],
@@ -130,13 +128,11 @@ const reviewedDirectoryEntries = [
   ["🇩🇪", "radio", "FluxFM", "musik", "private", "free", true],
   ["🇦🇹", "tv", "Kurier TV", "regional", "private", "unknown", true],
   ["🇦🇹", "tv", "DORFTV", "regional", "private", "free", true],
-  ["🇦🇹", "library", "DORFTV Sendungsarchiv", "regional", "private", "free", true],
   ["🇨🇭", "radio", "Radio 3FACH", "regional", "private", "free", true],
 ];
 
 const verifiedDirectoryEnglish = document.documentElement.lang.startsWith("en");
 for (const [flag, medium, name, categoryKey, kind, access, active, aliases] of reviewedDirectoryEntries) {
-  if (medium === "library" && !location.pathname.split("/").pop().startsWith("telly-daten")) continue;
   const country = countries.find((section) => section.querySelector("summary")?.textContent.includes(flag));
   const list = country?.querySelector('.channel-status[data-media="' + medium + '"]');
   if (!list || Array.from(list.children).some((entry) => normalize(entry.dataset.name) === normalize(name))) continue;
@@ -224,6 +220,7 @@ for (const row of main.querySelectorAll('.channel-status:is([data-media="tv"], [
 const confirmedBroadcastDetails = [
   // ARD Sounds: live radio directory; station-specific schedules are recorded below.
   ["🇩🇪", "radio", { access: "free", provider: true }, "1LIVE|1LIVE diGGi|Antenne Brandenburg|Bayern 1|Bayern 2|Bayern 3|BR Heimat|BR-Klassik|BR24|Bremen Eins|Bremen NEXT|Bremen Vier|Bremen Zwei|COSMO|DASDING|DASDING vom hr|DASDING vom SR|Die Maus|Fritz|hr-iNFO|hr1|hr2-kultur|hr3|hr4|MDR Aktuell|MDR JUMP|MDR Kultur|MDR Sachsen|MDR Sachsen-Anhalt|MDR Schlagerwelt|MDR SPUTNIK|MDR Thüringen|N-JOY|NDR 1 Niedersachsen|NDR 1 Radio MV|NDR 1 Welle Nord|NDR 2|NDR 90,3|NDR Info|NDR Kultur|NDR Schlager|radio3|radioeins|rbb 88.8|rbb24 Inforadio|SR 1|SR 3 Saarlandwelle|SR Kultur|SWR Aktuell|SWR Kultur|SWR1 Baden-Württemberg|SWR1 Rheinland-Pfalz|SWR3|WDR 2|WDR 3|WDR 4|WDR 5"],
+  ["🇩🇪", "radio", { access: "free", provider: true }, "Dokumente und Debatten"],
   ["🇩🇪", "radio", { schedule: true }, "COSMO|DASDING"],
   ["🇩🇪", "radio", { access: "free", provider: true, schedule: true }, "Deutschlandfunk|Deutschlandfunk Kultur|Deutschlandfunk Nova|Antenne Bayern|ffn|Radio Regenbogen"],
   // ORF Sound lists the three national and nine regional stations.
