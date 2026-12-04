@@ -294,6 +294,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .link-group li a.telly-source::before { content: none; }
 .telly-source img { display: block; width: 22px; height: 22px; margin: 0 auto .45rem; border-radius: 5px; }
 .group-websites { --accent: light-dark(#85602d, #e0b575); --tint: light-dark(#fbefdc, #483923); }
+.group-news li a::before { content: none; }
+.group-news { --accent: light-dark(#27734f, #8bd1ac); --tint: light-dark(#e2f4e9, #243e34); }
 .group-community { --accent: light-dark(#86436f, #e0a6ce); --tint: light-dark(#f7e9f2, #462d41); }
 .group-community ul { grid-template-columns: minmax(0, 1fr); }
 </style>
@@ -334,6 +336,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <a href="#links">Links</a>
       <a href="#community">Community und Foren</a>
       <a href="#social-media">Social Media</a>
+      <a href="#aktuelles">Aktuelles und Presse</a>
       <a href="#app-entwicklung">App-Entwicklung</a>
     </nav>
   </details>
@@ -495,6 +498,13 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <li><a href="https://www.producthunt.com/@michael_orend">Product Hunt</a></li>
       <li><a href="https://www.youtube.com/@MOAppsOfficial">YouTube · @MOAppsOfficial</a></li>
       <li><a href="https://www.mixcloud.com/Michael_Orend/">Mixcloud</a></li>
+    </ul>
+  </section>
+  <section class="link-group group-news" id="aktuelles" tabindex="-1">
+    <h2>Aktuelles und Presse</h2>
+    <ul>
+      <li><a href="/newsfeed.html"><span aria-hidden="true">📰</span>MO Apps Newsfeed</a></li>
+      <li><a href="/presse.html"><span aria-hidden="true">✉️</span>Presseanfragen</a></li>
     </ul>
   </section>
   <section class="link-group group-community" id="community" tabindex="-1">
