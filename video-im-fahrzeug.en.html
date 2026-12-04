@@ -58,6 +58,7 @@ main code { overflow-wrap: anywhere; }
 <p>For a CarPlay video app, request the video entitlement from Apple. Follow Apple’s current guide for the supported templates and for AirPlay video integration where applicable.</p>
 <p><code>com.apple.developer.carplay-video</code> is a Boolean entitlement. Setting it in the project requires an approved entitlement in the provisioning profile.</p>
 <p><a href="https://developer.apple.com/carplay/">Apple CarPlay and entitlement request</a> · <a href="https://developer.apple.com/download/files/CarPlay-Developer-Guide.pdf">CarPlay Developer Guide (PDF)</a> · <a href="https://developer.apple.com/documentation/carplay/cpsessionconfiguration/supportsvideoplayback">Video support API</a> · <a href="https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-video">Video entitlement</a> · <a href="https://developer.apple.com/forums/thread/831710">Apple’s audio fallback explanation</a></p>
+<p>When integrating CarPlay video, MO Apps follows applicable legal requirements and Apple’s guidelines. Technical permission from CarPlay and the vehicle is separate from legal permission to use video. Availability depends on the app version, Apple’s approval, and the vehicle.</p>
 <h2>Android Automotive OS</h2>
 <p>Use <code>CarUxRestrictionsManager</code> and respect the system’s distraction restrictions and playback lifecycle. Android Automotive OS runs on the vehicle. Android Auto and standalone Android head units need separate compatibility checks.</p>
 <p><a href="https://developer.android.com/training/cars/parked/automotive-os">Android Developers – Parked apps on Android Automotive OS</a></p>
@@ -73,7 +74,7 @@ main code { overflow-wrap: anywhere; }
 <tr><th scope="row">Manual confirmation</th><td>Low</td></tr>
 </tbody></table></div>
 <p>These ratings are a technical guide. Zero speed can also occur at a red light. Video release requires a confirmed parking signal.</p>
-<p>Where supported by the vehicle, combine its parking signal with its speed signal. On a playback request, read the vehicle state. Allow video only when the system reliably confirms parking. Keep the picture blocked when driving, when briefly stopped in traffic, or when the state is unknown.</p>
+<p>Where supported by the vehicle, combine its parking signal with its speed signal. For a custom vehicle integration, check the vehicle state when playback is requested. Allow video only when the system reliably confirms parking. Keep the picture blocked when driving, when briefly stopped in traffic, or when the state is unknown.</p>
 <div class="car-video-flow" role="group" aria-label="Video playback decision">
   <div class="flow-step"><strong>Video playback requested</strong></div>
   <span class="flow-arrow" aria-hidden="true">↓</span>

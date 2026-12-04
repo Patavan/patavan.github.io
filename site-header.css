@@ -110,8 +110,8 @@
   border-color: light-dark(#a9ccc7, #628d86);
   border-radius: .65rem;
   background-color: light-dark(#eaf6f3, #213b37);
-  white-space: nowrap;
-  overflow-x: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .language-options {
@@ -219,13 +219,13 @@
   gap: .55rem;
 }
 .site-footer > span {
-  flex: 1 1 0;
+  flex: 1 1 22rem;
   min-width: 0;
   align-content: center;
   font-size: .86rem;
   line-height: 1.4;
 }
-.site-footer-actions { flex: 0 0 auto; align-items: stretch; justify-content: center; margin: 0; }
+.site-footer-actions { flex: 0 1 auto; max-width: 100%; align-items: stretch; justify-content: center; margin: 0; }
 .site-footer-actions :is(.site-ideas, .site-feedback, summary) {
   box-sizing: border-box;
   min-height: 2.85rem;

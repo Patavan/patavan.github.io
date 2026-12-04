@@ -58,6 +58,7 @@ main code { overflow-wrap: anywhere; }
 <p>Für eine CarPlay-Video-App ist die Freigabe der Video-Berechtigung durch Apple erforderlich. Der aktuelle Entwicklerleitfaden beschreibt geeignete CarPlay-Vorlagen und die Einbindung von AirPlay-Video, sofern sie für die Integration vorgesehen ist.</p>
 <p><code>com.apple.developer.carplay-video</code> ist eine boolesche Berechtigung. Der Eintrag im Projekt benötigt die von Apple freigegebene Berechtigung im Provisioning-Profil.</p>
 <p><a href="https://developer.apple.com/carplay/">Apple CarPlay und Berechtigungsantrag</a> · <a href="https://developer.apple.com/download/files/CarPlay-Developer-Guide.pdf">CarPlay-Entwicklerleitfaden (PDF)</a> · <a href="https://developer.apple.com/documentation/carplay/cpsessionconfiguration/supportsvideoplayback">Schnittstelle für Videounterstützung</a> · <a href="https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-video">Video-Berechtigung</a> · <a href="https://developer.apple.com/forums/thread/831710">Apples Erläuterung zur Audiowiedergabe</a></p>
+<p>Bei einer CarPlay-Video-Integration berücksichtigt MO Apps die geltenden gesetzlichen Anforderungen und die Vorgaben von Apple. Die technische Bildfreigabe durch CarPlay und das Fahrzeug ist von der rechtlichen Zulässigkeit der Nutzung zu unterscheiden. Ob die Funktion verfügbar ist, hängt von der jeweiligen App-Version, der Apple-Freigabe und dem Fahrzeug ab.</p>
 <h2>Android Automotive OS</h2>
 <p>Die Schnittstelle <code>CarUxRestrictionsManager</code> liefert die geltenden Nutzungseinschränkungen. Die App beachtet die Sperren des Systems und die Wiedergaberegeln der Plattform. Android Automotive OS läuft direkt im Fahrzeug. Android Auto und frei programmierbare Android-Autoradios benötigen eine eigene Prüfung der verfügbaren Schnittstellen.</p>
 <p><a href="https://developer.android.com/training/cars/parked/automotive-os">Android Developers – Apps für geparkte Fahrzeuge unter Android Automotive OS</a></p>
@@ -73,7 +74,7 @@ main code { overflow-wrap: anywhere; }
 <tr><th scope="row">Manuelle Bestätigung durch den Nutzer</th><td>Gering</td></tr>
 </tbody></table></div>
 <p>Die Einstufung ist eine technische Orientierung. Eine Geschwindigkeit von null kann auch an einer roten Ampel auftreten. Für die Videofreigabe ist ein bestätigtes Parksignal erforderlich.</p>
-<p>Wenn das Fahrzeug beide Signale offiziell bereitstellt, lässt sich das Parksignal mit der Fahrzeuggeschwindigkeit kombinieren. Die App prüft den Fahrzeugzustand bei einer Wiedergabeanforderung und gibt das Bild nur bei eindeutig bestätigtem Parkzustand frei. Während der Fahrt, bei einem kurzen Verkehrshalt und bei unbekanntem Zustand bleibt das Bild gesperrt.</p>
+<p>Wenn das Fahrzeug beide Signale offiziell bereitstellt, lässt sich das Parksignal mit der Fahrzeuggeschwindigkeit kombinieren. Bei einer eigenen Fahrzeugintegration prüft die Software den Fahrzeugzustand bei einer Wiedergabeanforderung und gibt das Bild nur bei eindeutig bestätigtem Parkzustand frei. Während der Fahrt, bei einem kurzen Verkehrshalt und bei unbekanntem Zustand bleibt das Bild gesperrt.</p>
 <div class="car-video-flow" role="group" aria-label="Ablauf der Videofreigabe">
   <div class="flow-step"><strong>Videowiedergabe angefordert</strong></div>
   <span class="flow-arrow" aria-hidden="true">↓</span>
