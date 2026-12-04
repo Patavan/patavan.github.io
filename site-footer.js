@@ -15,9 +15,10 @@ async function applyLocale(locale) {
       action.querySelector("strong").textContent = idea[0];
     }
   }
+  const isEnglishHistory = languageCode === "en" && location.pathname === "/versionen.en.html";
   let dictionary = {};
-  if (supportedLocales.has(languageCode)) {
-    const request = await fetch(`/locale-${languageCode}.json?v=all-site-languages`);
+  if (supportedLocales.has(languageCode) || isEnglishHistory) {
+    const request = await fetch(`/locale-${languageCode}.json?v=language-text-review`);
     if (!request.ok) throw new Error("Language unavailable");
     dictionary = await request.json();
     if (location.pathname === "/video-im-fahrzeug.en.html" ||
@@ -63,7 +64,10 @@ async function applyLocale(locale) {
     }
   }
 
-  for (const section of document.querySelectorAll("title, .site-header, main, .page-nav, .site-feedback, .site-ideas")) translate(section);
+  for (const section of document.querySelectorAll("title, .site-header, main, .page-nav, .site-feedback, .site-ideas, .language-group > p")) translate(section);
+  if (Object.keys(dictionary).length) {
+    for (const history of document.querySelectorAll(".dev-history[lang=de]")) history.lang = locale;
+  }
   document.addEventListener("mo-app-catalog-rendered", () => {
     translate(document.getElementById("jump-program"));
     translate(document.getElementById("catalog-status"));
@@ -87,6 +91,6 @@ async function applyLocale(locale) {
   if (language && summary) summary.textContent = language.textContent;
 }
 
-if (supportedLocales.has(selectedLocale) || ["en-US", "de-BE", "nl-BE", "fr-BE"].includes(selectedLocale)) {
-  applyLocale(selectedLocale).catch(console.error);
+if ((!selectedLocale && location.pathname === "/versionen.en.html") || supportedLocales.has(selectedLocale) || ["en-US", "de-BE", "nl-BE", "fr-BE"].includes(selectedLocale)) {
+  applyLocale(selectedLocale || "en").catch(console.error);
 }
