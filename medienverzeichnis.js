@@ -82,11 +82,19 @@ function showDetails(list, label, descriptions) {
   if (descriptions.length) list.append(node("dt", label), node("dd", descriptions.join(" · ")));
 }
 
+function rssTopicCount(entry) {
+  return Object.values(entry.rssSections ?? {}).reduce((total, topics) => total + topics.length, 0);
+}
+
+function rssCountLabel(total) {
+  return total.toLocaleString(locale) + " " + (total === 1 ? t("Eintrag", "entry") : t("Einträge", "entries"));
+}
+
 function renderRssTopics(sections) {
   const block = node("div", "", "md-rss-topics");
   for (const [label, topics] of Object.entries(sections)) {
     const group = node("details", "", "md-rss-rubric");
-    group.append(node("summary", label + " · " + topics.length));
+    group.append(node("summary", label + " · " + rssCountLabel(topics.length)));
     const list = node("ul");
     for (const topic of topics) {
       const row = node("li");
@@ -107,10 +115,10 @@ function renderRssTopics(sections) {
   return block;
 }
 
-function renderEntry(entry) {
+function renderEntry(entry, title = entry.name) {
   const panel = node("details", "", "md-entry");
-  const topicCount = entry.rssSections ? Object.values(entry.rssSections).flat().length : 0;
-  panel.append(node("summary", entry.name + (topicCount ? " · " + topicCount : "")));
+  const topicCount = rssTopicCount(entry);
+  panel.append(node("summary", title + (entry.rssSections ? " · " + rssCountLabel(topicCount) : "")));
   const content = node("div", "", "md-entry-content");
   for (const [area, detail] of Object.entries(entry.areas)) {
     const label = areas[area] + (detail.register ? t(" · Registereintrag", " · Register entry") : "");
@@ -241,7 +249,7 @@ async function start() {
   const sort = labeled(form, t("Sortieren", "Sort"), selectOptions(node("select"), [
     ["az","A–Z"], ["za","Z–A"], ...(indexed.some(item => item.date) ? [["checked",t("Letzte Prüfung","Last check")]] : []),
   ]));
-  const groupKeys = ["country","region","genre","provider"].filter(key => facetKeys.includes(key));
+  const groupKeys = rssEntries ? [] : ["country","region","genre","provider"].filter(key => facetKeys.includes(key));
   const grouping = labeled(form, t("Gruppieren", "Group by"), selectOptions(node("select"), [
     ["",t("Keine Gruppierung","No grouping")], ["initial",t("Anfangsbuchstabe","First letter")],
     ...groupKeys.map(key => [key, fields[key]]),
@@ -283,6 +291,51 @@ async function start() {
     }
   } catch {}
 
+  function renderRssResults(matches, opened, searching) {
+    const publishers = new Map();
+    for (const {entry} of matches) {
+      const publisher = entry.publisher || entry.name;
+      if (!publishers.has(publisher)) publishers.set(publisher, []);
+      publishers.get(publisher).push(entry);
+    }
+    const ordered = [...publishers];
+    if (grouping.value === "initial" || sort.value !== "checked") {
+      ordered.sort(([a], [b]) => (sort.value === "za" ? -1 : 1) * collator.compare(a, b));
+    }
+    count.textContent = rssCountLabel(matches.reduce((total, {entry}) => total + rssTopicCount(entry), 0)) +
+      " · " + publishers.size.toLocaleString(locale) + " " + t("Anbieter", publishers.size === 1 ? "provider" : "providers");
+    let lastInitial;
+    for (const [publisher, entries] of ordered.slice(0, limit)) {
+      if (grouping.value === "initial") {
+        const initial = normalize(publisher).match(/[\p{L}\p{N}]/u)?.[0]?.toLocaleUpperCase(locale) || "#";
+        if (initial !== lastInitial) results.append(node("h3", initial));
+        lastInitial = initial;
+      }
+      if (entries.length === 1) {
+        const panel = renderEntry(entries[0], publisher);
+        if (publisher !== entries[0].name) {
+          const card = panel.querySelector(".md-detail-rss");
+          const list = card.querySelector("dl");
+          list.prepend(node("dt", t("Redaktion / Angebot", "Newsroom / service")), node("dd", entries[0].name));
+        }
+        panel.open = opened.has(panel.firstElementChild.textContent) || searching && publishers.size === 1;
+        results.append(panel);
+      } else {
+        const panel = node("details", "", "md-group");
+        const label = publisher + " · " + rssCountLabel(entries.reduce((total, entry) => total + rssTopicCount(entry), 0));
+        panel.append(node("summary", label));
+        panel.open = opened.has(label) || searching && publishers.size === 1;
+        for (const entry of entries) {
+          const newsroom = renderEntry(entry);
+          newsroom.open = opened.has(newsroom.firstElementChild.textContent);
+          panel.append(newsroom);
+        }
+        results.append(panel);
+      }
+    }
+    return publishers.size;
+  }
+
   function refresh(keepOpen = false) {
     const opened = new Set(keepOpen ? [...results.querySelectorAll("details[open]")].map(panel => panel.firstElementChild.textContent) : []);
     const active = filters.filter(([, control]) => control.value);
@@ -303,8 +356,7 @@ async function start() {
         filters:Object.fromEntries(active.map(([key, control]) => [key, control.value])),
       }));
     } catch {}
-    count.textContent = matches.length.toLocaleString(locale) + " " + (rssEntries
-      ? t("Redaktionen und Angebote", "newsrooms and services") : t("Treffer","results"));
+    count.textContent = matches.length.toLocaleString(locale) + " " + t("Treffer","results");
     bar.replaceChildren();
     for (const [, control] of active) {
       const chip = node("button", control.value + " ×");
@@ -314,6 +366,12 @@ async function start() {
       bar.append(chip);
     }
     reset.hidden = !search.value && !active.length && sort.value === "az" && !grouping.value;
+    results.replaceChildren();
+    if (!matches.length) results.append(node("p", t("Keine passenden Einträge.","No matching entries.")));
+    if (rssEntries) {
+      more.hidden = limit >= renderRssResults(matches, opened, tokens.length > 0);
+      return;
+    }
     const groups = new Map();
     for (const {entry} of matches.slice(0, limit)) {
       const register = entry.areas.library?.register;
@@ -326,8 +384,6 @@ async function start() {
       if (!groups.has(label)) groups.set(label, []);
       groups.get(label).push(entry);
     }
-    results.replaceChildren();
-    if (!matches.length) results.append(node("p", t("Keine passenden Einträge.","No matching entries.")));
     for (const [label, group] of groups) {
       const container = label ? node("details", "", "md-group") : results;
       if (label) {
