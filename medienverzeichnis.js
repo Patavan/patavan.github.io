@@ -105,7 +105,11 @@ function renderEntry(entry) {
     showDetails(list, t("Hochgeladen am", "Uploaded on"), [catalogueDate]);
     card.append(list);
     const destination = providerPages[entry.country + "|" + entry.name]?.[area];
-    if (destination) {
+    const footer = node("div", "", "md-provider-footer");
+    if (destination?.checked) {
+      footer.append(node("p", t("Anbieterziel geprüft: ", "Provider destination checked: ") + dateTime(destination.checked), "md-target-checked"));
+    }
+    if (destination?.state === "ok" && destination.url) {
       const labels = {
         web: t("Beim Anbieter anhören", "Listen with the provider"),
         library: t("Beim Anbieter ansehen", "Watch with the provider"),
@@ -115,7 +119,8 @@ function renderEntry(entry) {
         rss: t("Herausgeber öffnen", "Open publisher"),
       };
       const action = node("a", labels[area], "md-provider-action");
-      action.href = destination;
+      action.href = destination.url;
+      action.classList.add("md-provider-ok");
       action.target = "_blank";
       action.rel = "noopener noreferrer";
       const key = "mo-media-opened:" + entry.country + ":" + entry.name + ":" + area;
@@ -134,8 +139,15 @@ function renderEntry(entry) {
         try { localStorage.setItem(key, stamp); } catch {}
         displayOpened(stamp);
       });
-      card.append(action, opened);
+      footer.append(action, opened);
+    } else {
+      const unavailable = destination?.state === "down";
+      const label = unavailable ? t("Nicht erreichbar", "Unavailable")
+        : destination ? t("Erreichbarkeit unklar", "Availability unconfirmed")
+        : t("Kein Anbieterziel hinterlegt", "No provider destination");
+      footer.append(node("span", label, "md-provider-action " + (unavailable ? "md-provider-down" : "md-provider-unknown")));
     }
+    card.append(footer);
     content.append(card);
   }
   panel.append(content);
@@ -147,7 +159,7 @@ async function start() {
   if (!response.ok) throw new Error("Catalogue unavailable");
   const [catalogue, destinations] = await Promise.all([
     response.json(),
-    fetch("/medien-anbieterziele.json?v=1")
+    fetch("/medien-anbieterziele.json?v=2")
       .then(result => result.ok ? result.json() : {})
       .catch(() => ({})),
   ]);
@@ -155,7 +167,10 @@ async function start() {
   const status = directory.querySelector("[role=status]");
   status.remove();
   const heading = directory.querySelector("h1");
-  if (section) heading.textContent = areas[section];
+  if (section) {
+    heading.textContent = areas[section];
+    directory.dataset.section = section;
+  }
   const stamp = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" })
     .format(new Date(catalogue.date + "T00:00:00Z"));
   catalogueDate = stamp;
@@ -184,12 +199,13 @@ async function start() {
     key, [...new Set(entries.flatMap(entry => values(entry, key)))].sort(collator.compare),
   ]));
   const facetKeys = filterKeys.filter(key => facets[key].length > 1);
-  const form = node("form", "", "md-controls");
+  const form = node("form", "", "md-controls md-search-controls");
   form.addEventListener("submit", event => event.preventDefault());
   const search = labeled(form, t("Suche", "Search"), node("input"));
   search.type = "search";
   search.name = "suche";
   search.placeholder = t("Name, Rubrik oder Region", "Name, topic or region");
+  search.parentElement.classList.add("md-search-field");
   const sort = labeled(form, t("Sortieren", "Sort"), selectOptions(node("select"), [
     ["az","A–Z"], ["za","Z–A"], ...(indexed.some(item => item.date) ? [["checked",t("Letzte Prüfung","Last check")]] : []),
   ]));
@@ -209,7 +225,7 @@ async function start() {
   }
   directory.append(form);
   const bar = node("div", "", "md-active");
-  const count = node("p");
+  const count = node("p", "", "md-result-count");
   count.setAttribute("aria-live", "polite");
   const reset = node("button", t("Alles zurücksetzen", "Reset all"));
   reset.type = "button";
