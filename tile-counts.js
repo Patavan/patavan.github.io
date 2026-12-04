@@ -13,7 +13,16 @@ for (const tile of document.querySelectorAll(".link-group li > a[href], .hero-ap
   tile.classList.add("has-tile-count");
   tile.append(badge);
   if (area) directoryBadges.set(area, badge);
+  else if (tile.classList.contains("telly-source")) loadTellyCount(url, badge).catch(console.error);
   else badge.textContent = "1";
+}
+
+async function loadTellyCount(url, badge) {
+  const response = await fetch(url);
+  if (!response.ok) return;
+  const page = new DOMParser().parseFromString(await response.text(), "text/html");
+  const rows = page.querySelectorAll("ul.channel-status[data-media] > li[data-name]");
+  if (rows.length) badge.textContent = tileNumber.format(rows.length);
 }
 
 async function loadTileCounts() {
