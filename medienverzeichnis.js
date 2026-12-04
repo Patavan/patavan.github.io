@@ -30,6 +30,7 @@ const filterKeys = ["country", "region", "genre", "language", "access", "provide
 const unknown = t("Keine Angabe", "Unknown");
 const PAGE_SIZE = 50;
 let limit = PAGE_SIZE;
+let providerPages = {};
 
 function node(tag, value, className) {
   const element = document.createElement(tag);
@@ -100,6 +101,22 @@ function renderEntry(entry) {
       : [t("Kein Prüfdatum dokumentiert", "No check date recorded")];
     showDetails(list, t("Letzte Prüfung", "Last check"), status);
     content.append(list);
+    const destination = providerPages[entry.country + "|" + entry.name]?.[area];
+    if (destination) {
+      const labels = {
+        web: t("Beim Anbieter anhören", "Listen with the provider"),
+        library: t("Beim Anbieter ansehen", "Watch with the provider"),
+        tv: t("TV-Programm öffnen", "Open TV schedule"),
+        radio: t("Radio-Angebot öffnen", "Open radio offering"),
+        news: t("Nachrichten lesen", "Read the news"),
+        rss: t("Herausgeber öffnen", "Open publisher"),
+      };
+      const action = node("a", labels[area], "md-provider-action");
+      action.href = destination;
+      action.target = "_blank";
+      action.rel = "noopener noreferrer";
+      content.append(action);
+    }
   }
   panel.append(content);
   return panel;
@@ -108,7 +125,13 @@ function renderEntry(entry) {
 async function start() {
   const response = await fetch("/medien-katalog.json?v=20261204-2");
   if (!response.ok) throw new Error("Catalogue unavailable");
-  const catalogue = await response.json();
+  const [catalogue, destinations] = await Promise.all([
+    response.json(),
+    fetch("/medien-anbieterziele.json?v=1")
+      .then(result => result.ok ? result.json() : {})
+      .catch(() => ({})),
+  ]);
+  providerPages = destinations;
   const status = directory.querySelector("[role=status]");
   status.remove();
   const heading = directory.querySelector("h1");

@@ -1,0 +1,419 @@
+{
+  "DE|ARD Mediathek": {
+    "library": "https://www.ardmediathek.de/"
+  },
+  "DE|ZDF": {
+    "library": "https://www.zdf.de/",
+    "tv": "https://www.zdf.de/tv-programm"
+  },
+  "DACH|ARTE": {
+    "library": "https://www.arte.tv/de/",
+    "tv": "https://www.arte.tv/de/guide/"
+  },
+  "DACH|3sat": {
+    "library": "https://www.3sat.de/",
+    "tv": "https://www.3sat.de/programm"
+  },
+  "DE|phoenix": {
+    "library": "https://www.phoenix.de/"
+  },
+  "DE|KiKA": {
+    "library": "https://www.kika.de/"
+  },
+  "DE|KiKANiNCHEN": {
+    "library": "https://www.kikaninchen.de/"
+  },
+  "DE|ZDFtivi": {
+    "library": "https://www.zdf.de/kinder"
+  },
+  "DE|funk": {
+    "library": "https://www.funk.net/"
+  },
+  "DE|tagesschau": {
+    "library": "https://www.tagesschau.de/",
+    "news": "https://www.tagesschau.de/",
+    "rss": "https://www.tagesschau.de/infoservices/rssfeeds"
+  },
+  "DE|Sportschau": {
+    "library": "https://www.sportschau.de/"
+  },
+  "DE|Deutsche Welle": {
+    "library": "https://www.dw.com/de/",
+    "news": "https://www.dw.com/de/"
+  },
+  "DE|Bundestag-Mediathek": {
+    "library": "https://www.bundestag.de/mediathek"
+  },
+  "DE|ntv": {
+    "library": "https://www.n-tv.de/mediathek/",
+    "news": "https://www.n-tv.de/"
+  },
+  "DE|WELT": {
+    "library": "https://www.welt.de/mediathek/",
+    "news": "https://www.welt.de/mediathek/"
+  },
+  "DE|SPORT1": {
+    "library": "https://www.sport1.de/"
+  },
+  "DE|TOGGO": {
+    "library": "https://www.toggo.de/"
+  },
+  "DE|Joyn": {
+    "library": "https://www.joyn.de/"
+  },
+  "DE|RTL+": {
+    "library": "https://plus.rtl.de/"
+  },
+  "DE|MagentaTV": {
+    "library": "https://www.telekom.de/magenta-tv"
+  },
+  "DE|waipu.tv": {
+    "library": "https://www.waipu.tv/"
+  },
+  "DACH|Zattoo": {
+    "library": "https://zattoo.com/"
+  },
+  "DE|WOW": {
+    "library": "https://www.wowtv.de/"
+  },
+  "DE|Dyn": {
+    "library": "https://www.dyn.sport/"
+  },
+  "DE|discovery+": {
+    "library": "https://www.discoveryplus.com/de"
+  },
+  "DACH|DAZN": {
+    "library": "https://www.dazn.com/"
+  },
+  "DE|NRWision": {
+    "library": "https://www.nrwision.de/mediathek/"
+  },
+  "DE|münchen.tv": {
+    "library": "https://www.muenchen.tv/"
+  },
+  "DE|Hamburg 1": {
+    "library": "https://www.hamburg1.de/"
+  },
+  "DE|RNF": {
+    "library": "https://www.rnf.de/"
+  },
+  "DE|TV Berlin": {
+    "library": "https://www.tv.berlin/"
+  },
+  "DE|Bundesarchiv Filmothek": {
+    "library": "https://www.filmothek.bundesarchiv.de/"
+  },
+  "DE|Deutsche Digitale Bibliothek": {
+    "library": "https://www.deutsche-digitale-bibliothek.de/"
+  },
+  "AT|ORF ON": {
+    "library": "https://on.orf.at/"
+  },
+  "AT|ORF KIDS": {
+    "library": "https://on.orf.at/"
+  },
+  "AT|ORF Sound": {
+    "library": "https://sound.orf.at/"
+  },
+  "AT|ServusTV On": {
+    "library": "https://www.servustv.com/"
+  },
+  "AT|Red Bull TV": {
+    "library": "https://www.redbull.com/int-en/discover"
+  },
+  "AT|Joyn Österreich": {
+    "library": "https://www.joyn.at/"
+  },
+  "AT|RTL+ Österreich": {
+    "library": "https://plus.rtl.de/"
+  },
+  "AT|oe24 TV": {
+    "library": "https://www.oe24.at/video"
+  },
+  "AT|krone.tv": {
+    "library": "https://www.krone.at/krone-tv",
+    "news": "https://www.krone.at/krone-tv"
+  },
+  "AT|Parlament Österreich": {
+    "library": "https://www.parlament.gv.at/mediathek/"
+  },
+  "AT|W24": {
+    "library": "https://www.w24.at/"
+  },
+  "AT|Okto": {
+    "library": "https://www.okto.tv/"
+  },
+  "AT|DORFTV": {
+    "library": "https://dorftv.at/"
+  },
+  "AT|FS1": {
+    "library": "https://fs1.tv/"
+  },
+  "AT|LT1": {
+    "library": "https://www.lt1.at/"
+  },
+  "AT|kanal3": {
+    "library": "https://www.kanal3.tv/"
+  },
+  "AT|Ländle TV": {
+    "library": "https://laendletv.com/"
+  },
+  "AT|CANAL+ Österreich": {
+    "library": "https://www.canalplus.at/"
+  },
+  "AT|Sky Österreich": {
+    "library": "https://www.sky.at/"
+  },
+  "AT|simpliTV": {
+    "library": "https://www.simpli.at/"
+  },
+  "AT|A1 Xplore TV": {
+    "library": "https://www.a1.net/tv"
+  },
+  "AT|Magenta TV": {
+    "library": "https://www.magenta.at/tv"
+  },
+  "AT|Drei TV": {
+    "library": "https://www.drei.at/"
+  },
+  "AT|KINO VOD CLUB": {
+    "library": "https://www.vodclub.online/"
+  },
+  "AT|Österreichische Mediathek": {
+    "library": "https://www.mediathek.at/"
+  },
+  "CH|Play SRF": {
+    "library": "https://www.srf.ch/play/tv"
+  },
+  "CH|Play RTS": {
+    "library": "https://www.rts.ch/play/tv"
+  },
+  "CH|Play RSI": {
+    "library": "https://www.rsi.ch/play/tv"
+  },
+  "CH|Play RTR": {
+    "library": "https://www.rtr.ch/play/tv"
+  },
+  "CH|SWI swissinfo.ch": {
+    "library": "https://www.swissinfo.ch/ger/"
+  },
+  "CH|Play Suisse": {
+    "library": "https://www.playsuisse.ch/de"
+  },
+  "CH|TeleZüri": {
+    "library": "https://www.telezueri.ch/"
+  },
+  "CH|TeleBärn": {
+    "library": "https://www.telebaern.tv/"
+  },
+  "CH|Telebasel": {
+    "library": "https://telebasel.ch/"
+  },
+  "CH|Tele 1": {
+    "library": "https://www.tele1.ch/"
+  },
+  "CH|Tele M1": {
+    "library": "https://www.telem1.ch/"
+  },
+  "CH|TVO": {
+    "library": "https://www.tvostschweiz.ch/"
+  },
+  "CH|Léman Bleu": {
+    "library": "https://www.lemanbleu.ch/"
+  },
+  "CH|Canal Alpha": {
+    "library": "https://www.canalalpha.ch/"
+  },
+  "CH|La Télé": {
+    "library": "https://www.latele.ch/"
+  },
+  "CH|Canal9 / Kanal9": {
+    "library": "https://canal9.ch/"
+  },
+  "CH|TeleTicino": {
+    "library": "https://www.teleticino.ch/"
+  },
+  "CH|oneplus": {
+    "library": "https://www.oneplus.ch/welcome"
+  },
+  "CH|Swisscom blue TV / blue+": {
+    "library": "https://www.swisscom.ch/de/privatkunden/tv.html"
+  },
+  "CH|Teleboy": {
+    "library": "https://www.teleboy.ch/"
+  },
+  "CH|yallo TV": {
+    "library": "https://www.yallo.ch/de/tv"
+  },
+  "CH|Sky Show / Sky Sport": {
+    "library": "https://www.sky.ch/"
+  },
+  "CH|MySports": {
+    "library": "https://www.mysports.ch/"
+  },
+  "CH|artfilm.ch": {
+    "library": "https://www.artfilm.ch/"
+  },
+  "CH|Memobase": {
+    "library": "https://memobase.ch/de"
+  },
+  "DACH|filmfriend": {
+    "library": "https://www.filmfriend.de/de/about-us"
+  },
+  "DACH|filmingo": {
+    "library": "https://www.filmingo.de/de/help"
+  },
+  "DACH|Sooner": {
+    "library": "https://www.sooner.de/"
+  },
+  "DACH|MUBI": {
+    "library": "https://mubi.com/"
+  },
+  "DACH|Pluto TV": {
+    "library": "https://pluto.tv/"
+  },
+  "DACH|Rakuten TV": {
+    "library": "https://www.rakuten.tv/"
+  },
+  "DACH|Netflix": {
+    "library": "https://www.netflix.com/"
+  },
+  "DACH|Prime Video": {
+    "library": "https://www.primevideo.com/"
+  },
+  "DACH|Disney+": {
+    "library": "https://www.disneyplus.com/"
+  },
+  "DACH|Apple TV": {
+    "library": "https://tv.apple.com/"
+  },
+  "CH|Canal B": {
+    "library": "https://www.canalb.ch/"
+  },
+  "CH|TV Südostschweiz": {
+    "library": "https://www.suedostschweiz.ch/sendungen"
+  },
+  "CH|TELE TOP": {
+    "library": "https://www.toponline.ch/tele-top/"
+  },
+  "DE|Das Erste": {
+    "tv": "https://www.daserste.de/programm/"
+  },
+  "DE|ARD Sounds": {
+    "radio": "https://www.ardsounds.de/radio/sender/"
+  },
+  "DE|Deutschlandfunk": {
+    "radio": "https://www.deutschlandfunk.de/programm",
+    "news": "https://www.deutschlandfunk.de/nachrichten-100.html",
+    "rss": "https://www.deutschlandfunk.de/nachrichten-100.html",
+    "web": "https://www.deutschlandfunk.de/"
+  },
+  "DE|Deutschlandfunk Kultur": {
+    "radio": "https://www.deutschlandfunkkultur.de/programm",
+    "web": "https://www.deutschlandfunkkultur.de/"
+  },
+  "DE|Deutschlandfunk Nova": {
+    "radio": "https://www.deutschlandfunknova.de/",
+    "web": "https://www.deutschlandfunknova.de/"
+  },
+  "DE|ZDFheute": {
+    "news": "https://www.zdfheute.de/",
+    "rss": "https://www.zdfheute.de/"
+  },
+  "DE|BR24": {
+    "news": "https://www.br.de/nachrichten/"
+  },
+  "DE|NDR Info": {
+    "news": "https://www.ndr.de/nachrichten/info/"
+  },
+  "DE|rbb24": {
+    "news": "https://www.rbb24.de/"
+  },
+  "DE|SWR Aktuell": {
+    "news": "https://www.swr.de/swraktuell/"
+  },
+  "DE|hessenschau": {
+    "news": "https://www.hessenschau.de/"
+  },
+  "DE|buten un binnen": {
+    "news": "https://www.butenunbinnen.de/"
+  },
+  "DE|SR": {
+    "news": "https://www.sr.de/"
+  },
+  "DE|WDR": {
+    "news": "https://www1.wdr.de/nachrichten/"
+  },
+  "AT|ORF Fernsehprogramm": {
+    "tv": "https://tv.orf.at/"
+  },
+  "AT|Ö1": {
+    "radio": "https://oe1.orf.at/programm",
+    "web": "https://sound.orf.at/"
+  },
+  "AT|Hitradio Ö3": {
+    "radio": "https://sound.orf.at/radio/oe3",
+    "web": "https://oe3.orf.at/"
+  },
+  "AT|FM4": {
+    "radio": "https://sound.orf.at/radio/fm4"
+  },
+  "AT|ORF.at": {
+    "news": "https://orf.at/",
+    "rss": "https://orf.at/"
+  },
+  "AT|Zeit im Bild": {
+    "news": "https://on.orf.at/"
+  },
+  "AT|PULS 24": {
+    "news": "https://www.puls24.at/"
+  },
+  "AT|Servus Nachrichten": {
+    "news": "https://www.servustv.com/"
+  },
+  "AT|oe24": {
+    "news": "https://www.oe24.at/video"
+  },
+  "CH|SRF TV-Programm": {
+    "tv": "https://www.srf.ch/programm/tv"
+  },
+  "CH|SRF Radioprogramm": {
+    "radio": "https://www.srf.ch/programm/radio"
+  },
+  "CH|SRF News": {
+    "news": "https://www.srf.ch/news"
+  },
+  "CH|Radio SRF 4 News": {
+    "news": "https://www.srf.ch/audio/radio-srf-4-news"
+  },
+  "CH|RTS Info": {
+    "news": "https://www.rts.ch/info/"
+  },
+  "CH|RSI Info": {
+    "news": "https://www.rsi.ch/info/"
+  },
+  "CH|RTR Novitads": {
+    "news": "https://www.rtr.ch/novitads"
+  },
+  "CH|swissinfo.ch": {
+    "news": "https://www.swissinfo.ch/ger/"
+  },
+  "CH|SRF": {
+    "rss": "https://www.srf.ch/news"
+  },
+  "CH|Neue Zürcher Zeitung": {
+    "rss": "https://www.nzz.ch/"
+  },
+  "CH|Tages-Anzeiger": {
+    "rss": "https://www.tagesanzeiger.ch/"
+  },
+  "DE|Dokumente und Debatten": {
+    "web": "https://www.deutschlandradio.de/dokumente-und-debatten-102.html"
+  },
+  "DE|Bayern 1": {
+    "web": "https://www.ardsounds.de/radio/sender/"
+  },
+  "CH|Radio SRF 1": {
+    "web": "https://www.srf.ch/radio"
+  }
+}

@@ -69,6 +69,35 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-values { --accent: #a26d37; --tint: light-dark(#fff0db, #483720); }
 .external-notice { margin: 1rem 0 0; padding: .8rem 1rem; border: 1px solid light-dark(#e4bacb, #865d70); border-radius: .65rem; background: light-dark(#fff1f6, #382632); font-size: .95rem; }
 .group-media-directory { --accent: light-dark(#515dad, #a9b5ff); --tint: light-dark(#e9ecff, #303655); }
+.group-media-directory li a::before { background: var(--media-icon-color); }
+.group-media-directory a[href$="?bereich=web"] {
+  --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M3%2012h18M12%203c5%205%205%2013%200%2018-5-5-5-13%200-18Z%22%2F%3E%3C%2Fsvg%3E");
+  --media-icon-color: light-dark(#126a9d, #78d4ff);
+}
+.group-media-directory a[href$="?bereich=dab"] {
+  --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2021%203-10%203%2010m-5-3h4M7%206a7%207%200%200%200%200%2010m10-10a7%207%200%200%201%200%2010M4%203a11%2011%200%200%200%200%2016M20%203a11%2011%200%200%201%200%2016%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%221%22%2F%3E%3C%2Fsvg%3E");
+  --media-icon-color: light-dark(#087867, #63dfca);
+}
+.group-media-directory a[href$="?bereich=library"] {
+  --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22m10%209%205%203-5%203Z%22%2F%3E%3C%2Fsvg%3E");
+  --media-icon-color: light-dark(#7a409c, #d8a8fa);
+}
+.group-media-directory a[href$="?bereich=tv"] {
+  --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2213%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%2021h8m-4-3v3M7%209h6m-6%204h9%22%2F%3E%3C%2Fsvg%3E");
+  --media-icon-color: light-dark(#344eb0, #a4b7ff);
+}
+.group-media-directory a[href$="?bereich=radio"] {
+  --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2218%22%20height%3D%2213%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22m5%207%2013-4m-3%209h3m-3%204h3%22%2F%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%2214%22%20r%3D%222.5%22%2F%3E%3C%2Fsvg%3E");
+  --media-icon-color: light-dark(#a43b68, #ffa8cc);
+}
+.group-media-directory a[href$="?bereich=news"] {
+  --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%204h14v14a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2v-8h3m0-6v14a2%202%200%200%201-2%202m5-12h8m-8%204h8m-8%204h5%22%2F%3E%3C%2Fsvg%3E");
+  --media-icon-color: light-dark(#456229, #b4df82);
+}
+.group-media-directory a[href$="?bereich=rss"] {
+  --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2011a9%209%200%200%201%209%209M4%204a16%2016%200%200%201%2016%2016%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2219%22%20r%3D%221.25%22%2F%3E%3C%2Fsvg%3E");
+  --media-icon-color: light-dark(#a84d14, #ffb574);
+}
 .group-sources { --accent: #427666; --tint: light-dark(#e4f2eb, #283c34); }
 .hero-template-logo {
   width: clamp(6rem, 17vw, 11rem);
