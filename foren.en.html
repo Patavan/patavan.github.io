@@ -3,13 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forum directory · MO Apps</title>
+<title>Community and forum directory · MO Apps</title>
 <link rel="stylesheet" href="/site-header.css?v=desktop-footer-row-213efdb">
 <style>
 :root { color-scheme: light dark; }
 body { font: 1rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
 h1, h2 { line-height: 1.25; }
 h2 { margin-top: 1.65rem; }
+.community-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem;
+  padding: 0;
+  list-style: none;
+}
+.community-directory div, .community-directory a {
+  display: grid;
+  place-content: center;
+  min-height: 5rem;
+  padding: .75rem;
+  box-sizing: border-box;
+  border: 1px solid light-dark(#afbdd9, #627493);
+  border-radius: .65rem;
+  background: light-dark(#eef1fb, #303950);
+  color: inherit;
+  text-align: center;
+}
+.community-directory a { font-weight: 700; }
+.community-directory small { margin-top: .2rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
@@ -22,8 +43,12 @@ h2 { margin-top: 1.65rem; }
 </header>
 <nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <main>
-<h1>Forum directory</h1>
-<p>MO Apps forums will be listed here as they become available.</p>
+<h1>Community and forum directory</h1>
+<ul class="community-directory">
+  <li><div><strong>ILCT</strong><small>Link pending</small></div></li>
+  <li><div><strong>Orend Talk</strong><small>Link pending</small></div></li>
+  <li><a href="https://spielplatzexperten.de/">Spielplatzexperten</a></li>
+</ul>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <footer class="site-footer">
