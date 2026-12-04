@@ -10,6 +10,11 @@
 body { font: 1rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
 h1, h2 { line-height: 1.25; }
 h2 { margin-top: 1.65rem; }
+.feed-provider { margin-block: .75rem; border: 1px solid #8797b080; border-radius: .75rem; }
+.feed-provider > summary { cursor: pointer; font-weight: 700; padding: .8rem 1rem; }
+.feed-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; padding: 0 1rem 1rem; }
+.feed-topics section { border: 1px solid #8797b060; border-radius: .6rem; padding: .75rem; }
+.feed-topics h3, .feed-topics ul { margin-block: 0 .4rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
@@ -23,20 +28,34 @@ h2 { margin-top: 1.65rem; }
 <nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <main>
 <h1>RSS &amp; feeds</h1>
-<p>Subscribe to public sources and read new updates together in your feed reader.</p>
-<h2>Public feeds</h2>
-<ul>
-<li><strong>tagesschau</strong> · <a href="https://www.tagesschau.de/index~rss2.xml" type="application/rss+xml">All headlines as an RSS feed</a> · <a href="https://www.tagesschau.de/infoservices/rssfeeds">Feeds by topic and region</a></li>
-<li><strong>Deutschlandfunk</strong> · <a href="https://www.deutschlandfunk.de/rss-angebot-102.html">Topic and programme feeds</a></li>
-</ul>
-<h2>Types of feed</h2>
-<dl>
-<dt><strong>RSS and Atom</strong></dt><dd>Two formats for news, blog posts and other updates. Feed readers often support both.</dd>
-<dt><strong>Podcast RSS</strong></dt><dd>An RSS feed that supplies episode audio files to a podcast app.</dd>
-<dt><strong>Live radio and programme guides</strong></dt><dd>A live stream plays the current broadcast. A programme guide lists shows and airtimes. Use a feed reader for written updates.</dd>
-</dl>
+<h2>Providers and topics</h2>
+<p>Open a provider to browse its topics. Each link opens the original content. Topic names follow the German-language providers.</p>
+<details class="feed-provider"><summary>tagesschau</summary>
+<div class="feed-topics">
+<section><h3>Headlines</h3><ul><li><a href="https://www.tagesschau.de/">Startseite</a></li><li><a href="https://www.tagesschau.de/infoservices/alle-meldungen-100.html">Alle Meldungen</a></li><li><a href="https://www.tagesschau.de/faktenfinder/">Faktenfinder</a></li><li><a href="https://www.tagesschau.de/investigativ/">Investigativ</a></li></ul></section>
+<section><h3>Germany</h3><ul><li><a href="https://www.tagesschau.de/inland/">Inland im Überblick</a></li><li><a href="https://www.tagesschau.de/inland/innenpolitik/">Innenpolitik</a></li><li><a href="https://www.tagesschau.de/inland/gesellschaft/">Gesellschaft</a></li><li><a href="https://www.tagesschau.de/inland/regional/">Regional im Überblick</a></li></ul></section>
+<section><h3>German states</h3><ul><li><a href="https://www.tagesschau.de/inland/regional/badenwuerttemberg/">Baden-Württemberg</a></li><li><a href="https://www.tagesschau.de/inland/regional/bayern/">Bayern</a></li><li><a href="https://www.tagesschau.de/inland/regional/berlin/">Berlin</a></li><li><a href="https://www.tagesschau.de/inland/regional/brandenburg/">Brandenburg</a></li><li><a href="https://www.tagesschau.de/inland/regional/bremen/">Bremen</a></li><li><a href="https://www.tagesschau.de/inland/regional/hamburg/">Hamburg</a></li><li><a href="https://www.tagesschau.de/inland/regional/hessen/">Hessen</a></li><li><a href="https://www.tagesschau.de/inland/regional/mecklenburgvorpommern/">Mecklenburg-Vorpommern</a></li><li><a href="https://www.tagesschau.de/inland/regional/niedersachsen/">Niedersachsen</a></li><li><a href="https://www.tagesschau.de/inland/regional/nordrheinwestfalen/">Nordrhein-Westfalen</a></li><li><a href="https://www.tagesschau.de/inland/regional/rheinlandpfalz/">Rheinland-Pfalz</a></li><li><a href="https://www.tagesschau.de/inland/regional/saarland/">Saarland</a></li><li><a href="https://www.tagesschau.de/inland/regional/sachsen/">Sachsen</a></li><li><a href="https://www.tagesschau.de/inland/regional/sachsenanhalt/">Sachsen-Anhalt</a></li><li><a href="https://www.tagesschau.de/inland/regional/schleswigholstein/">Schleswig-Holstein</a></li><li><a href="https://www.tagesschau.de/inland/regional/thueringen/">Thüringen</a></li></ul></section>
+<section><h3>World</h3><ul><li><a href="https://www.tagesschau.de/ausland/">Ausland im Überblick</a></li><li><a href="https://www.tagesschau.de/ausland/europa/">Europa</a></li><li><a href="https://www.tagesschau.de/ausland/amerika/">Amerika</a></li><li><a href="https://www.tagesschau.de/ausland/afrika/">Afrika</a></li><li><a href="https://www.tagesschau.de/ausland/asien/">Asien</a></li><li><a href="https://www.tagesschau.de/ausland/ozeanien/">Ozeanien</a></li></ul></section>
+<section><h3>Business</h3><ul><li><a href="https://www.tagesschau.de/wirtschaft/">Wirtschaft im Überblick</a></li><li><a href="https://www.tagesschau.de/wirtschaft/finanzen/">Finanzen</a></li><li><a href="https://www.tagesschau.de/wirtschaft/unternehmen/">Unternehmen</a></li><li><a href="https://www.tagesschau.de/wirtschaft/verbraucher/">Verbraucher</a></li><li><a href="https://www.tagesschau.de/wirtschaft/weltwirtschaft/">Weltwirtschaft</a></li><li><a href="https://www.tagesschau.de/wirtschaft/konjunktur/">Konjunktur</a></li><li><a href="https://www.tagesschau.de/wirtschaft/digitales/">Digitales</a></li></ul></section>
+<section><h3>Science</h3><ul><li><a href="https://www.tagesschau.de/wissen/">Wissen im Überblick</a></li><li><a href="https://www.tagesschau.de/wissen/gesundheit/">Gesundheit</a></li><li><a href="https://www.tagesschau.de/wissen/klima/">Klima &amp; Umwelt</a></li><li><a href="https://www.tagesschau.de/wissen/forschung/">Forschung</a></li></ul></section>
+<section><h3>Live blogs, audio and video</h3><ul><li><a href="https://www.tagesschau.de/infoservices/alle-meldungen-100.html">Aktuelle Meldungen und Liveblogs</a></li><li><a href="https://www.tagesschau.de/multimedia/">Videos &amp; Audios</a></li><li><a href="https://www.tagesschau.de/multimedia/podcast">Podcasts</a></li></ul></section>
+</div></details>
+<details class="feed-provider"><summary>Deutschlandfunk</summary>
+<div class="feed-topics">
+<section><h3>News and topics</h3><ul><li><a href="https://www.deutschlandfunk.de/nachrichten-100.html">Nachrichten</a></li><li><a href="https://www.deutschlandfunk.de/politikportal-100.html">Politik</a></li><li><a href="https://www.deutschlandfunk.de/wirtschaft-106.html">Wirtschaft</a></li><li><a href="https://www.deutschlandfunk.de/wissen-106.html">Wissen</a></li><li><a href="https://www.deutschlandfunk.de/kulturportal-100.html">Kultur</a></li><li><a href="https://www.deutschlandfunk.de/europa-112.html">Europa</a></li><li><a href="https://www.deutschlandfunk.de/gesellschaft-106.html">Gesellschaft</a></li><li><a href="https://www.deutschlandfunk.de/sportportal-100.html">Sport</a></li></ul></section>
+<section><h3>Shows and reports</h3><ul><li><a href="https://www.deutschlandfunk.de/sendungen">Alle Sendungen</a></li><li><a href="https://www.deutschlandfunk.de/podcasts">Podcasts</a></li><li><a href="https://www.deutschlandfunk.de/forschung-aktuell-100.html">Forschung aktuell</a></li></ul></section>
+</div></details>
+<details class="feed-provider"><summary>Deutschlandfunk Kultur</summary>
+<div class="feed-topics">
+<section><h3>Topics</h3><ul><li><a href="https://www.deutschlandfunkkultur.de/politik-114.html">Politik</a></li><li><a href="https://www.deutschlandfunkkultur.de/buecher-108.html">Bücher</a></li><li><a href="https://www.deutschlandfunkkultur.de/musikportal-100.html">Musik</a></li><li><a href="https://www.deutschlandfunkkultur.de/wissenschaft-108.html">Wissenschaft</a></li><li><a href="https://www.deutschlandfunkkultur.de/meinung-debatte-100.html">Meinung &amp; Debatte</a></li><li><a href="https://www.deutschlandfunkkultur.de/umwelt-104.html">Umwelt</a></li><li><a href="https://www.deutschlandfunkkultur.de/philosophie-104.html">Philosophie</a></li><li><a href="https://www.deutschlandfunkkultur.de/psychologie-100.html">Psychologie</a></li><li><a href="https://www.deutschlandfunkkultur.de/geschichte-136.html">Geschichte</a></li><li><a href="https://www.deutschlandfunkkultur.de/leben-108.html">Leben</a></li><li><a href="https://www.deutschlandfunkkultur.de/buehne-100.html">Bühne</a></li><li><a href="https://www.deutschlandfunkkultur.de/film-serie-100.html">Film &amp; Serie</a></li></ul></section>
+<section><h3>Shows</h3><ul><li><a href="https://www.deutschlandfunkkultur.de/program-and-podcast">Alle Sendungen und Podcasts</a></li></ul></section>
+</div></details>
+<details class="feed-provider"><summary>Deutschlandfunk Nova</summary>
+<div class="feed-topics">
+<section><h3>Reports</h3><ul><li><a href="https://www.deutschlandfunknova.de/">Aktuelle Beiträge und Sendungen</a></li></ul></section>
+</div></details>
 <h2>How to subscribe</h2>
-<p>Copy the feed address, paste it into your feed reader and save the subscription. Some browsers show raw XML when you open a feed address. You can still add the address to your reader.</p>
+<p>Copy the address of the topic into your feed reader. Your reader can find the feed if the provider offers one for that page.</p>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <footer class="site-footer">
