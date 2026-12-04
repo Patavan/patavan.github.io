@@ -27,6 +27,22 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-store { --accent: #18877d; --tint: light-dark(#dff3ef, #203e3b); }
 .group-help { --accent: #a36722; --tint: light-dark(#fff0db, #483720); }
 .group-legal { --accent: #7751aa; --tint: light-dark(#f1e7fc, #3d2c50); }
+.group-reviews { --accent: light-dark(#336d96, #9eccec); --tint: light-dark(#e1f1fc, #294158); }
+.review-tile {
+  display: grid;
+  place-content: center;
+  gap: .3rem;
+  flex: 1;
+  min-height: 4.5rem;
+  padding: .75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 46%, transparent);
+  border-radius: .65rem;
+  color: inherit;
+  background: var(--tint);
+  text-align: center;
+}
+.review-tile strong { font-size: 1.12rem; }
+.review-tile small { font-size: .85rem; }
 .group-ideas { --accent: #a94d6b; --tint: light-dark(#fde6ec, #492d39); }
 .group-music { --accent: #357b52; --tint: light-dark(#e5f4e8, #264233); }
 .group-ads { --accent: #b45b32; --tint: light-dark(#ffe9dc, #4a3228); }
@@ -391,6 +407,13 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="/markenrechte.html">Markenrechte</a></li>
     <li><a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
     <li><a href="/video-im-fahrzeug.html">Video im Fahrzeug – Sicherheit und Datenschutz</a></li>
+  </ul>
+  </section>
+  <section class="link-group group-reviews" id="bewertungen" tabindex="-1">
+  <h2>Bewertungen</h2>
+  <ul>
+    <li><div class="review-tile"><strong>Trustpilot</strong><small>Bewertungsprofil folgt</small></div></li>
+    <li><div class="review-tile"><strong>Google Bewertungen</strong><small>Bewertungsprofil folgt</small></div></li>
   </ul>
   </section>
   <section class="link-group group-ideas" id="ideen" tabindex="-1">
