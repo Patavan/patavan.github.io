@@ -31,7 +31,8 @@ main code { overflow-wrap: anywhere; }
 <h1>Video im Fahrzeug – Sicherheit und Datenschutz</h1>
 <p>Kompatible Fahrzeugsysteme können Video auf dem Fahrzeugdisplay im geparkten Fahrzeug freigeben. Die App kann sich an den Fahrzeugzustand halten, den die Plattform bereitstellt. Eine Kamera zur Überwachung des Fahrers und eine dauerhafte Standorterfassung sind dafür nicht erforderlich.</p>
 <h2>Apple CarPlay</h2>
-<p>CarPlay und das Fahrzeug steuern die Sicherheitsfreigabe. <code>CPSessionConfiguration.supportsVideoPlayback</code> meldet, ob die verbundene CarPlay-Sitzung Video grundsätzlich unterstützt. Die aktuelle Freigabe kann sich während der Sitzung ändern. Entfällt die Bildfreigabe, kann CarPlay den Ton weiter abspielen.</p>
+<p>CarPlay und das Fahrzeug steuern die Sicherheitsfreigabe. <code>CPSessionConfiguration.supportsVideoPlayback</code> meldet, ob die verbundene CarPlay-Sitzung Video grundsätzlich unterstützt.</p>
+<p><strong>Wichtig:</strong> Die Eigenschaft liefert keine Information über den aktuellen Parkzustand. Die dynamische Sicherheitssperre übernimmt das System. Die Freigabe kann sich während der Sitzung ändern. Entfällt die Bildfreigabe, kann CarPlay den Ton weiter abspielen.</p>
 <div class="car-video-table"><table>
 <caption>Bild und Ton auf dem CarPlay-Display</caption>
 <thead><tr><th scope="col">Fahrzeug- oder Systemzustand</th><th scope="col">Bild</th><th scope="col">Ton</th></tr></thead>
