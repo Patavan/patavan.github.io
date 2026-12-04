@@ -16,6 +16,14 @@ h2 { margin-top: 1.65rem; }
 .car-video-table th, .car-video-table td { border: 1px solid currentColor; padding: .55rem .75rem; text-align: start; vertical-align: top; }
 .car-video-table caption { text-align: start; font-weight: 700; margin-bottom: .5rem; }
 main code { overflow-wrap: anywhere; }
+
+.car-video-flow { display: grid; gap: .55rem; margin: 1.15rem 0; padding: 1rem; border: 1px solid var(--border, #b6bfd3); border-radius: .9rem; text-align: center; }
+.car-video-flow .flow-step, .car-video-flow .flow-result { padding: .8rem; border: 1px solid var(--border, #b6bfd3); border-radius: .6rem; }
+.car-video-flow .flow-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.car-video-flow .flow-arrow, .car-video-flow .flow-result span { display: block; }
+.car-video-flow .flow-allow .flow-arrow, .car-video-flow .flow-allow .flow-result span { color: light-dark(#176139, #8de3aa); }
+.car-video-flow .flow-block .flow-arrow, .car-video-flow .flow-block .flow-result span { color: light-dark(#a52032, #ffabb7); }
+.car-video-flow .flow-branches .flow-arrow { margin-bottom: .35rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
@@ -37,9 +45,10 @@ main code { overflow-wrap: anywhere; }
 <caption>Picture and sound on the CarPlay display</caption>
 <thead><tr><th scope="col">Vehicle or system state</th><th scope="col">Picture</th><th scope="col">Sound</th></tr></thead>
 <tbody>
-<tr><th scope="row">Parked, playback allowed</th><td>Available</td><td>Available</td></tr>
-<tr><th scope="row">Driving or temporarily stopped in traffic</th><td>Blocked</td><td>May continue if supported</td></tr>
-<tr><th scope="row">Vehicle does not support video</th><td>Unavailable</td><td>Depends on the integration</td></tr>
+<tr><th scope="row">Parked, playback allowed</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">While driving</th><td>No</td><td>Yes, if supported</td></tr>
+<tr><th scope="row">At a red light</th><td>No</td><td>Yes, if supported</td></tr>
+<tr><th scope="row">Vehicle does not support video</th><td>No</td><td>Depends on the integration</td></tr>
 </tbody></table></div>
 <p>For a CarPlay video app, request the video entitlement from Apple. Follow Apple’s current guide for the supported templates and for AirPlay video integration where applicable.</p>
 <p><code>com.apple.developer.carplay-video</code> is a Boolean entitlement. Setting it in the project requires an approved entitlement in the provisioning profile.</p>
@@ -60,6 +69,15 @@ main code { overflow-wrap: anywhere; }
 <tr><th scope="row">Manual confirmation</th><td>Insufficient on its own.</td></tr>
 </tbody></table></div>
 <p>Where supported by the vehicle, combine its parking signal with its speed signal. On a playback request, read the vehicle state. Allow video only when the system reliably confirms parking. Keep the picture blocked when driving, when briefly stopped in traffic, or when the state is unknown.</p>
+<div class="car-video-flow" role="group" aria-label="Video playback decision">
+  <div class="flow-step"><strong>Video playback requested</strong></div>
+  <span class="flow-arrow" aria-hidden="true">↓</span>
+  <div class="flow-step"><strong>Check vehicle state</strong></div>
+  <div class="flow-branches">
+    <div class="flow-allow"><span class="flow-arrow" aria-hidden="true">↓</span><div class="flow-result"><strong>Parked</strong><span>✓ Allow video</span></div></div>
+    <div class="flow-block"><span class="flow-arrow" aria-hidden="true">↓</span><div class="flow-result"><strong>Driving / Unknown</strong><span>⊘ Block video</span></div></div>
+  </div>
+</div>
 <h2>Privacy by design</h2>
 <p>Keep the safety decision on the device. It needs no camera monitoring, transmission of location data, motion history, driving profiles or personal records. These are design principles for the safety function. Compatibility and approval depend on the app, platform and vehicle.</p>
 </main>

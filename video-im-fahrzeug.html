@@ -16,6 +16,14 @@ h2 { margin-top: 1.65rem; }
 .car-video-table th, .car-video-table td { border: 1px solid currentColor; padding: .55rem .75rem; text-align: start; vertical-align: top; }
 .car-video-table caption { text-align: start; font-weight: 700; margin-bottom: .5rem; }
 main code { overflow-wrap: anywhere; }
+
+.car-video-flow { display: grid; gap: .55rem; margin: 1.15rem 0; padding: 1rem; border: 1px solid var(--border, #b6bfd3); border-radius: .9rem; text-align: center; }
+.car-video-flow .flow-step, .car-video-flow .flow-result { padding: .8rem; border: 1px solid var(--border, #b6bfd3); border-radius: .6rem; }
+.car-video-flow .flow-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.car-video-flow .flow-arrow, .car-video-flow .flow-result span { display: block; }
+.car-video-flow .flow-allow .flow-arrow, .car-video-flow .flow-allow .flow-result span { color: light-dark(#176139, #8de3aa); }
+.car-video-flow .flow-block .flow-arrow, .car-video-flow .flow-block .flow-result span { color: light-dark(#a52032, #ffabb7); }
+.car-video-flow .flow-branches .flow-arrow { margin-bottom: .35rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=footer-aligned" defer></script>
@@ -37,9 +45,10 @@ main code { overflow-wrap: anywhere; }
 <caption>Bild und Ton auf dem CarPlay-Display</caption>
 <thead><tr><th scope="col">Fahrzeug- oder Systemzustand</th><th scope="col">Bild</th><th scope="col">Ton</th></tr></thead>
 <tbody>
-<tr><th scope="row">Geparkt und Video freigegeben</th><td>Verfügbar</td><td>Verfügbar</td></tr>
-<tr><th scope="row">Während der Fahrt oder bei einem kurzen Halt im Verkehr</th><td>Gesperrt</td><td>Kann bei Unterstützung weiterlaufen</td></tr>
-<tr><th scope="row">Fahrzeug ohne Videounterstützung</th><td>Nicht verfügbar</td><td>Abhängig von der Integration</td></tr>
+<tr><th scope="row">Geparkt und Video freigegeben</th><td>Ja</td><td>Ja</td></tr>
+<tr><th scope="row">Während der Fahrt</th><td>Nein</td><td>Ja, sofern unterstützt</td></tr>
+<tr><th scope="row">An einer roten Ampel</th><td>Nein</td><td>Ja, sofern unterstützt</td></tr>
+<tr><th scope="row">Fahrzeug ohne Videounterstützung</th><td>Nein</td><td>Abhängig von der Integration</td></tr>
 </tbody></table></div>
 <p>Für eine CarPlay-Video-App ist die Freigabe der Video-Berechtigung durch Apple erforderlich. Der aktuelle Entwicklerleitfaden beschreibt geeignete CarPlay-Vorlagen und die Einbindung von AirPlay-Video, sofern sie für die Integration vorgesehen ist.</p>
 <p><code>com.apple.developer.carplay-video</code> ist eine boolesche Berechtigung. Der Eintrag im Projekt benötigt die von Apple freigegebene Berechtigung im Provisioning-Profil.</p>
@@ -60,6 +69,15 @@ main code { overflow-wrap: anywhere; }
 <tr><th scope="row">Manuelle Bestätigung</th><td>Als alleinige Freigabe ungeeignet.</td></tr>
 </tbody></table></div>
 <p>Wenn das Fahrzeug beide Signale offiziell bereitstellt, lässt sich das Parksignal mit der Fahrzeuggeschwindigkeit kombinieren. Die App prüft den Fahrzeugzustand bei einer Wiedergabeanforderung und gibt das Bild nur bei eindeutig bestätigtem Parkzustand frei. Während der Fahrt, bei einem kurzen Verkehrshalt und bei unbekanntem Zustand bleibt das Bild gesperrt.</p>
+<div class="car-video-flow" role="group" aria-label="Ablauf der Videofreigabe">
+  <div class="flow-step"><strong>Videowiedergabe angefordert</strong></div>
+  <span class="flow-arrow" aria-hidden="true">↓</span>
+  <div class="flow-step"><strong>Fahrzeugzustand abfragen</strong></div>
+  <div class="flow-branches">
+    <div class="flow-allow"><span class="flow-arrow" aria-hidden="true">↓</span><div class="flow-result"><strong>Geparkt</strong><span>✓ Video freigeben</span></div></div>
+    <div class="flow-block"><span class="flow-arrow" aria-hidden="true">↓</span><div class="flow-result"><strong>Fahrt / Unbekannt</strong><span>⊘ Video sperren</span></div></div>
+  </div>
+</div>
 <h2>Datenschutz</h2>
 <p>Die Entscheidung über die Bildfreigabe kann vollständig lokal erfolgen. Die Sicherheitsfunktion braucht keine Kameraüberwachung, keine Übertragung von GPS-Daten und keine Speicherung von Bewegungsdaten, Fahrprofilen oder personenbezogenen Aufzeichnungen. Das sind Anforderungen an die Umsetzung der Sicherheitsfunktion. Die tatsächliche Unterstützung hängt von App, Plattform und Fahrzeug ab.</p>
 </main>
