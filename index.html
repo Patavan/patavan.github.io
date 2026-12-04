@@ -68,6 +68,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (max-width: 40rem) { .hero-apps { width: 100%; } }
 .group-values { --accent: #a26d37; --tint: light-dark(#fff0db, #483720); }
 .external-notice { margin: 1rem 0 0; padding: .8rem 1rem; border: 1px solid light-dark(#e4bacb, #865d70); border-radius: .65rem; background: light-dark(#fff1f6, #382632); font-size: .95rem; }
+.group-media-directory { --accent: light-dark(#515dad, #a9b5ff); --tint: light-dark(#e9ecff, #303655); }
+.media-directory-search { margin: .85rem 0 0; }
+.media-directory-search a { color: inherit; font-weight: 600; }
 .group-sources { --accent: #427666; --tint: light-dark(#e4f2eb, #283c34); }
 .hero-template-logo {
   width: clamp(6rem, 17vw, 11rem);
@@ -295,6 +298,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <a href="#werbepartner">Werbepartner</a>
       <a href="#medien">Medien</a>
       <a href="#quellen">Quellen</a>
+      <a href="#medienverzeichnis">Medienverzeichnis</a>
       <a href="#links">Links</a>
       <a href="#community">Community und Foren</a>
       <a href="#social-media">Social Media</a>
@@ -399,8 +403,20 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="https://www.austrocontrol.at/">Austro Control</a></li>
     <li><a class="telly-source" href="/tellyfolio-sender.html"><img src="/tellyfolio-source-icon.png" alt="" width="22" height="22">TellyFolio – Programmquellen</a></li>
     <li><a class="telly-source" href="/telly-daten.html"><img src="/tellybeam-source-icon.png" alt="" width="22" height="22">TellyBeam – Senderquellen</a></li>
-    <li><a href="/medienverzeichnis.html">Medienverzeichnis</a></li>
 </ul>
+  </section>
+  <section class="link-group group-media-directory" id="medienverzeichnis" tabindex="-1">
+  <h2>Medienverzeichnis</h2>
+  <ul>
+    <li><a href="/medienverzeichnis.html?bereich=web">Internetradio</a></li>
+    <li><a href="/medienverzeichnis.html?bereich=dab">DAB+</a></li>
+    <li><a href="/medienverzeichnis.html?bereich=library">Mediatheken</a></li>
+    <li><a href="/medienverzeichnis.html?bereich=tv">TV-Programm</a></li>
+    <li><a href="/medienverzeichnis.html?bereich=radio">Radioprogramm</a></li>
+    <li><a href="/medienverzeichnis.html?bereich=news">Nachrichten</a></li>
+    <li><a href="/medienverzeichnis.html?bereich=rss">RSS &amp; Feeds</a></li>
+  </ul>
+  <p class="media-directory-search"><a href="/medienverzeichnis.html">Alle Bereiche durchsuchen</a></p>
   </section>
   <section class="link-group group-publishing" id="veroeffentlichung" tabindex="-1">
   <h2>Veröffentlichung und Dokumentation</h2>
