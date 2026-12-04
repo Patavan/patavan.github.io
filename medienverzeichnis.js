@@ -31,6 +31,7 @@ const unknown = t("Keine Angabe", "Unknown");
 const PAGE_SIZE = 50;
 let limit = PAGE_SIZE;
 let providerPages = {};
+let catalogueDate = "";
 
 function node(tag, value, className) {
   const element = document.createElement(tag);
@@ -87,10 +88,11 @@ function renderEntry(entry) {
   const content = node("div", "", "md-entry-content");
   for (const [area, detail] of Object.entries(entry.areas)) {
     const label = areas[area] + (detail.register ? t(" · Registereintrag", " · Register entry") : "");
+    const card = node("section", "", "md-detail-card md-detail-" + area);
     const heading = node("h3");
     if (section) heading.textContent = label;
     else heading.append(sectionLink(area));
-    content.append(heading);
+    card.append(heading);
     const list = node("dl");
     showDetails(list, fields.country, values(entry, "country"));
     for (const [key, descriptions] of Object.entries(detail.fields)) {
@@ -100,7 +102,8 @@ function renderEntry(entry) {
       ? [detail.status, dateTime(detail.checked)].filter(Boolean)
       : [t("Kein Prüfdatum dokumentiert", "No check date recorded")];
     showDetails(list, t("Letzte Prüfung", "Last check"), status);
-    content.append(list);
+    showDetails(list, t("Hochgeladen am", "Uploaded on"), [catalogueDate]);
+    card.append(list);
     const destination = providerPages[entry.country + "|" + entry.name]?.[area];
     if (destination) {
       const labels = {
@@ -115,8 +118,25 @@ function renderEntry(entry) {
       action.href = destination;
       action.target = "_blank";
       action.rel = "noopener noreferrer";
-      content.append(action);
+      const key = "mo-media-opened:" + entry.country + ":" + entry.name + ":" + area;
+      const opened = node("p", "", "md-last-opened");
+      opened.hidden = true;
+      function displayOpened(stamp) {
+        opened.textContent = t("Zuletzt geöffnet: ", "Last opened: ") + dateTime(stamp);
+        opened.hidden = false;
+      }
+      try {
+        const previous = localStorage.getItem(key);
+        if (previous) displayOpened(previous);
+      } catch {}
+      action.addEventListener("click", () => {
+        const stamp = new Date().toISOString();
+        try { localStorage.setItem(key, stamp); } catch {}
+        displayOpened(stamp);
+      });
+      card.append(action, opened);
     }
+    content.append(card);
   }
   panel.append(content);
   return panel;
@@ -138,6 +158,7 @@ async function start() {
   if (section) heading.textContent = areas[section];
   const stamp = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" })
     .format(new Date(catalogue.date + "T00:00:00Z"));
+  catalogueDate = stamp;
   directory.append(node("p", t("Datenstand ", "Data as of ") + stamp));
   if (!section) {
     const navigation = node("nav", "", "md-areas");

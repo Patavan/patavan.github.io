@@ -54,3 +54,29 @@
   border-radius: .55rem;
   font-weight: 650;
 }
+
+.md-entry[open] > summary {
+  background: light-dark(#e9ecff, #303655);
+  border-radius: .7rem .7rem 0 0;
+}
+.md-entry-content {
+  display: grid;
+  gap: .65rem;
+  padding: .65rem;
+}
+.md-detail-card {
+  --detail-accent: light-dark(#515dad, #a9b5ff);
+  border: 1px solid #8797b06b;
+  border-inline-start: .22rem solid var(--detail-accent);
+  border-radius: .55rem;
+  padding: .75rem;
+  background: light-dark(#f6f7fc, #262c3e);
+}
+.md-detail-web, .md-detail-dab { --detail-accent: light-dark(#087867, #63dfca); }
+.md-detail-library { --detail-accent: light-dark(#7a409c, #d8a8fa); }
+.md-detail-news { --detail-accent: light-dark(#456229, #b4df82); }
+.md-detail-rss { --detail-accent: light-dark(#a84d14, #ffb574); }
+.md-detail-card h3 { margin: 0 0 .45rem; color: var(--detail-accent); }
+.md-detail-card dl { margin: 0 0 .75rem; }
+.md-detail-card .md-provider-action { margin: 0; color: inherit; background: light-dark(#e9ecff, #303655); }
+.md-last-opened { margin: .55rem 0 0; font-size: .86rem; }
