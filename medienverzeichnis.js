@@ -266,8 +266,8 @@ async function start() {
   }
   directory.append(form);
   if (rssEntries) directory.append(node("p", t(
-    "Öffne eine Anbietergruppe, dann eine Redaktion und ihre Rubriken. Verlinkte Rubriken führen zur lesbaren Anbieterseite.",
-    "Open a publisher group, then a newsroom and its topics. Linked topics open the publisher’s readable page."
+    "Öffne einen Anbieter, um seine Rubriken zu sehen. Bei mehreren Redaktionen wählst du zuerst die Redaktion. Verlinkte Rubriken führen zur lesbaren Anbieterseite.",
+    "Open a publisher to see its topics. If it has several newsrooms, choose a newsroom first. Linked topics open the publisher’s readable page."
   )));
   const bar = node("div", "", "md-active");
   const count = node("p", "", "md-result-count");
