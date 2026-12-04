@@ -159,7 +159,7 @@ async function start() {
   if (!response.ok) throw new Error("Catalogue unavailable");
   const [catalogue, destinations] = await Promise.all([
     response.json(),
-    fetch("/medien-anbieterziele.json?v=2")
+    fetch("/medien-anbieterziele.json?v=3")
       .then(result => result.ok ? result.json() : {})
       .catch(() => ({})),
   ]);
