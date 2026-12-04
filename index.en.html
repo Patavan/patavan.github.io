@@ -23,6 +23,7 @@ li a { display: grid; place-content: center; flex: 1; min-height: 4.5rem; paddin
 @media (max-width: 40rem) { ul { grid-template-columns: 1fr; gap: .6rem; } li a { min-height: 2.75rem; } }
 li a:hover { text-decoration: underline; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.group-introduction { --accent: light-dark(#864471, #e1a6d0); --tint: light-dark(#f6e8f2, #493248); }
 .group-store { --accent: #18877d; --tint: light-dark(#dff3ef, #203e3b); }
 .group-help { --accent: #a36722; --tint: light-dark(#fff0db, #483720); }
 .group-legal { --accent: #7751aa; --tint: light-dark(#f1e7fc, #3d2c50); }
@@ -351,6 +352,12 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   });
 </script>
 <nav aria-label="Apps, stores and information">
+  <section class="link-group group-introduction" id="wer-wir-sind" tabindex="-1">
+  <h2>Who we are and what we do</h2>
+  <ul>
+    <li><a href="/lernliste.en.html">Learn</a></li>
+  </ul>
+  </section>
   <section class="link-group group-store" id="store" tabindex="-1">
   <h2>Store</h2>
   <ul>
