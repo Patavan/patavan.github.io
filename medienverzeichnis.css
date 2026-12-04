@@ -129,3 +129,23 @@
   .md-provider-footer { align-items: flex-end; }
   .md-target-checked { flex-basis: 100%; }
 }
+
+.md-entry {
+  --md-row: light-dark(#fff, #202536);
+  background: var(--md-row);
+}
+.md-entry:nth-of-type(even) {
+  --md-row: color-mix(in srgb, var(--md-tint) 48%, light-dark(#fff, #202536));
+}
+.md-entry > summary {
+  padding: .68rem .9rem;
+  border-radius: .7rem;
+}
+.md-entry > summary::marker { color: light-dark(#515dad, #a9b5ff); }
+.md-entry > summary:hover, .md-entry > summary:focus-visible {
+  background: var(--md-tint);
+}
+.md-group > summary {
+  background: var(--md-tint);
+  border-radius: .52rem;
+}

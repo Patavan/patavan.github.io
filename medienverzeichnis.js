@@ -211,7 +211,8 @@ async function start() {
   ]));
   const groupKeys = ["country","region","genre","provider"].filter(key => facetKeys.includes(key));
   const grouping = labeled(form, t("Gruppieren", "Group by"), selectOptions(node("select"), [
-    ["",t("Keine Gruppierung","No grouping")], ...groupKeys.map(key => [key, fields[key]]),
+    ["",t("Keine Gruppierung","No grouping")], ["initial",t("Anfangsbuchstabe","First letter")],
+    ...groupKeys.map(key => [key, fields[key]]),
   ]));
   const extra = node("details", "", "md-filters");
   extra.append(node("summary", t("Weitere Filter", "More filters")));
@@ -280,7 +281,10 @@ async function start() {
     for (const {entry} of matches.slice(0, limit)) {
       const register = entry.areas.library?.register;
       const registerLabel = register ? t("Weitere Registereinträge","Additional register entries") : "";
-      const groupLabel = grouping.value ? (values(entry, grouping.value)[0] || unknown) : "";
+      const firstLetter = normalize(entry.name).match(/[\p{L}\p{N}]/u)?.[0];
+      const initialGroup = firstLetter && /\p{L}/u.test(firstLetter) ? firstLetter.toLocaleUpperCase(locale) : "#";
+      const groupLabel = grouping.value === "initial" ? initialGroup
+        : grouping.value ? (values(entry, grouping.value)[0] || unknown) : "";
       const label = [registerLabel, groupLabel].filter(Boolean).join(" · ");
       if (!groups.has(label)) groups.set(label, []);
       groups.get(label).push(entry);
