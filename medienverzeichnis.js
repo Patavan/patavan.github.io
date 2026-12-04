@@ -82,9 +82,35 @@ function showDetails(list, label, descriptions) {
   if (descriptions.length) list.append(node("dt", label), node("dd", descriptions.join(" · ")));
 }
 
+function renderRssTopics(sections) {
+  const block = node("div", "", "md-rss-topics");
+  for (const [label, topics] of Object.entries(sections)) {
+    const group = node("details", "", "md-rss-rubric");
+    group.append(node("summary", label + " · " + topics.length));
+    const list = node("ul");
+    for (const topic of topics) {
+      const row = node("li");
+      if (topic.url) {
+        const link = node("a", topic.name);
+        link.href = topic.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        row.append(link);
+      } else {
+        row.textContent = topic.name;
+      }
+      list.append(row);
+    }
+    group.append(list);
+    block.append(group);
+  }
+  return block;
+}
+
 function renderEntry(entry) {
   const panel = node("details", "", "md-entry");
-  panel.append(node("summary", entry.name));
+  const topicCount = entry.rssSections ? Object.values(entry.rssSections).flat().length : 0;
+  panel.append(node("summary", entry.name + (topicCount ? " · " + topicCount : "")));
   const content = node("div", "", "md-entry-content");
   for (const [area, detail] of Object.entries(entry.areas)) {
     const label = areas[area] + (detail.register ? t(" · Registereintrag", " · Register entry") : "");
@@ -96,6 +122,7 @@ function renderEntry(entry) {
     const list = node("dl");
     showDetails(list, fields.country, values(entry, "country"));
     for (const [key, descriptions] of Object.entries(detail.fields)) {
+      if (key === "topic" && entry.rssSections) continue;
       if (key !== "region" || !detail.fields.reception) showDetails(list, fields[key], descriptions);
     }
     const status = detail.checked
@@ -104,6 +131,7 @@ function renderEntry(entry) {
     showDetails(list, t("Letzte Prüfung", "Last check"), status);
     showDetails(list, t("Hochgeladen am", "Uploaded on"), [catalogueDate]);
     card.append(list);
+    if (entry.rssSections) card.append(renderRssTopics(entry.rssSections));
     const destination = providerPages[entry.country + "|" + entry.name]?.[area];
     const footer = node("div", "", "md-provider-footer");
     if (destination?.checked) {
@@ -157,11 +185,15 @@ function renderEntry(entry) {
 async function start() {
   const response = await fetch("/medien-katalog.json?v=20261204-2");
   if (!response.ok) throw new Error("Catalogue unavailable");
-  const [catalogue, destinations] = await Promise.all([
+  const [catalogue, destinations, rssEntries] = await Promise.all([
     response.json(),
     fetch("/medien-anbieterziele.json?v=3")
       .then(result => result.ok ? result.json() : {})
       .catch(() => ({})),
+    section === "rss" ? fetch("/rss-verzeichnis.json?v=1").then(result => {
+      if (!result.ok) throw new Error("RSS directory unavailable");
+      return result.json();
+    }) : Promise.resolve(null),
   ]);
   providerPages = destinations;
   const status = directory.querySelector("[role=status]");
@@ -182,7 +214,7 @@ async function start() {
     directory.append(navigation);
   }
 
-  const entries = catalogue.entries.filter(entry => !section || entry.areas[section]).map(entry => ({
+  const entries = (rssEntries || catalogue.entries).filter(entry => !section || entry.areas[section]).map(entry => ({
     ...entry,
     areas: section ? { [section]: entry.areas[section] } : entry.areas,
   }));
@@ -192,7 +224,7 @@ async function start() {
   const indexed = entries.map(entry => {
     const metadata = Object.values(entry.areas).flatMap(detail => Object.values(detail.fields).flat());
     const date = Object.values(entry.areas).map(detail => detail.checked || "").sort().at(-1);
-    const terms = normalize([entry.name, ...entry.aliases, ...values(entry, "country"), ...metadata].join(" "));
+    const terms = normalize([entry.name, ...entry.aliases, ...values(entry, "country"), entry.publisher || "", ...metadata].join(" "));
     return {entry, date, terms};
   });
   const facets = Object.fromEntries(filterKeys.map(key => [
@@ -225,6 +257,10 @@ async function start() {
     form.append(extra);
   }
   directory.append(form);
+  if (rssEntries) directory.append(node("p", t(
+    "Öffne eine Anbietergruppe, dann eine Redaktion und ihre Rubriken. Verlinkte Rubriken führen zur lesbaren Anbieterseite.",
+    "Open a publisher group, then a newsroom and its topics. Linked topics open the publisher’s readable page."
+  )));
   const bar = node("div", "", "md-active");
   const count = node("p", "", "md-result-count");
   count.setAttribute("aria-live", "polite");
@@ -267,7 +303,8 @@ async function start() {
         filters:Object.fromEntries(active.map(([key, control]) => [key, control.value])),
       }));
     } catch {}
-    count.textContent = matches.length.toLocaleString(locale) + " " + t("Treffer","results");
+    count.textContent = matches.length.toLocaleString(locale) + " " + (rssEntries
+      ? t("Redaktionen und Angebote", "newsrooms and services") : t("Treffer","results"));
     bar.replaceChildren();
     for (const [, control] of active) {
       const chip = node("button", control.value + " ×");
@@ -285,7 +322,7 @@ async function start() {
       const initialGroup = firstLetter && /\p{L}/u.test(firstLetter) ? firstLetter.toLocaleUpperCase(locale) : "#";
       const groupLabel = grouping.value === "initial" ? initialGroup
         : grouping.value ? (values(entry, grouping.value)[0] || unknown) : "";
-      const label = [registerLabel, groupLabel].filter(Boolean).join(" · ");
+      const label = [entry.publisher, registerLabel, groupLabel].filter(Boolean).join(" · ");
       if (!groups.has(label)) groups.set(label, []);
       groups.get(label).push(entry);
     }
@@ -300,7 +337,7 @@ async function start() {
       }
       container.append(...group.map(entry => {
         const panel = renderEntry(entry);
-        if (opened.has(entry.name)) panel.open = true;
+        if (opened.has(panel.firstElementChild.textContent)) panel.open = true;
         return panel;
       }));
     }

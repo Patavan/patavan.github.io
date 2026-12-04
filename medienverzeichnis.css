@@ -149,3 +149,21 @@
   background: var(--md-tint);
   border-radius: .52rem;
 }
+
+.md-rss-topics {
+  display: grid;
+  gap: .55rem;
+  margin-block: .5rem .85rem;
+}
+.md-rss-rubric {
+  border: 1px solid var(--md-line);
+  border-radius: .55rem;
+  background: light-dark(#fff, #202536);
+}
+.md-rss-rubric > summary {
+  cursor: pointer;
+  padding: .5rem .7rem;
+  font-weight: 650;
+}
+.md-rss-rubric > ul { margin: 0 .75rem .65rem; padding-inline-start: 1.2rem; }
+.md-rss-rubric li { margin-block: .25rem; }
