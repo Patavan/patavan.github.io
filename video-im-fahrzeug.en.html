@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In-car video – Safety and privacy · MO Apps</title>
+<link rel="stylesheet" href="/site-header.css?v=feedback-contrast">
+<style>
+:root { color-scheme: light dark; }
+body { font: 1rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
+h1, h2 { line-height: 1.25; }
+h2 { margin-top: 1.65rem; }
+
+.car-video-table { overflow-x: auto; margin: 1rem 0; }
+.car-video-table table { width: 100%; border-collapse: collapse; }
+.car-video-table th, .car-video-table td { border: 1px solid currentColor; padding: .55rem .75rem; text-align: start; vertical-align: top; }
+.car-video-table caption { text-align: start; font-weight: 700; margin-bottom: .5rem; }
+main code { overflow-wrap: anywhere; }
+</style>
+<link rel="stylesheet" href="/information.css">
+<script src="/site-footer.js?v=footer-aligned" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a href="/index.en.html" aria-label="MO Apps home"><img src="/template-logo.png" alt="Template" width="72" height="72"></a>
+  <a class="partner-logo" href="/aufsmaulwurf.en.html"><img src="/aufsmaulwurf-logo.png" alt="AufsMaulWurf – Sound and beats" width="50" height="72"></a>
+  <a href="/index.en.html" aria-label="MO Apps home"><img src="/mo-apps-logo.png" alt="MO Apps" width="72" height="72"></a>
+</header>
+<nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html">← Back to home</a></nav>
+<main>
+<h1>In-car video – Safety and privacy</h1>
+<p>Compatible vehicle systems can allow video on the car display while parked. The safety decision can be based on the vehicle state supplied by the platform. This can be done without monitoring the driver with a camera or continuously collecting their location.</p>
+<h2>Apple CarPlay</h2>
+<p>Use the safety controls provided by CarPlay and the vehicle. <code>CPSessionConfiguration.supportsVideoPlayback</code> reports video support for the connected session. Video availability can change during that session. CarPlay can fall back to audio when the picture becomes unavailable.</p>
+<div class="car-video-table"><table>
+<caption>Picture and sound on the CarPlay display</caption>
+<thead><tr><th scope="col">Vehicle or system state</th><th scope="col">Picture</th><th scope="col">Sound</th></tr></thead>
+<tbody>
+<tr><th scope="row">Parked, playback allowed</th><td>Available</td><td>Available</td></tr>
+<tr><th scope="row">Driving or temporarily stopped in traffic</th><td>Blocked</td><td>May continue if supported</td></tr>
+<tr><th scope="row">Vehicle does not support video</th><td>Unavailable</td><td>Depends on the integration</td></tr>
+</tbody></table></div>
+<p>For a CarPlay video app, request the video entitlement from Apple. Follow Apple’s current guide for the supported templates and for AirPlay video integration where applicable.</p>
+<p><code>com.apple.developer.carplay-video</code> is a Boolean entitlement. Setting it in the project requires an approved entitlement in the provisioning profile.</p>
+<p><a href="https://developer.apple.com/carplay/">Apple CarPlay and entitlement request</a> · <a href="https://developer.apple.com/download/files/CarPlay-Developer-Guide.pdf">CarPlay Developer Guide (PDF)</a> · <a href="https://developer.apple.com/documentation/carplay/cpsessionconfiguration/supportsvideoplayback">Video support API</a> · <a href="https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.carplay-video">Video entitlement</a> · <a href="https://developer.apple.com/forums/thread/831710">Apple’s audio fallback explanation</a></p>
+<h2>Android Automotive OS</h2>
+<p>Use <code>CarUxRestrictionsManager</code> and respect the system’s distraction restrictions and playback lifecycle. Android Automotive OS runs on the vehicle. Android Auto and standalone Android head units need separate compatibility checks.</p>
+<p><a href="https://developer.android.com/training/cars/parked/automotive-os">Android Developers – Parked apps on Android Automotive OS</a></p>
+<h2>Custom vehicle integrations</h2>
+<div class="car-video-table"><table>
+<caption>Possible signals for a custom vehicle integration</caption>
+<thead><tr><th scope="col">Signal</th><th scope="col">Suitability for deciding whether the vehicle is parked</th></tr></thead>
+<tbody>
+<tr><th scope="row">GPS speed</th><td>Limited. A traffic stop also reads zero.</td></tr>
+<tr><th scope="row">Accelerometer</th><td>Low as a standalone signal.</td></tr>
+<tr><th scope="row">Vehicle speed via CAN bus</th><td>Useful with a separate parking signal.</td></tr>
+<tr><th scope="row">Automatic transmission in Park</th><td>Strong signal where officially available.</td></tr>
+<tr><th scope="row">Vehicle-provided parking signal</th><td>Strong signal where officially available.</td></tr>
+<tr><th scope="row">Manual confirmation</th><td>Insufficient on its own.</td></tr>
+</tbody></table></div>
+<p>Where supported by the vehicle, combine its parking signal with its speed signal. On a playback request, read the vehicle state. Allow video only when the system reliably confirms parking. Keep the picture blocked when driving, when briefly stopped in traffic, or when the state is unknown.</p>
+<h2>Privacy by design</h2>
+<p>Keep the safety decision on the device. It needs no camera monitoring, transmission of location data, motion history, driving profiles or personal records. These are design principles for the safety function. Compatibility and approval depend on the app, platform and vehicle.</p>
+</main>
+<nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>
+<footer class="site-footer">
+  <span>© 2025–<span data-copyright-year>2026</span> MO Apps · Designed and Developed by Michael Orend · Version 1.2.10 · Build 141</span>
+  <div class="site-footer-actions">
+    <a class="site-ideas" href="mailto:moapps-support@proton.me?subject=App%20idea"><strong>Submit an idea</strong></a>
+  <details class="site-language"><summary><span aria-hidden="true">🇬🇧</span> English</summary><div class="language-options"><div class="language-group"><p>Europe</p><a href="/video-im-fahrzeug.html" lang="de"><span class="flag flag-de" aria-hidden="true"></span> Deutsch</a><a href="/video-im-fahrzeug.en.html" lang="en"><span aria-hidden="true">🇬🇧</span> English</a><a href="/video-im-fahrzeug.html?lang=de-BE" lang="de-BE">🇧🇪 Deutsch (Belgien)</a><a href="/video-im-fahrzeug.en.html?lang=it" lang="it">🇮🇹 Italiano</a><a href="/video-im-fahrzeug.en.html?lang=es" lang="es">🇪🇸 Español</a><a href="/video-im-fahrzeug.en.html?lang=pt" lang="pt">🇵🇹 Português</a><a href="/video-im-fahrzeug.en.html?lang=fr" lang="fr">🇫🇷 Français</a><a href="/video-im-fahrzeug.en.html?lang=fr-BE" lang="fr-BE">🇧🇪 Français (Belgique)</a><a href="/video-im-fahrzeug.en.html?lang=el" lang="el">🇬🇷 Ελληνικά</a><a href="/video-im-fahrzeug.en.html?lang=nl" lang="nl">🇳🇱 Nederlands</a><a href="/video-im-fahrzeug.en.html?lang=nl-BE" lang="nl-BE">🇧🇪 Nederlands (België)</a><a href="/video-im-fahrzeug.en.html?lang=no" lang="no">🇳🇴 Norsk</a><a href="/video-im-fahrzeug.en.html?lang=ru" lang="ru">🇷🇺 Русский</a></div><div class="language-group"><p>Asia</p><a href="/video-im-fahrzeug.en.html?lang=zh-CN" lang="zh-CN">🇨🇳 简体中文</a><a href="/video-im-fahrzeug.en.html?lang=ja" lang="ja">🇯🇵 日本語</a><a href="/video-im-fahrzeug.en.html?lang=he" lang="he" dir="rtl">🇮🇱 עברית</a></div><div class="language-group"><p>Africa</p><a href="/video-im-fahrzeug.en.html?lang=ar" lang="ar">العربية</a></div><div class="language-group"><p>North America</p><a href="/video-im-fahrzeug.en.html?lang=en-US" lang="en-US">🇺🇸 English (US)</a></div></div></details>
+  <a class="site-feedback" aria-label="Feedback by email" href="mailto:moapps-support@proton.me?subject=Website%20feedback">Feedback</a>
+  </div>
+</footer>
+</body>
+</html>
