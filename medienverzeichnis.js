@@ -106,7 +106,7 @@ function renderEntry(entry) {
 }
 
 async function start() {
-  const response = await fetch("/medien-katalog.json?v=20261204");
+  const response = await fetch("/medien-katalog.json?v=20261204-2");
   if (!response.ok) throw new Error("Catalogue unavailable");
   const catalogue = await response.json();
   const status = directory.querySelector("[role=status]");
