@@ -12,6 +12,9 @@
     const response = await fetch("/publikationskanaele.json", {cache: "no-cache"});
     if (!response.ok) throw new Error("Publishing channels unavailable");
     const channels = await response.json();
+    const locale = new URLSearchParams(location.search).get("lang");
+    const alphabet = new Intl.Collator(locale || language, {numeric: true, sensitivity: "base"});
+    channels.sort((a, b) => alphabet.compare(a.name, b.name));
     const {showcaseChannelLabel} = await import("./showcase-channel-icons.js");
 
     const fragment = document.createDocumentFragment();
@@ -23,7 +26,6 @@
       const description = document.createElement("small");
       const arrow = document.createElement("span");
       const url = new URL(english && channel.urlEn ? channel.urlEn : channel.url, location.origin);
-      const locale = new URLSearchParams(location.search).get("lang");
       if (locale && url.origin === location.origin) url.searchParams.set("lang", locale);
       link.href = url.href;
       if (tiles) {
