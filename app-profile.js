@@ -5,7 +5,7 @@
   const status = document.querySelector("#app-profile-status");
   const content = document.querySelector("#app-profile-content");
   const params = new URLSearchParams(location.search);
-  const id = params.get("app");
+  const id = document.documentElement.dataset.appId || params.get("app");
   const english = document.documentElement.lang.startsWith("en");
   const language = english ? "en" : "de";
   const t = (de, en) => english ? en : de;
@@ -16,7 +16,7 @@
   const listFormat = new Intl.ListFormat(language);
   const formatDate = date => dateFormat.format(new Date(date + "T00:00:00Z"));
 
-  const entryPoint = params.get("von");
+  const entryPoint = params.get("von") || (document.documentElement.dataset.appId ? "katalog" : null);
   const fromCatalog = entryPoint === "katalog";
   const returnTarget = new URL(fromCatalog
     ? (english ? "/apps.en.html" : "/apps.html")
