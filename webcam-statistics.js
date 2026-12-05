@@ -57,6 +57,8 @@ async function loadWebcamStatistics() {
 
   function render() {
     list.replaceChildren();
+    document.querySelector("#webcam-country-detail").hidden = !select.value;
+    if (!select.value) return;
     const query = normalize(search.value.trim());
     let count = 0;
     for (const country of countries) {

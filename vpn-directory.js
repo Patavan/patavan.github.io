@@ -1,6 +1,8 @@
 const form = document.querySelector(".vpn-filters");
 const empty = document.querySelector(".vpn-empty");
 const countries = [...document.querySelectorAll(".channel-country")];
+const vpnParams = new URLSearchParams(location.search);
+const requestedCountry = countries.find(country => country.dataset.vpnCountry === vpnParams.get("land"));
 const normalize = (text) => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
 
 function filterPlans() {
@@ -8,6 +10,10 @@ function filterPlans() {
   const cost = form.elements.cost.value;
   let total = 0;
   for (const country of countries) {
+    if (requestedCountry && country !== requestedCountry) {
+      country.hidden = true;
+      continue;
+    }
     let count = 0;
     for (const group of country.querySelectorAll("[data-cost]")) {
       const cards = [...group.querySelectorAll("li")];
@@ -38,10 +44,9 @@ form.addEventListener("change", filterPlans);
 form.addEventListener("submit", (event) => event.preventDefault());
 filterPlans();
 
-const vpnParams = new URLSearchParams(location.search);
-const requestedCountry = countries.find(country => country.dataset.vpnCountry === vpnParams.get("land"));
 const requestedPlan = vpnParams.get("tarif");
 if (requestedCountry) {
+  document.querySelector("[data-vpn-all]")?.removeAttribute("hidden");
   requestedCountry.open = true;
   const targetPlan = requestedPlan && [...requestedCountry.querySelectorAll(".vpn-plan")].find(plan =>
     plan.querySelector("summary strong").textContent.trim() === requestedPlan);

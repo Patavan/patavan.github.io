@@ -17,11 +17,17 @@ h2 { margin-top: 1.65rem; }
 .stats-bars li div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem .75rem; }
 .stats-bars li span { margin-inline-start:auto; font-variant-numeric:tabular-nums; }
 .stats-totals .vpn-statistic-count { font-size: 1rem; }
+.vpn-country-card {
+  background:linear-gradient(145deg, light-dark(#eaf2ff,#2b3a56), light-dark(#f9fbff,#2a3044));
+}
+.vpn-country-card[data-country="at"] { border-top-color:light-dark(#a3719b,#daadd6); }
+.vpn-country-card[data-country="ch"] { border-top-color:light-dark(#479181,#87cbbd); }
+.vpn-country-card[hidden] { display:none; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
 <script src="/statistics-charts.js?v=percent-2" defer></script>
-<script src="/inventory-statistics.js?v=vpn-country-breakdown" defer></script>
+<script src="/inventory-statistics.js?v=vpn-country-detail" defer></script>
 <link rel="stylesheet" href="/statistics-charts.css?v=vpn-country-breakdown">
 </head>
 <body>
@@ -35,10 +41,11 @@ h2 { margin-top: 1.65rem; }
 <h1>VPN · Statistics</h1>
 <section aria-labelledby="vpn-statistics" data-inventory="vpn" data-source="/vpn-server.en.html">
 <h2 id="vpn-statistics">VPN</h2>
+<p data-vpn-country-back hidden><a href="/statistik-vpn.en.html">All countries</a></p>
 <dl class="stats-totals"><div><dt>Country plan listings</dt><dd data-vpn-total>50</dd></div><div><dt>Distinct providers</dt><dd data-vpn-providers>–</dd></div></dl>
 <dl class="vpn-country-grid">
 <div class="vpn-country-card" data-country="de">
-<dt><span aria-hidden="true">🇩🇪</span> <a data-vpn-country-link href="/vpn-server.en.html?land=de">Germany</a></dt>
+<dt><span aria-hidden="true">🇩🇪</span> <a data-vpn-country-link href="/statistik-vpn.en.html?land=de">Germany</a></dt>
 <dd class="vpn-country-metrics">
   <span><strong data-vpn-provider-count>18</strong>Providers</span>
   <span><strong data-vpn-plan-count>19</strong>Plans</span>
@@ -48,7 +55,7 @@ h2 { margin-top: 1.65rem; }
 <dd class="vpn-country-action"><a href="/vpn-server.en.html?land=de">Open country plans <span aria-hidden="true">→</span></a></dd>
 </div>
 <div class="vpn-country-card" data-country="at">
-<dt><span aria-hidden="true">🇦🇹</span> <a data-vpn-country-link href="/vpn-server.en.html?land=at">Austria</a></dt>
+<dt><span aria-hidden="true">🇦🇹</span> <a data-vpn-country-link href="/statistik-vpn.en.html?land=at">Austria</a></dt>
 <dd class="vpn-country-metrics">
   <span><strong data-vpn-provider-count>13</strong>Providers</span>
   <span><strong data-vpn-plan-count>13</strong>Plans</span>
@@ -58,7 +65,7 @@ h2 { margin-top: 1.65rem; }
 <dd class="vpn-country-action"><a href="/vpn-server.en.html?land=at">Open country plans <span aria-hidden="true">→</span></a></dd>
 </div>
 <div class="vpn-country-card" data-country="ch">
-<dt><span aria-hidden="true">🇨🇭</span> <a data-vpn-country-link href="/vpn-server.en.html?land=ch">Switzerland</a></dt>
+<dt><span aria-hidden="true">🇨🇭</span> <a data-vpn-country-link href="/statistik-vpn.en.html?land=ch">Switzerland</a></dt>
 <dd class="vpn-country-metrics">
   <span><strong data-vpn-provider-count>17</strong>Providers</span>
   <span><strong data-vpn-plan-count>18</strong>Plans</span>
@@ -69,8 +76,8 @@ h2 { margin-top: 1.65rem; }
 </div>
 </dl>
 <p><a href="/vpn-server.en.html">Open VPN directory</a></p>
-<h3>Plans by country</h3>
-<div data-inventory-details></div>
+<h3 data-vpn-detail-heading hidden>Plans by country</h3>
+<div data-inventory-details hidden></div>
 </section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html#statistik" data-stats-back>← Back</a><a href="/index.en.html">Home</a></nav>

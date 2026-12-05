@@ -333,10 +333,22 @@ async function updateInventory() {
     return;
   }
 
+  const cards = [...inventory.querySelectorAll("[data-country]")];
+  const requested = new URLSearchParams(location.search).get("land");
+  const selected = cards.find(card => card.dataset.country === requested);
+  if (selected) {
+    inventory.querySelector("h2").textContent = selected.querySelector("[data-vpn-country-link]").textContent;
+    inventory.querySelector("[data-vpn-country-back]")?.removeAttribute("hidden");
+  }
   const countryRows = [];
   const uniqueProviders = new Set();
   const details = inventory.querySelector("[data-inventory-details]");
-  for (const card of inventory.querySelectorAll("[data-country]")) {
+  details.hidden = !selected;
+  const detailHeading = inventory.querySelector("[data-vpn-detail-heading]");
+  if (detailHeading) detailHeading.hidden = !selected;
+  for (const card of cards) {
+    card.hidden = Boolean(selected && card !== selected);
+    if (card.hidden) continue;
     const section = directory.querySelector(`[data-vpn-country="${card.dataset.country}"]`);
     if (!section) continue;
     const plans = [...section.querySelectorAll(".vpn-plan")];
@@ -356,10 +368,13 @@ async function updateInventory() {
         note: cost === "free" ? (statsEnglish ? "Free" : "Kostenlos") : (statsEnglish ? "Paid" : "Kostenpflichtig"),
       };
     }).sort((a, b) => a.label.localeCompare(b.label, language));
-    const group = makeInventoryList(label, planRows);
-    group.id = `vpn-${card.dataset.country}`;
-    details.append(group);
-    countryRows.push({ label, count: plans.length, href: `#${group.id}` });
+    const statisticsHref = "?land=" + encodeURIComponent(card.dataset.country);
+    if (selected) {
+      const group = makeInventoryList(label, planRows);
+      group.open = true;
+      details.append(group);
+    }
+    countryRows.push({ label, count: plans.length, href: selected ? directoryUrl.href : statisticsHref });
     const free = plans.filter(plan => plan.closest("[data-cost]").dataset.cost === "free").length;
     const providerCount = card.querySelector("[data-vpn-provider-count]");
     if (!providerCount) {
@@ -385,9 +400,17 @@ async function updateInventory() {
   const total = countryRows.reduce((sum, row) => sum + row.count, 0);
   inventory.querySelector("[data-vpn-total]").textContent = number.format(total);
   inventory.querySelector("[data-vpn-providers]").textContent = number.format(uniqueProviders.size);
-  renderStatisticsCharts(inventory, countryRows, statsEnglish
-    ? "Share of country plan listings"
-    : "Anteile an den Tarif-Einträgen aller Länder");
+  if (selected) {
+    const free = Number(selected.querySelector("[data-vpn-free]").textContent);
+    renderStatisticsCharts(inventory, [
+      { label: statsEnglish ? "Free" : "Kostenlos", count: free },
+      { label: statsEnglish ? "Paid" : "Kostenpflichtig", count: total - free },
+    ], statsEnglish ? "Plans by cost" : "Tarife nach Zugang");
+  } else {
+    renderStatisticsCharts(inventory, countryRows, statsEnglish
+      ? "Share of country plan listings"
+      : "Anteile an den Tarif-Einträgen aller Länder");
+  }
 }
 
 function openInventorySection() {
