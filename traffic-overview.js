@@ -94,6 +94,7 @@
   }
 
   function render(data) {
+    renderTrafficWorldMap(data.countries);
     const hourMap = new Map(data.hours.map(row => [Number(row.label), row.count]));
     const hours = Array.from({length: 24}, (_, hour) => ({label: time(hour), count: hourMap.get(hour) ?? 0}));
     const dayPeriods = t(

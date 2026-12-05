@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="/information.css">
 <link rel="stylesheet" href="/statistics-charts.css">
 <script src="/statistics-charts.js?v=traffic-pie" defer></script>
-<link rel="stylesheet" href="/traffic-overview.css?v=1">
-<script src="/traffic-overview.js?v=1" defer></script>
+<link rel="stylesheet" href="/traffic-overview.css?v=world-map">
+<script src="/traffic-world-map.js?v=1" defer></script>
+<script src="/traffic-overview.js?v=world-map" defer></script>
 <script src="/site-footer.js?v=traffic-public-3" defer></script>
 
 
@@ -122,6 +123,18 @@ body { font:1rem/1.6 system-ui,sans-serif; }
     <p role="status">Auswertung wird geladen …</p>
   </div>
   <div data-overview-charts class="traffic-overview-grid"></div>
+  <section class="traffic-world-map traffic-overview-card" data-traffic-world-map aria-labelledby="traffic-world-map-title">
+    <h3 id="traffic-world-map-title">Weltkarte · Aufrufe nach Land</h3>
+    <div class="traffic-map-controls">
+      <label>Land <select data-world-map-country disabled></select></label>
+      <p data-world-map-value aria-live="polite"></p>
+    </div>
+    <p data-world-map-status role="status">Karte wird geladen …</p>
+    <div class="traffic-map-canvas" data-world-map-canvas></div>
+    <ul class="traffic-map-legend" aria-label="Anteil an den Aufrufen">
+      <li>0 %</li><li>&gt;0–5 %</li><li>&gt;5–20 %</li><li>&gt;20–50 %</li><li>&gt;50 %</li>
+    </ul>
+  </section>
   <p class="traffic-overview-source">Länder sind Näherungswerte. <a href="https://db-ip.com/">IP Geolocation by DB-IP</a></p>
 </section>
 <div class="traffic-table"><table><thead><tr><th scope="col">Seite</th><th scope="col">Aufrufe</th></tr></thead><tbody id="traffic-pages"></tbody></table></div>

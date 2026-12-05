@@ -65,3 +65,70 @@
   border-radius: .28rem;
   background: var(--chart-color);
 }
+
+.traffic-world-map {
+  --map-0: light-dark(#dce5f3, #34455d);
+  --map-1: light-dark(#9ce3e1, #2d7885);
+  --map-2: light-dark(#42b9ae, #36a99d);
+  --map-3: light-dark(#3c83c2, #5c99da);
+  --map-4: light-dark(#6850b5, #b491f5);
+  margin-block: 1rem;
+}
+.traffic-world-map h3 { margin: 0 0 .65rem; }
+.traffic-map-controls {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.6rem 1rem;
+  margin-block-end:.65rem;
+}
+.traffic-map-controls label { display:grid; gap:.2rem; }
+.traffic-map-controls select { max-inline-size:100%; font:inherit; }
+.traffic-map-controls [data-world-map-value] { margin:0; font-weight:650; }
+.traffic-map-canvas {
+  overflow:hidden;
+  border-radius:.7rem;
+  background:light-dark(#edf7fc,#22354c);
+}
+.traffic-map-canvas svg { display:block; inline-size:100%; block-size:auto; }
+.traffic-map-water { fill:light-dark(#edf7fc,#22354c); }
+.traffic-map-land {
+  fill:var(--map-0);
+  stroke:light-dark(#fff,#20334b);
+  stroke-width:1.6;
+  fill-rule:evenodd;
+}
+.traffic-map-land[data-country] { cursor:pointer; }
+.traffic-map-land[data-band="1"] { fill:var(--map-1); }
+.traffic-map-land[data-band="2"] { fill:var(--map-2); }
+.traffic-map-land[data-band="3"] { fill:var(--map-3); }
+.traffic-map-land[data-band="4"] { fill:var(--map-4); }
+.traffic-map-small[data-band="0"]:not(.traffic-map-selected), .traffic-map-small:not([data-band]) { display:none; }
+.traffic-map-land[data-country]:hover, .traffic-map-selected {
+  stroke:light-dark(#1d2b63,#f3efff);
+  stroke-width:4;
+}
+.traffic-map-legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem 1rem;
+  list-style:none;
+  padding:0;
+  margin:.6rem 0 0;
+  font-size:.82rem;
+}
+.traffic-map-legend li { display:flex; align-items:center; gap:.35rem; }
+.traffic-map-legend li::before {
+  content:"";
+  inline-size:.85rem;
+  block-size:.85rem;
+  border-radius:.22rem;
+  background:var(--map-0);
+  border:1px solid light-dark(#96a9c5,#7586a2);
+}
+.traffic-map-legend li:nth-child(2)::before { background:var(--map-1); }
+.traffic-map-legend li:nth-child(3)::before { background:var(--map-2); }
+.traffic-map-legend li:nth-child(4)::before { background:var(--map-3); }
+.traffic-map-legend li:nth-child(5)::before { background:var(--map-4); }
+.traffic-world-map [role=status]:empty { display:none; }
