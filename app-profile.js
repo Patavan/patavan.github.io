@@ -90,13 +90,60 @@
     return time;
   }
 
+  async function renderShowcases(records, load) {
+    const panel = section(t("App-Vorstellungen", "App showcases"), "showcases");
+    try {
+      const channels = await load("/publikationskanaele.json");
+      const states = {
+        prepared: [t("Vorbereitet", "Prepared"), "submitted"],
+        submitted: [t("Eingereicht", "Submitted"), "submitted"],
+        accepted: [t("Angenommen", "Accepted"), "confirmed"],
+        published: [t("Veröffentlicht", "Published"), "published"],
+        declined: [t("Abgelehnt", "Declined"), "excluded"],
+      };
+      const list = element("ul", "", "app-profile-showcase-list");
+      for (const channel of channels) {
+        const events = (records?.[channel.id] ?? [])
+          .filter(event => Object.hasOwn(states, event.status) && /^\d{4}-\d{2}-\d{2}$/.test(event.date))
+          .sort((a, b) => a.date.localeCompare(b.date));
+        const latest = events.at(-1);
+        const [label, state] = latest ? states[latest.status]
+          : [t("Noch nicht eingereicht", "Not yet submitted"), "pending"];
+        const row = element("li");
+        const summary = element("div", "", "app-profile-showcase-row");
+        const published = latest?.status === "published" && latest.url?.startsWith("https://");
+        const badge = element("span", label, "app-profile-showcase-chip");
+        badge.dataset.state = state;
+        summary.append(link(channel.name, published ? latest.url : channel.url), badge);
+        summary.append(latest ? dated(latest.date) : element("span", "–", "app-profile-showcase-date"));
+        row.append(summary);
+        if (events.length > 1) {
+          const details = element("details", "", "app-profile-showcase-history");
+          details.append(element("summary", t("Verlauf", "History")));
+          const history = element("ul");
+          for (const event of events) {
+            const item = element("li");
+            item.append(dated(event.date), document.createTextNode(" · " + states[event.status][0]));
+            history.append(item);
+          }
+          details.append(history);
+          row.append(details);
+        }
+        list.append(row);
+      }
+      panel.append(list);
+    } catch {
+      panel.append(element("p", t("Die Liste der Websites ist gerade nicht verfügbar.", "The list of websites is temporarily unavailable.")));
+    }
+  }
+
   try {
     const load = async path => {
       const response = await fetch(path);
       if (!response.ok) throw new Error("App catalog unavailable");
       return response.json();
     };
-    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=release-history")]);
+    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=showcases")]);
     const app = catalog.apps.find(record => record.id === id);
     const profile = Object.hasOwn(data.apps, id) ? data.apps[id] : null;
     if (!app || !profile) {
@@ -119,6 +166,7 @@
         : t("Im Apple App Store öffnen", "Open in the Apple App Store");
       store.append(link(storeLabel, entry.url, "app-profile-store"));
       content.append(details, store);
+      await renderShowcases(data.showcases?.[id], load);
       status.textContent = "";
       return;
     }
@@ -235,6 +283,7 @@
         english ? "/newsfeed.en.html" : "/newsfeed.html")
     );
     history.append(historyLink);
+    await renderShowcases(data.showcases?.[id], load);
 
     const verified = element("time", t("Store-Angaben geprüft am ", "Store details checked on ") +
       formatDate(data.verifiedOn), "app-profile-verified");

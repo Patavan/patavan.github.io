@@ -360,3 +360,52 @@
   background: light-dark(#943e62, #efb4cc);
   color: light-dark(#fff, #50243a);
 }
+
+.app-profile-section[data-theme="showcases"] {
+  --panel-accent: light-dark(#9a4f73, #e1a3c4);
+  --panel-start: light-dark(#f3dfe9, #432e45);
+  --panel-end: light-dark(#fdf1df, #362e32);
+}
+.app-profile-showcase-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.app-profile-showcase-list > li {
+  border-block-start: 1px solid light-dark(#c9a9be, #77546d);
+  padding-block: .7rem;
+}
+.app-profile-showcase-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, max-content) minmax(8rem, max-content);
+  gap: .4rem .8rem;
+  align-items: center;
+}
+.app-profile-showcase-row > a { font-weight: 700; }
+.app-profile-showcase-row > :last-child { text-align: end; }
+.app-profile-showcase-chip {
+  justify-self: start;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: .2rem .55rem;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.app-profile-showcase-chip[data-state="submitted"] {
+  --status-border: light-dark(#8faedf, #6e91c7);
+  --status-bg: light-dark(#e1edff, #253d62);
+  --status-text: light-dark(#204577, #d7e8ff);
+}
+.app-profile-showcase-chip[data-state="published"] {
+  --status-border: light-dark(#4e8d70, #79b99b);
+  --status-bg: light-dark(#246044, #a4d5b6);
+  --status-text: light-dark(#fff, #163526);
+}
+.app-profile-showcase-history { margin-block-start: .4rem; font-size: .88rem; }
+.app-profile-showcase-history summary { cursor: pointer; }
+@media (max-width: 39rem) {
+  .app-profile-showcase-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .app-profile-showcase-row > a { grid-column: 1 / -1; }
+}

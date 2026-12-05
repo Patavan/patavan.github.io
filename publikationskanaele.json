@@ -1,5 +1,6 @@
 [
   {
+    "id": "product-hunt",
     "name": "Product Hunt",
     "description": {
       "de": "Eine fertige App mit Produktseite, Screenshots und Store-Link vorstellen.",
@@ -8,6 +9,7 @@
     "url": "https://help.producthunt.com/en/articles/479557-how-to-post-a-product"
   },
   {
+    "id": "alternativeto",
     "name": "AlternativeTo",
     "description": {
       "de": "Eine App ins Softwareverzeichnis aufnehmen lassen und als Alternative zu anderen Apps vorschlagen.",
@@ -16,6 +18,7 @@
     "url": "https://alternativeto.net/faq/"
   },
   {
+    "id": "macupdate",
     "name": "MacUpdate",
     "description": {
       "de": "Eine Mac-App für einen Verzeichniseintrag zur Prüfung vorschlagen.",
@@ -24,6 +27,7 @@
     "url": "https://www.macupdate.com/help"
   },
   {
+    "id": "iphone-ticker-ifun",
     "name": "iphone-ticker / ifun",
     "description": {
       "de": "Der Redaktion eine neue App mit Store-Link und Screenshots vorstellen.",
@@ -32,6 +36,7 @@
     "url": "https://www.iphone-ticker.de/kontakt/"
   },
   {
+    "id": "mac-and-i",
     "name": "Mac & i",
     "description": {
       "de": "Apple-Magazin für eine mögliche redaktionelle Vorstellung.",
@@ -40,6 +45,7 @@
     "url": "https://www.heise.de/mac-and-i/"
   },
   {
+    "id": "uneed",
     "name": "Uneed",
     "description": {
       "de": "Eine Produktseite mit Beschreibung, Screenshots und Link zur App erstellen.",
@@ -48,6 +54,7 @@
     "url": "https://help.uneed.best/getting-started/how-to-submit-your-first-product"
   },
   {
+    "id": "launching-next",
     "name": "Launching Next",
     "description": {
       "de": "Eine fertige App als Projekt zur redaktionellen Prüfung einreichen.",
@@ -56,6 +63,7 @@
     "url": "https://www.launchingnext.com/submit/"
   },
   {
+    "id": "show-hn",
     "name": "Show HN",
     "description": {
       "de": "Eine eigene, direkt ausprobierbare App der Hacker-News-Community vorstellen.",
@@ -64,6 +72,7 @@
     "url": "https://news.ycombinator.com/showhn.html"
   },
   {
+    "id": "macstories",
     "name": "MacStories",
     "description": {
       "de": "Der englischsprachigen Apple-Redaktion eine App zur möglichen Vorstellung vorschlagen.",
@@ -72,6 +81,7 @@
     "url": "https://www.macstories.net/about/"
   },
   {
+    "id": "appgefahren",
     "name": "appgefahren",
     "description": {
       "de": "Dem deutschsprachigen Apple-Magazin eine App zur möglichen Vorstellung vorschlagen.",
@@ -80,6 +90,7 @@
     "url": "https://www.appgefahren.de/kontakt-2"
   },
   {
+    "id": "appagg",
     "name": "AppAgg",
     "description": {
       "de": "Den bestehenden Store-Link für einen Verzeichniseintrag einreichen.",
