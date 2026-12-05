@@ -138,5 +138,81 @@
     },
     "url": "https://feeds.macrumors.com/share.php",
     "monogram": "MR"
+  },
+  {
+    "id": "mac-life",
+    "name": "Mac Life",
+    "description": {
+      "de": "Eine App mit Screenshots und einem konkreten Anwendungsfall als Redaktionstipp vorschlagen.",
+      "en": "Pitch an app to the editors with screenshots and a practical use case."
+    },
+    "url": "https://www.maclife.de/impressum.html",
+    "monogram": "ML",
+    "icon": "/app-channel-mac-life.png"
+  },
+  {
+    "id": "chip",
+    "name": "CHIP",
+    "description": {
+      "de": "Eine App für eine mögliche redaktionelle Vorstellung oder Aufnahme ins Download-Verzeichnis vorschlagen.",
+      "en": "Suggest an app for possible editorial coverage or inclusion in the download directory."
+    },
+    "url": "https://www.chip.de/static/impressum-chip_07704620-7bee-4255-a927-3596c5f3917d.html",
+    "monogram": "CH",
+    "icon": "/app-channel-chip.png"
+  },
+  {
+    "id": "tiktok",
+    "name": "TikTok",
+    "description": {
+      "de": "Eine App mit einer kurzen Bildschirmaufnahme vorstellen und den Katalog im Profil verlinken, sofern verfügbar.",
+      "en": "Show the app in a short screen recording and link the catalog in your profile where available."
+    },
+    "url": "https://support.tiktok.com/en/using-tiktok/growing-your-audience/switching-to-a-creator-or-business-account",
+    "monogram": "TT",
+    "icon": "/app-channel-tiktok.png"
+  },
+  {
+    "id": "instagram",
+    "name": "Instagram",
+    "description": {
+      "de": "Eine kurze Demo der App als Instagram-Reel veröffentlichen.",
+      "en": "Share a short app demo as an Instagram Reel."
+    },
+    "url": "https://en-gb.facebook.com/business/learn/lessons/what-are-fb-ig-reels",
+    "monogram": "IG",
+    "icon": "/app-channel-instagram.png"
+  },
+  {
+    "id": "facebook",
+    "name": "Facebook",
+    "description": {
+      "de": "Eine kurze Demo der App als Facebook-Reel veröffentlichen.",
+      "en": "Share a short app demo as a Facebook Reel."
+    },
+    "url": "https://en-gb.facebook.com/business/learn/lessons/what-are-fb-ig-reels",
+    "monogram": "FB",
+    "icon": "/app-channel-facebook.png"
+  },
+  {
+    "id": "youtube-shorts",
+    "name": "YouTube Shorts",
+    "description": {
+      "de": "Die App in einem Short zeigen und den App-Katalog im Kanalprofil verlinken.",
+      "en": "Show the app in a Short and link to the app catalog from the channel profile."
+    },
+    "url": "https://support.google.com/youtube/answer/13748639",
+    "monogram": "YT",
+    "icon": "/app-channel-youtube-shorts.png"
+  },
+  {
+    "id": "apple-nominations",
+    "name": " Nominations",
+    "description": {
+      "de": "Einen Launch oder ein wichtiges Update in App Store Connect für eine redaktionelle Empfehlung nominieren.",
+      "en": "Nominate a launch or major update for editorial featuring in App Store Connect."
+    },
+    "url": "https://developer.apple.com/help/app-store-connect/manage-featuring-nominations/nominate-your-app-for-featuring/",
+    "monogram": "N"
   }
 ]
