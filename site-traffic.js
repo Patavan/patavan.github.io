@@ -22,7 +22,10 @@
     if (home) {
       const result = await fetch(new URL("home", service), {cache: "no-cache"})
         .then(response => response.ok ? response.json() : null).catch(() => null);
-      if (Number.isFinite(result?.count)) home.textContent = number.format(result.count);
+      if (Number.isFinite(result?.count)) {
+        home.textContent = number.format(result.count);
+        document.querySelector("[data-traffic-home-status]")?.setAttribute("hidden", "");
+      }
     }
   }
   if (!report) return;

@@ -340,6 +340,40 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     color-mix(in srgb, var(--tint) 82%, light-dark(white, #181c29)));
 }
 .group-knowledge { --accent: light-dark(#9a4d73, #e4a6cb); --tint: light-dark(#f7e4f0, #4a2d41); }
+ .account-preview-bar {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);
+  grid-template-areas:"tools mascot counter";
+  align-items:center;
+  gap:clamp(.65rem,2vw,1.25rem);
+}
+.account-preview-tools { grid-area:tools; justify-self:start; display:grid; justify-items:start; gap:.65rem; }
+.account-preview-bar > a:has(.patavan-banner) { grid-area:mascot; width:min(100%,17rem); justify-self:center; margin:0; }
+.home-traffic {
+  grid-area:counter;
+  display:grid;
+  justify-self:end;
+  width:min(100%,16rem);
+  box-sizing:border-box;
+  padding:.8rem clamp(.55rem,2vw,1.2rem);
+  border:1px solid light-dark(#9ab9d4,#6684a9);
+  border-radius:.9rem;
+  background:linear-gradient(125deg, light-dark(#deebfc,#283d5f), light-dark(#e2f5ee,#24463f));
+  color:inherit;
+  text-align:center;
+  text-decoration:none;
+}
+.home-traffic:hover .home-traffic-title { text-decoration:underline; }
+.home-traffic-title { font-weight:750; }
+.home-traffic-count { font-size:clamp(1.7rem,4vw,2.7rem); line-height:1.15; font-weight:750; font-variant-numeric:tabular-nums; }
+.home-traffic small { font-size:.8rem; }
+@media (max-width:34rem) {
+  .account-preview-bar {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"mascot mascot" "tools counter";
+  }
+  .account-preview-bar > a:has(.patavan-banner) { width:min(55%,12rem); }
+}
 </style>
 <script src="/site-footer.js?v=traffic-statistics" defer></script>
 <script src="/tile-counts.js?v=webcam-regions" defer></script>
@@ -363,6 +397,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   </a>
 </section>
 <div class="account-preview-bar">
+  <div class="account-preview-tools">
+  <button type="button" class="account-preview-button" id="account-preview-open" aria-haspopup="dialog">My account</button>
   <details class="quick-jump">
     <summary>Quick links</summary>
     <nav aria-label="Quick links">
@@ -386,8 +422,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <a href="#app-entwicklung">App development</a>
     </nav>
   </details>
+  </div>
   <a href="/bilder.en.html#patavan"><img class="patavan-banner" src="/patavan-vorschau.png" alt="Patavan" width="640" height="360"></a>
-  <button type="button" class="account-preview-button" id="account-preview-open" aria-haspopup="dialog">My account</button>
+  <a class="home-traffic" href="/statistik-zugriffe.en.html"><span class="home-traffic-title">Visitor counter</span><strong class="home-traffic-count" data-traffic-home>–</strong><small>Home page views</small><small data-traffic-home-status>Counter not connected</small></a>
 </div>
 <dialog class="account-preview" id="account-preview" aria-labelledby="account-preview-title" aria-describedby="account-preview-note">
   <header>
@@ -615,7 +652,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <li><a href="/statistik-zugriffe.en.html">Traffic statistics</a></li>
     </ul>
   </section>
-<p class="home-traffic"><a href="/statistik-zugriffe.en.html">Home page views</a> <span data-traffic-home>Counter not connected</span></p>
 </main>
 <footer class="site-footer">
   <span>© 2025–<span data-copyright-year>2026</span> MO Apps · Designed and Developed by Michael Orend · Version 1.2.10 · Build 141</span>
