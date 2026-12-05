@@ -21,8 +21,8 @@ h2 { margin-top: 1.65rem; }
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
 <script src="/statistics-charts.js?v=1" defer></script>
-<script src="/inventory-statistics.js?v=4" defer></script>
-<link rel="stylesheet" href="/statistics-charts.css?v=2">
+<script src="/inventory-statistics.js?v=station-locations" defer></script>
+<link rel="stylesheet" href="/statistics-charts.css?v=percent-2">
 <script src="/weather-source-language.js" defer></script>
 </head>
 <body>
@@ -42,6 +42,12 @@ h2 { margin-top: 1.65rem; }
     <li><a data-weather-provider>Anbieter öffnen</a></li>
     <li data-weather-help hidden><a href="https://holfuy.com/en/support/find-holfuy-station-id">Holfuy-Station finden</a></li>
   </ul>
+  <section data-station-browser hidden>
+    <h3>Stationsstandorte</h3>
+    <label>Nach Name, Region oder Stations-ID suchen<input type="search"></label>
+    <p data-station-results role="status"></p>
+    <ul></ul>
+  </section>
 </section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/statistik-wetter.html" data-stats-back>← Zurück</a><a href="/">← Zur Startseite</a></nav>

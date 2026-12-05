@@ -14,7 +14,13 @@ function statisticValue(count, total, href) {
   const value = document.createElement(href ? "a" : "span");
   if (href) value.href = href;
   value.className = "stats-value";
-  value.textContent = `${statsFormat.format(count)} · ${percentage}`;
+  const amount = document.createElement("span");
+  amount.className = "stats-value-count";
+  amount.textContent = statsFormat.format(count);
+  const share = document.createElement("span");
+  share.className = "stats-value-share";
+  share.textContent = percentage;
+  value.append(amount, share);
   value.setAttribute("aria-label", statsEnglish
     ? `${statsFormat.format(count)} of ${statsFormat.format(total)}, ${percentage}`
     : `${statsFormat.format(count)} von ${statsFormat.format(total)}, ${percentage}`);

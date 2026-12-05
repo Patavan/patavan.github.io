@@ -39,6 +39,37 @@ const weatherStationSources = {
   holfuy: { url: "https://holfuy.com/en/support/find-holfuy-station-id", label: ["Holfuy-Station finden", "Find a Holfuy station"] },
 };
 
+function renderWeatherStationList(stations, browser) {
+  const search = browser.querySelector("input");
+  const result = browser.querySelector("[data-station-results]");
+  const list = browser.querySelector("ul");
+  const normalize = value => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const indexed = [...stations].sort((a, b) => a.name.localeCompare(b.name, language))
+    .map(station => ({ ...station, search: normalize(`${station.name} ${station.region} ${station.id}`) }));
+
+  function showStations() {
+    const query = normalize(search.value.trim());
+    const matches = indexed.filter(station => station.search.includes(query));
+    result.textContent = statsEnglish
+      ? `${number.format(matches.length)} of ${number.format(stations.length)} stations`
+      : `${number.format(matches.length)} von ${number.format(stations.length)} Stationen`;
+    list.replaceChildren(...matches.map(station => {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = station.url || `https://www.openstreetmap.org/?mlat=${station.latitude}&mlon=${station.longitude}#map=12/${station.latitude}/${station.longitude}`;
+      link.textContent = station.name;
+      const location = document.createElement("span");
+      location.textContent = `${station.region} · ${station.id}`;
+      row.append(link, location);
+      return row;
+    }));
+  }
+
+  search.addEventListener("input", showStations);
+  showStations();
+  browser.hidden = false;
+}
+
 async function updateInventory() {
   const source = inventory.dataset.source;
   if (inventory.dataset.inventory === "apps") {
@@ -71,6 +102,7 @@ async function updateInventory() {
     const total = inventory.querySelector("[data-total]");
     if (total) total.textContent = number.format(sources.length);
     const list = inventory.querySelector("[data-weather-list]");
+    const stationInventory = await fetchInventory("/wetter-stationen.json", "json").catch(() => ({}));
     const detailRoute = statsEnglish ? "/wetterquelle.en.html" : "/wetterquelle.html";
     const rows = sources.map(source => {
       const label = source.textContent.trim();
@@ -103,6 +135,27 @@ async function updateInventory() {
             : `Rund ${number.format(stationSource.count)} Wetterstationen im meteorologischen Messnetz des Anbieters.`;
         }
       }
+      const stationData = stationInventory[slug];
+      if (stationData?.stations.length) {
+        const stationCount = number.format(stationData.stations.length);
+        const description = inventory.querySelector("[data-weather-station-count]");
+        if (slug === "dwd") {
+          const date = new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" })
+            .format(new Date(stationData.date));
+          description.textContent = statsEnglish
+            ? `${stationCount} stations reporting hourly air temperature on ${date} in the DWD dataset, including partner stations.`
+            : `${stationCount} Stationen mit stündlichen Lufttemperaturdaten am ${date} im DWD-Datensatz, einschließlich Partnerstationen.`;
+          const dataLink = document.createElement("a");
+          dataLink.href = stationData.source;
+          dataLink.textContent = statsEnglish ? "DWD station data" : "DWD-Stationsdaten";
+          description.after(dataLink);
+        } else {
+          description.textContent = statsEnglish
+            ? `${stationCount} individually verified locations in this directory. The network total is unconfirmed.`
+            : `${stationCount} einzeln bestätigte Standorte in diesem Verzeichnis. Die Gesamtzahl des Netzes ist offen.`;
+        }
+        renderWeatherStationList(stationData.stations, inventory.querySelector("[data-station-browser]"));
+      }
       inventory.hidden = false;
       inventory.previousElementSibling.hidden = true;
       return;
@@ -115,19 +168,30 @@ async function updateInventory() {
       link.href = row.href;
       item.append(link);
       const stationSource = weatherStationSources[row.slug];
-      if (stationSource) {
-        const note = document.createElement("span");
-        note.textContent = stationSource.count
-          ? (statsEnglish ? `About ${number.format(stationSource.count)} weather stations` : `Rund ${number.format(stationSource.count)} Wetterstationen`)
-          : stationSource.label[statsEnglish ? 1 : 0];
-        item.append(note);
+      const recorded = stationInventory[row.slug]?.stations.length;
+      const note = document.createElement("span");
+      if (row.slug === "dwd" && recorded) {
+        note.textContent = statsEnglish ? `${number.format(recorded)} stations in the DWD dataset` : `${number.format(recorded)} Stationen im DWD-Datensatz`;
+      } else if (recorded) {
+        note.textContent = statsEnglish ? `${number.format(recorded)} verified locations (partial list)` : `${number.format(recorded)} belegte Standorte (Teilliste)`;
+      } else if (stationSource?.count) {
+        note.textContent = statsEnglish ? `About ${number.format(stationSource.count)} stations, according to the provider` : `Rund ${number.format(stationSource.count)} Stationen laut Anbieter`;
+      } else {
+        note.textContent = statsEnglish ? "Station count not documented here" : "Stationszahl hier noch offen";
       }
+      item.append(note);
       return item;
     }));
     list.hidden = false;
-    renderStatisticsCharts(inventory, rows, statsEnglish
-      ? "Published weather sources by provider"
-      : "Veröffentlichte Wetterquellen je Anbieter");
+    const stationRows = rows.flatMap(row => {
+      const count = stationInventory[row.slug]?.stations.length;
+      if (!count) return [];
+      const qualifier = row.slug === "holfuy" ? (statsEnglish ? " (partial list)" : " (Teilliste)") : "";
+      return [{ ...row, label: row.label + qualifier, count }];
+    });
+    renderStatisticsCharts(inventory, stationRows, statsEnglish
+      ? "Share of station locations listed here"
+      : "Anteile der hier gelisteten Messstationen");
     return;
   }
 

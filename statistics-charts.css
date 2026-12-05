@@ -36,3 +36,24 @@
 .stats-comparison { margin-block: 1.25rem; }
 .stats-comparison-bars { gap: .75rem; }
 .stats-comparison-bars .stats-chart-track { block-size: .5rem; }
+a.stats-value, span.stats-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .45rem;
+  text-decoration: none;
+  color: inherit;
+}
+.stats-value-count { font-weight: 720; }
+.stats-value-share {
+  min-inline-size: 4.65em;
+  padding: .08rem .4rem;
+  border-radius: .4rem;
+  background: #e1e9f8;
+  color: #2a426b;
+  font-size: .82em;
+  text-align: end;
+}
+a.stats-value:is(:hover, :focus-visible) .stats-value-count { text-decoration: underline; }
+[data-station-browser] { margin-block-start: 1.25rem; }
+[data-station-browser] input { display: block; inline-size: min(100%, 28rem); box-sizing: border-box; padding: .5rem; margin-block: .35rem; font: inherit; }
+[data-station-browser] li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; }
