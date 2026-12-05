@@ -38,5 +38,53 @@
       "en": "Apple magazine for possible editorial coverage."
     },
     "url": "https://www.heise.de/mac-and-i/"
+  },
+  {
+    "name": "Uneed",
+    "description": {
+      "de": "Eine Produktseite mit Beschreibung, Screenshots und Link zur App erstellen.",
+      "en": "Create a product page with a description, screenshots, and a link to the app."
+    },
+    "url": "https://help.uneed.best/getting-started/how-to-submit-your-first-product"
+  },
+  {
+    "name": "Launching Next",
+    "description": {
+      "de": "Eine fertige App als Projekt zur redaktionellen Prüfung einreichen.",
+      "en": "Submit a finished app as a project for editorial review."
+    },
+    "url": "https://www.launchingnext.com/submit/"
+  },
+  {
+    "name": "Show HN",
+    "description": {
+      "de": "Eine eigene, direkt ausprobierbare App der Hacker-News-Community vorstellen.",
+      "en": "Show the Hacker News community an app you built that people can try."
+    },
+    "url": "https://news.ycombinator.com/showhn.html"
+  },
+  {
+    "name": "MacStories",
+    "description": {
+      "de": "Der englischsprachigen Apple-Redaktion eine App zur möglichen Vorstellung vorschlagen.",
+      "en": "Suggest an app for possible coverage by the English-language Apple publication."
+    },
+    "url": "https://www.macstories.net/about/"
+  },
+  {
+    "name": "appgefahren",
+    "description": {
+      "de": "Dem deutschsprachigen Apple-Magazin eine App zur möglichen Vorstellung vorschlagen.",
+      "en": "Suggest an app for possible coverage by the German-language Apple publication."
+    },
+    "url": "https://www.appgefahren.de/kontakt-2"
+  },
+  {
+    "name": "AppAgg",
+    "description": {
+      "de": "Den bestehenden Store-Link für einen Verzeichniseintrag einreichen.",
+      "en": "Submit an existing store link for a directory listing."
+    },
+    "url": "https://appagg.com/add/?hl=en"
   }
 ]
