@@ -16,10 +16,27 @@
   const listFormat = new Intl.ListFormat(language);
   const formatDate = date => dateFormat.format(new Date(date + "T00:00:00Z"));
 
+  const entryPoint = params.get("von");
+  const fromCatalog = entryPoint === "katalog";
+  const returnTarget = new URL(fromCatalog
+    ? (english ? "/apps.en.html" : "/apps.html")
+    : (english ? "/statistik-apps.en.html" : "/statistik-apps.html"), location.origin);
+  const locale = params.get("lang");
+  if (locale) returnTarget.searchParams.set("lang", locale);
+  const platform = params.get("system");
+  const validPlatform = fromCatalog && ["mac", "ipad", "iphone", "android-phone", "android-tablet"].includes(platform);
+  if (validPlatform) returnTarget.hash = "system-" + platform;
+  for (const contextLink of document.querySelectorAll("[data-app-profile-return]")) {
+    contextLink.href = returnTarget.href;
+    if (fromCatalog) contextLink.textContent = t("← Zu allen Apps", "← All apps");
+  }
+
   if (id) {
     for (const link of document.querySelectorAll(".language-options a[lang]")) {
       const target = new URL(link.href);
       target.searchParams.set("app", id);
+      if (entryPoint === "katalog" || entryPoint === "statistik") target.searchParams.set("von", entryPoint);
+      if (validPlatform) target.searchParams.set("system", platform);
       link.href = target.href;
     }
   }
@@ -83,7 +100,26 @@
     const app = catalog.apps.find(record => record.id === id);
     const profile = Object.hasOwn(data.apps, id) ? data.apps[id] : null;
     if (!app || !profile) {
-      status.textContent = t("Diese App wurde nicht gefunden.", "This app could not be found.");
+      const {loadAppCatalog} = await import("./app-catalog.js");
+      const entry = app
+        ? {name: app.name, platforms: app.platforms, url: new URL(app.storeURL)}
+        : id && (await loadAppCatalog()).apps.find(record => record.id === id);
+      if (!entry) {
+        status.textContent = t("Diese App wurde nicht gefunden.", "This app could not be found.");
+        return;
+      }
+
+      title.textContent = entry.name;
+      document.title = entry.name + " · MO Apps";
+      const details = section(t("Plattformen", "Platforms"), "release");
+      details.append(fields([[t("Verfügbar für", "Available for"), listFormat.format(entry.platforms) || unknown]]));
+      const store = element("div", "", "app-profile-store-links");
+      const storeLabel = entry.url.hostname === "play.google.com"
+        ? t("In Google Play öffnen", "Open in Google Play")
+        : t("Im Apple App Store öffnen", "Open in the Apple App Store");
+      store.append(link(storeLabel, entry.url, "app-profile-store"));
+      content.append(details, store);
+      status.textContent = "";
       return;
     }
 

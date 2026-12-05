@@ -146,13 +146,10 @@ async function updateInventory() {
     inventory.querySelector("[data-total]").textContent = number.format(apps.length);
     const details = inventory.querySelector("[data-inventory-details]");
     const sortedApps = [...apps].sort((a, b) => a.name.localeCompare(b.name, language));
-    const appRows = records => records.map(app => {
-      const profile = new URL(statsEnglish ? "/app-profil.en.html" : "/app-profil.html", location.origin);
-      profile.searchParams.set("app", app.id);
-      const locale = new URLSearchParams(location.search).get("lang");
-      if (locale) profile.searchParams.set("lang", locale);
-      return { label: app.name, href: profile.href, platforms: app.platforms };
-    });
+    const {appProfileURL} = await import("./app-catalog.js");
+    const appRows = records => records.map(app => ({
+      label: app.name, href: appProfileURL(app.id, statsEnglish, "statistik"), platforms: app.platforms,
+    }));
     details.append(makeInventoryList(statsEnglish ? "All apps" : "Alle Apps", appRows(sortedApps)));
     const rows = [...inventory.querySelectorAll("[data-platform]")].map(cell => {
       const platform = cell.dataset.platform;

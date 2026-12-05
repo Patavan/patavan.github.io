@@ -32,19 +32,38 @@
 .app-profile-store-links {
   display: grid;
   justify-items: center;
-  gap: .35rem;
-  margin-block: 1.15rem;
-  text-align: center;
+  gap: .75rem;
+  margin-block: clamp(1.25rem, 3vw, 2rem);
 }
 .app-profile-store {
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
-  min-block-size: 2.75rem;
-  padding-inline: .5rem;
+  justify-content: center;
+  gap: .55rem;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: 3.5rem;
+  padding: .7rem clamp(.85rem, 4vw, 2rem);
+  border: 2px solid transparent;
+  border-radius: 1.1rem;
+  background:
+    linear-gradient(135deg, light-dark(#effaff, #172b4d), light-dark(#f5eeff, #30224d) 56%, light-dark(#fff0e3, #47304a)) padding-box,
+    linear-gradient(135deg, #24bce6, #6558ec 42%, #c24cc3 72%, #ff9a54) border-box;
+  box-shadow: 0 .45rem 1.2rem #4c47a825;
+  color: light-dark(#242356, #f8f4ff);
+  font-size: clamp(1rem, 2.4vw, 1.15rem);
   font-weight: 750;
-  color: light-dark(#204e91, #a9cbff);
+  text-align: center;
+  text-decoration: none;
   text-underline-offset: .22em;
+}
+.app-profile-store:hover { text-decoration: underline; }
+.app-profile-store:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .app-profile-store { border-color: LinkText; }
 }
 .app-profile-store::after { content: "↗" / ""; }
 .page-nav-bottom > .app-profile-verified {

@@ -1,18 +1,33 @@
+import {appProfileURL, loadAppCatalog} from "./app-catalog.js";
+
 const english = document.documentElement.lang === "en";
-const source = "https://raw.githubusercontent.com/Patavan/appwish/main/Ideenplattform.json";
 const status = document.getElementById("catalog-status");
 
-async function getApps(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
-  if (!response.ok) throw new Error("Katalog nicht erreichbar");
-  const { apps } = await response.json();
-  if (!Array.isArray(apps)) throw new Error("Ungültiges Katalogformat");
-  return apps;
+const programs = document.querySelector("#jump-program");
+const systems = document.querySelector("#jump-system");
+
+programs.addEventListener("change", () => {
+  if (programs.value) location.assign(programs.value);
+});
+window.addEventListener("pageshow", () => { programs.selectedIndex = 0; });
+
+function showSystem(group) {
+  group.focus({preventScroll: true});
+  group.scrollIntoView({block: "start"});
 }
 
-function renderGroup(parent, title, apps) {
+systems.addEventListener("change", () => {
+  const group = document.getElementById(systems.value);
+  if (!group) return;
+  history.replaceState(null, "", "#" + group.id);
+  showSystem(group);
+});
+
+function renderGroup(parent, title, platform, apps) {
   const group = document.createElement("section");
   group.className = "platform";
+  group.id = "system-" + platform;
+  group.tabIndex = -1;
   const heading = document.createElement("h3");
   heading.textContent = title;
   group.append(heading);
@@ -22,10 +37,16 @@ function renderGroup(parent, title, apps) {
     group.append(empty);
   } else {
     const list = document.createElement("ul");
+    const options = document.createElement("optgroup");
+    options.label = title;
+    const duplicateNames = new Set(apps.filter((entry, index) =>
+      apps.findIndex(other => other.name === entry.name) !== index).map(entry => entry.name));
     for (const app of apps) {
       const row = document.createElement("li");
       const link = document.createElement("a");
-      link.href = app.url.href;
+      const profile = new URL(appProfileURL(app.id, english, "katalog"));
+      profile.searchParams.set("system", platform);
+      link.href = profile.href;
       if (app.icon) {
         const icon = document.createElement("img");
         icon.className = "app-icon";
@@ -41,75 +62,54 @@ function renderGroup(parent, title, apps) {
       name.className = "app-name";
       name.textContent = app.name.replaceAll("_", " ");
       link.append(name);
+      const optionLabel = duplicateNames.has(app.name) ? name.textContent + " · App Store ID " + app.id : name.textContent;
+      if (duplicateNames.has(app.name)) link.setAttribute("aria-label", optionLabel);
+      options.append(new Option(optionLabel, link.href));
       row.append(link);
       list.append(row);
     }
     group.append(list);
+    programs.append(options);
   }
   parent.append(group);
 }
 
-async function getAppleApps() {
-  const url = "https://itunes.apple.com/lookup?id=1862457810&entity=software&country=de&limit=200";
-  const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
-  if (!response.ok) return [];
-  const { results } = await response.json();
-  return results.filter(app => app.wrapperType === "software" && app.artistId === 1862457810).map(app => ({
-    id: String(app.trackId),
-    name: app.trackName,
-    storeURL: app.trackViewUrl,
-    iconURL: app.artworkUrl100,
-    platforms: ["iPhone", "iPad"].filter(platform => app.supportedDevices?.some(device => device.startsWith(platform)))
-  }));
-}
-
 async function loadCatalog() {
-  const appleStore = getAppleApps().catch(() => []);
-  let records;
+  let apps;
   try {
-    records = await getApps(source);
-    status.hidden = true;
+    const catalog = await loadAppCatalog();
+    apps = catalog.apps;
+    if (catalog.saved) {
+      status.textContent = english ? "Showing the saved catalog. The current list is unavailable."
+        : "Gespeicherter Katalog. Die aktuelle Liste ist gerade nicht erreichbar.";
+    } else {
+      status.hidden = true;
+    }
   } catch {
-    try {
-      records = await getApps("/app-katalog.json");
-      status.textContent = (english ? "Showing the saved catalog. The current list is unavailable." : "Gespeicherter Katalog. Die aktuelle Liste ist gerade nicht erreichbar.");
-    } catch {
-      status.textContent = (english ? "The app catalog could not be loaded." : "Der App-Katalog konnte gerade nicht geladen werden.");
-      document.dispatchEvent(new Event("mo-app-catalog-rendered"));
-      return;
-    }
+    status.textContent = english ? "The app catalog could not be loaded."
+      : "Der App-Katalog konnte gerade nicht geladen werden.";
+    document.dispatchEvent(new Event("mo-app-catalog-rendered"));
+    return;
   }
-
-  const byID = new Map(records.filter(record => record?.id != null).map(record => [String(record.id), record]));
-  for (const app of await appleStore) {
-    const existing = byID.get(app.id);
-    byID.set(app.id, existing ? { ...existing, iconURL: app.iconURL || existing.iconURL } : app);
-  }
-  const apps = [];
-  for (const record of byID.values()) {
-    if (typeof record?.name !== "string" || !Array.isArray(record.platforms)) continue;
-    let url;
-    try { url = new URL(record.storeURL); } catch { continue; }
-    if (!url || url.protocol !== "https:" || !["apps.apple.com", "play.google.com"].includes(url.hostname)) continue;
-    let icon;
-    try {
-      const candidate = new URL(record.iconURL);
-      const host = candidate.hostname;
-      if (candidate.protocol === "https:" && (host.endsWith(".mzstatic.com") || host === "play-lh.googleusercontent.com")) icon = candidate;
-    } catch {
-      // The catalog can list apps without artwork.
-    }
-    apps.push({ name: record.name, url, icon, platforms: record.platforms.map(platform => String(platform).toLowerCase()) });
-  }
+  for (const app of apps) app.platforms = app.platforms.map(platform => String(platform).toLowerCase());
   apps.sort((a, b) => a.name.localeCompare(b.name, "de"));
   const apple = document.getElementById("apple-apps");
   for (const [title, platform] of [["Mac", "mac"], ["iPad", "ipad"], ["iPhone", "iphone"]]) {
-    renderGroup(apple, title, apps.filter(app => app.url.hostname === "apps.apple.com" && app.platforms.includes(platform)));
+    renderGroup(apple, title, platform, apps.filter(app => app.url.hostname === "apps.apple.com" && app.platforms.includes(platform)));
   }
   const android = apps.filter(app => app.url.hostname === "play.google.com");
   const androidParent = document.getElementById("android-apps");
-  renderGroup(androidParent, (english ? "Android phones" : "Android-Smartphones"), android.filter(app => app.platforms.includes("android") || app.platforms.includes("android phone")));
-  renderGroup(androidParent, (english ? "Android tablets" : "Android-Tablets"), android.filter(app => app.platforms.includes("android tablet")));
+  renderGroup(androidParent, (english ? "Android phones" : "Android-Smartphones"), "android-phone", android.filter(app => app.platforms.includes("android") || app.platforms.includes("android phone")));
+  renderGroup(androidParent, (english ? "Android tablets" : "Android-Tablets"), "android-tablet", android.filter(app => app.platforms.includes("android tablet")));
+  programs.disabled = programs.options.length === 1;
+  for (const option of systems.options) {
+    if (option.value) option.disabled = !document.getElementById(option.value);
+  }
+  const initialGroup = [...systems.options].find(option => option.value && "#" + option.value === location.hash);
+  if (initialGroup && !initialGroup.disabled) {
+    systems.value = initialGroup.value;
+    showSystem(document.getElementById(initialGroup.value));
+  }
   document.dispatchEvent(new Event("mo-app-catalog-rendered"));
 }
 

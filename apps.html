@@ -102,7 +102,7 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
 .platform, .platform li a, .windows-family { scroll-margin-block-start:1rem; }
 .platform li a:target { outline:2px solid currentColor; outline-offset:2px; }
 </style>
-<script src="/apps.js?icons=4" defer></script>
+<script type="module" src="/apps.js?v=program-selection"></script>
 <script src="/site-footer.js?v=last-edited" defer></script>
 </head>
 <body>
@@ -115,7 +115,7 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
 <main>
 <h1>Alle Apps</h1>
 <div class="catalog-jump">
-  <label>Programme<select id="jump-program" disabled><option value="">Programm auswählen</option></select></label>
+  <label>Programme<select id="jump-program" disabled><option value="">App-Profil öffnen</option></select></label>
   <label>Systeme<select id="jump-system">
     <option value="">System auswählen</option>
     <option value="system-mac" disabled>Mac</option><option value="system-ipad" disabled>iPad</option><option value="system-iphone" disabled>iPhone</option>
@@ -169,42 +169,5 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
   <a class="site-feedback" aria-label="Feedback per E-Mail" href="mailto:moapps-support@proton.me?subject=Feedback%20zur%20MO-Apps-Website%20%C2%B7%20Alle%20Apps%20%C2%B7%20MO%20Apps">Feedback</a>
   </div>
 </footer>
-<script>
-(() => {
-  const programs = document.querySelector("#jump-program");
-  const systems = document.querySelector("#jump-system");
-  const platforms = ["mac", "ipad", "iphone", "android-phone", "android-tablet"];
-  const jump = event => {
-    const target = document.getElementById(event.currentTarget.value);
-    if (!target) return;
-    history.replaceState(null, "", "#" + target.id);
-    target.focus({preventScroll:true});
-    target.scrollIntoView({block:"start"});
-  };
-  programs.addEventListener("change", jump);
-  systems.addEventListener("change", jump);
-  document.addEventListener("mo-app-catalog-rendered", () => {
-    document.querySelectorAll("#apple-apps .platform, #android-apps .platform").forEach((group, index) => {
-      const platform = platforms[index];
-      if (!platform) return;
-      group.id = "system-" + platform;
-      group.tabIndex = -1;
-      const appLinks = group.querySelectorAll("li a");
-      if (!appLinks.length) return;
-      const options = document.createElement("optgroup");
-      options.label = group.querySelector("h3").textContent;
-      appLinks.forEach((link, index) => {
-        link.id = group.id + "-app-" + (index + 1);
-        options.append(new Option(link.textContent.trim(), link.id));
-      });
-      programs.append(options);
-    });
-    programs.disabled = programs.options.length === 1;
-    systems.querySelectorAll("option[value]").forEach(option => {
-      if (option.value) option.disabled = !document.getElementById(option.value);
-    });
-  }, {once:true});
-})();
-</script>
 </body>
 </html>
