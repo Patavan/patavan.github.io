@@ -143,7 +143,7 @@
       if (!response.ok) throw new Error("App catalog unavailable");
       return response.json();
     };
-    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=showcases")]);
+    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=versions-without-dates")]);
     const app = catalog.apps.find(record => record.id === id);
     const profile = Object.hasOwn(data.apps, id) ? data.apps[id] : null;
     if (!app || !profile) {
@@ -203,13 +203,11 @@
       [t("Projektseriennummer", "Project serial number"), profile.projectSerial || unknown,
         profile.projectSerial ? "confirmed" : "pending"],
       [t("iOS-Mindestversion laut Apple", "Minimum iOS version listed by Apple"), profile.minimumOS, null, "metric"],
-      [t("Erstveröffentlichung", "First release"), formatDate(profile.release), null, "metric"],
       [t("Aktuelle Store-Version", "Current store version"), profile.version, null, "metric"],
       ...(profile.projectBuild?.version === profile.version ? [[
         t("AppForge-Build für iPhone und iPad", "AppForge build for iPhone and iPad"),
         profile.projectBuild.number, null, "metric",
       ]] : []),
-      [t("Build-Datum", "Build date"), profile.buildDate ? formatDate(profile.buildDate) : unknown, profile.buildDate ? "confirmed" : "pending", "metric"],
       [t("Bestätigte App-Store-Länder", "Verified App Store markets"), listFormat.format(profile.markets.map(code => countries.of(code)))],
     ]));
     const store = element("div", "", "app-profile-store-links");
@@ -252,24 +250,12 @@
       [t("Live-Auslieferung", "Live ad delivery"), delivery[liveState], liveState],
     ]));
 
-    const history = section(t("Erstveröffentlichung und App-Versionen", "First release and app versions"), "history");
-    history.append(element("p", t(
-      "Die folgenden Daten stammen aus dem öffentlichen Apple App Store. Ein Upload zu App Store Connect kann früher erfolgt sein.",
-      "These dates come from the public Apple App Store. The upload to App Store Connect may have happened earlier."
-    )));
-    history.append(fields([
-      [t("Erstmals im App Store veröffentlicht", "First published in the App Store"), formatDate(profile.release), "confirmed", "metric"],
-      [t("Upload-Datum zu App Store Connect", "Upload date to App Store Connect"),
-        profile.uploadDate ? formatDate(profile.uploadDate) : unknown, profile.uploadDate ? "confirmed" : "pending", "metric"],
-    ]));
-
-    const listHeading = element("h3", t("Versionen im Apple App Store", "Versions in the Apple App Store"));
-    history.append(listHeading);
+    const history = section(t("Versionen im Apple App Store", "Versions in the Apple App Store"), "history");
     const timeline = element("ul", "", "app-profile-history");
     for (const release of profile.releases) {
       const entry = element("li");
       const header = element("div", "", "app-profile-release-heading");
-      header.append(element("strong", "Version " + release.version), dated(release.date));
+      header.append(element("strong", "Version " + release.version));
       if (release.version === profile.version) header.append(element("span", t("Aktuell", "Current"), "app-profile-release-current"));
       entry.append(header);
       if (release.note) entry.append(element("p", release.note[language]));

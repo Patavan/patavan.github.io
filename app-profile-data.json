@@ -8,7 +8,6 @@
         "en": "A guided check for school activities and rules, with examples and a graduation activity check to consider consent, fairness and consequences."
       },
       "developer": "Michael Orend",
-      "release": "2026-11-25",
       "version": "1.0.0",
       "minimumOS": "17.0",
       "downloadPrice": 0.0,
@@ -64,8 +63,7 @@
       ],
       "releases": [
         {
-          "version": "1.0.0",
-          "date": "2026-11-25"
+          "version": "1.0.0"
         }
       ]
     },
@@ -75,7 +73,6 @@
         "en": "Tracks sick leave, counts missed working days and compares scenarios to help prepare for a workplace reintegration meeting."
       },
       "developer": "Michael Orend",
-      "release": "2026-11-25",
       "version": "1.1.166",
       "minimumOS": "17.0",
       "downloadPrice": 0.0,
@@ -163,7 +160,6 @@
       "releases": [
         {
           "version": "1.1.166",
-          "date": "2026-12-03",
           "note": {
             "de": "Update-Hinweise und Versionsanzeige ergänzt. Die kostenlose Edition nutzt einen gemeinsamen Bannerplatz in der Hauptnavigation.",
             "en": "Added update notices and version information. The free edition uses a shared banner space across its main screens."
@@ -171,7 +167,6 @@
         },
         {
           "version": "1.1.165",
-          "date": "2026-12-02",
           "note": {
             "de": "Übersicht für Editionen, Käufe und Werbeeinstellungen überarbeitet.",
             "en": "Redesigned the edition, purchase and ad settings overview."
@@ -179,7 +174,6 @@
         },
         {
           "version": "1.1.163",
-          "date": "2026-12-02",
           "note": {
             "de": "Lite- und Pro-Funktionen klarer aufgeteilt. Ohne verfügbares Google-Banner kann Lite einen MO-Apps-Flyer anzeigen.",
             "en": "Clarified which features belong to Lite and Pro. Lite can display a MO Apps flyer when a Google banner is unavailable."
@@ -187,7 +181,6 @@
         },
         {
           "version": "1.1.158",
-          "date": "2026-12-01",
           "note": {
             "de": "Prognose, Arbeitszeitmodelle und Berechnungsgrundlagen erweitert.",
             "en": "Expanded forecasts, work patterns and calculation guidance."
@@ -195,7 +188,6 @@
         },
         {
           "version": "1.0.7",
-          "date": "2026-11-28",
           "note": {
             "de": "Getrennte Verläufe für Arbeits- und Kalendertage in der Prognose.",
             "en": "Added separate forecast charts for workdays and calendar days."
@@ -203,15 +195,13 @@
         },
         {
           "version": "1.0.5",
-          "date": "2026-11-25",
           "note": {
             "de": "Einführung anhand des ersten Krankheitszeitraums überarbeitet.",
             "en": "Updated onboarding using an example sick-leave period."
           }
         },
         {
-          "version": "1.0.4",
-          "date": "2026-11-25"
+          "version": "1.0.4"
         }
       ]
     },
@@ -221,7 +211,6 @@
         "en": "Formats text in your own handwriting or a sample style. Supports handwriting practice, documents, signatures and export."
       },
       "developer": "Michael Orend",
-      "release": "2026-11-24",
       "version": "2.3.54",
       "minimumOS": "18.0",
       "downloadPrice": 0.0,
@@ -288,7 +277,6 @@
       "releases": [
         {
           "version": "2.3.54",
-          "date": "2026-12-02",
           "note": {
             "de": "Apple-Kurzbefehle für Handschrift und PDF-Export.",
             "en": "Added Apple Shortcuts for handwriting and PDF export."
@@ -296,7 +284,6 @@
         },
         {
           "version": "2.3.23",
-          "date": "2026-11-27",
           "note": {
             "de": "Einführung in Handschrift und PDF-Export überarbeitet.",
             "en": "Reworked the handwriting and PDF export tutorial."
@@ -304,15 +291,13 @@
         },
         {
           "version": "2.3.22",
-          "date": "2026-11-25",
           "note": {
             "de": "Banner in der Dokumentübersicht und Wiederherstellung des Werbefrei-Kaufs dokumentiert.",
             "en": "Documented the banner in the document overview and restoration of the ad-free purchase."
           }
         },
         {
-          "version": "2.3.21",
-          "date": "2026-11-24"
+          "version": "2.3.21"
         }
       ]
     },
@@ -322,7 +307,6 @@
         "en": "Plan goals, routines and next steps, with reminders, private notes and prompts for reflection."
       },
       "developer": "Michael Orend",
-      "release": "2026-11-24",
       "version": "1.0.9",
       "minimumOS": "16.0",
       "downloadPrice": 0.0,
@@ -388,15 +372,13 @@
       "releases": [
         {
           "version": "1.0.9",
-          "date": "2026-12-02",
           "note": {
             "de": "Lite-Edition, Einmalkauf und Spruchrangliste.",
             "en": "Added a Lite edition, a one-time purchase and quote rankings."
           }
         },
         {
-          "version": "1.0.6",
-          "date": "2026-11-24"
+          "version": "1.0.6"
         }
       ]
     },
@@ -406,7 +388,6 @@
         "en": "Manages supplies, storage locations and shopping, with stock levels, expiry dates and household tasks."
       },
       "developer": "Michael Orend",
-      "release": "2026-11-13",
       "version": "1.2.10",
       "minimumOS": "17.0",
       "downloadPrice": 0.0,
@@ -464,15 +445,13 @@
       "releases": [
         {
           "version": "1.2.10",
-          "date": "2026-11-24",
           "note": {
             "de": "Kauf- und Abo-Hilfe in der App ergänzt.",
             "en": "Added in-app purchase and subscription help."
           }
         },
         {
-          "version": "1.2.9",
-          "date": "2026-11-13"
+          "version": "1.2.9"
         }
       ]
     },
@@ -482,7 +461,6 @@
         "en": "Records symptoms locally in an organized format, for example to prepare for a medical appointment."
       },
       "developer": "Michael Orend",
-      "release": "2026-01-19",
       "version": "3.0.3",
       "minimumOS": "17",
       "downloadPrice": 0.0,
@@ -545,15 +523,13 @@
       "releases": [
         {
           "version": "3.0.3",
-          "date": "2026-11-25",
           "note": {
             "de": "Zentrale Support- und Datenschutzseiten verlinkt. Optionales Werbebanner unter „Info“ dokumentiert.",
             "en": "Linked central support and privacy pages and documented an optional ad banner under Info."
           }
         },
         {
-          "version": "3.0.0",
-          "date": "2026-01-19"
+          "version": "3.0.0"
         }
       ]
     },
@@ -563,7 +539,6 @@
         "en": "Reads up to three RSS feeds, saves headlines and opens articles at the publisher."
       },
       "developer": "Michael Orend",
-      "release": "2026-01-12",
       "version": "2.1.2",
       "minimumOS": "17.6",
       "downloadPrice": 0.0,
@@ -626,15 +601,13 @@
       "releases": [
         {
           "version": "2.1.2",
-          "date": "2026-11-25",
           "note": {
             "de": "Support und Datenschutz aktualisiert. Gekennzeichnete Anzeige am Ende der Schlagzeilenliste dokumentiert.",
             "en": "Updated support and privacy links and documented a labeled ad below the headline list."
           }
         },
         {
-          "version": "2.1.1",
-          "date": "2026-01-12"
+          "version": "2.1.1"
         }
       ]
     },
@@ -644,7 +617,6 @@
         "en": "A reaction and focus game with timed modes, static or moving targets and separate high scores."
       },
       "developer": "Michael Orend",
-      "release": "2026-01-09",
       "version": "2.6",
       "minimumOS": "16.0",
       "downloadPrice": 0.0,
@@ -707,15 +679,13 @@
       "releases": [
         {
           "version": "2.6",
-          "date": "2026-11-24",
           "note": {
             "de": "Support und Datenschutz aktualisiert. Ergebnisbanner nach ausgewählten Runden dokumentiert.",
             "en": "Updated support and privacy links and documented an ad banner on selected round result screens."
           }
         },
         {
-          "version": "2.3",
-          "date": "2026-01-09"
+          "version": "2.3"
         }
       ]
     },
@@ -725,7 +695,6 @@
         "en": "A two-player reaction game on one device. The first player to tap after the signal wins the round."
       },
       "developer": "Michael Orend",
-      "release": "2026-01-02",
       "version": "2.2",
       "minimumOS": "16.6",
       "downloadPrice": 0.0,
@@ -789,15 +758,13 @@
       "releases": [
         {
           "version": "2.2",
-          "date": "2026-11-24",
           "note": {
             "de": "Vollbildanzeigen zwischen Runden und Optionen für den Werbedatenschutz ergänzt.",
             "en": "Added full-screen ads between rounds and advertising privacy options."
           }
         },
         {
-          "version": "2.1",
-          "date": "2026-01-02"
+          "version": "2.1"
         }
       ]
     },
@@ -807,7 +774,6 @@
         "en": "An RSS reader with a configurable live ticker. Save articles or read them on the original publisher’s site."
       },
       "developer": "Michael Orend",
-      "release": "2025-12-23",
       "version": "2.3",
       "minimumOS": "17.0",
       "downloadPrice": 0.0,
@@ -887,7 +853,6 @@
       "releases": [
         {
           "version": "2.3",
-          "date": "2026-12-03",
           "note": {
             "de": "RSS-Liveticker und überarbeitete Einstellungen.",
             "en": "Added an RSS live ticker and revised settings."
@@ -895,7 +860,6 @@
         },
         {
           "version": "2.2",
-          "date": "2026-01-02",
           "note": {
             "de": "Abonnement und Hinweise vor der Nutzung dokumentiert.",
             "en": "Documented subscription terms and pre-use notices."
@@ -903,7 +867,6 @@
         },
         {
           "version": "1.3.5",
-          "date": "2026-01-01",
           "note": {
             "de": "Pro-Zugang für RSS-Quellen und Verbesserungen bei der Feed-Verarbeitung.",
             "en": "Pro access for RSS feeds and feed handling improvements."
@@ -911,15 +874,13 @@
         },
         {
           "version": "1.3",
-          "date": "2025-12-30",
           "note": {
             "de": "Pro-Zugang und Verbesserungen für RSS-Feeds dokumentiert.",
             "en": "Documented Pro access and RSS feed improvements."
           }
         },
         {
-          "version": "1.2",
-          "date": "2025-12-21"
+          "version": "1.2"
         }
       ]
     }
