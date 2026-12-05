@@ -561,6 +561,13 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 #app-datenquellen li:nth-child(even) {
   --tint: light-dark(#e4edfa, #303f60);
 }
+.link-group li a.licence-tile {
+  background: linear-gradient(135deg, light-dark(#eee3ff, #3c2d52), light-dark(#dff4ef, #233e42));
+  border-color: light-dark(#a992c5, #9d7cba);
+}
+.licence-tile > span { display: block; font-size: .85rem; font-weight: 500; }
+.licence-tile > .licence-tile-cta { margin-top: .35rem; font-weight: 650; }
+.link-group li a.licence-tile::before { color: light-dark(#744ca1, #d8b8ff); }
 </style>
 <link rel="stylesheet" href="/home-tile-icons.css?v=2">
 <script src="/publikationskanaele.js?v=channels-abc" defer></script>
@@ -685,6 +692,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="/markenrechte.en.html">Trademark notices</a></li>
     <li><a href="/nutzungsbedingungen.en.html">Terms of Use</a></li>
     <li><a href="/video-im-fahrzeug.en.html">In-car video – Safety and privacy</a></li>
+    <li><a class="licence-tile" href="/lizenzen-freigaben.en.html"><strong>Licences &amp; permissions</strong><span>Programme images, channel logos and descriptions for TellyBeam and TellyFolio</span><span class="licence-tile-cta">View permissions →</span></a></li>
   </ul>
   </section>
   <section class="link-group group-reviews" id="bewertungen" tabindex="-1">
