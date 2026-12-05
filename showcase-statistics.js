@@ -10,6 +10,27 @@
   const alphabet = new Intl.Collator(locale);
   const message = panel?.querySelector("[role=status]");
 
+  const dates = new Intl.DateTimeFormat(locale, {dateStyle: "medium", timeZone: "UTC"});
+  const statusLabels = {
+    submitted: english ? "Submitted" : "Eingereicht",
+    accepted: english ? "Accepted" : "Angenommen",
+    published: english ? "Published" : "Veröffentlicht",
+    declined: english ? "Declined" : "Abgelehnt",
+  };
+
+  function element(tag, value) {
+    const node = document.createElement(tag);
+    if (value) node.textContent = value;
+    return node;
+  }
+
+  function dateCell(date) {
+    if (!date) return element("span", "–");
+    const time = element("time", dates.format(new Date(date + "T00:00:00Z")));
+    time.dateTime = date;
+    return time;
+  }
+
   async function load(url) {
     const response = await fetch(url, {cache: "no-cache"});
     if (!response.ok) throw new Error("Showcase statistics unavailable");
@@ -21,17 +42,20 @@
       load("/publikationskanaele.json"),
       load("/app-profile-data.json"),
     ]);
-    const results = new Map(channels.map(channel => [channel.id, {...channel, published: 0, pending: 0}]));
-    for (const app of Object.values(profileData.showcases ?? {})) {
+    const results = new Map(channels.map(channel => [channel.id, {...channel, published: 0, pending: 0, apps: []}]));
+    for (const [id, app] of Object.entries(profileData.showcases ?? {})) {
       for (const [channel, events] of Object.entries(app)) {
         const result = results.get(channel);
-        if (!result || events.length === 0) continue;
-        if (events.some(event => event.status === "published")) {
-          result.published++;
-        } else {
-          const latest = events.reduce((current, event) => event.date >= current.date ? event : current);
-          if (latest.status === "submitted" || latest.status === "accepted") result.pending++;
-        }
+        if (!result) continue;
+        const history = events.filter(event => Object.hasOwn(statusLabels, event.status))
+          .sort((a, b) => a.date.localeCompare(b.date));
+        if (!history.length) continue;
+        const latest = history.at(-1);
+        const publication = history.findLast(event => event.status === "published");
+        const submission = history.findLast(event => event.status === "submitted");
+        result.apps.push({id, latest, submission, publication});
+        if (publication) result.published++;
+        else if (latest.status === "submitted" || latest.status === "accepted") result.pending++;
       }
     }
 
@@ -46,24 +70,90 @@
     panel.querySelector("[data-showcase-pending]").textContent = format.format(total("pending"));
     message.hidden = published > 0;
     message.textContent = english ? "No publications have been confirmed yet." : "Bisher ist keine Veröffentlichung bestätigt.";
+    const catalog = await load("/app-katalog.json").catch(() => ({apps: []}));
+    const names = new Map(Object.entries(profileData.showcaseAppNames ?? {}));
+    for (const app of catalog.apps) names.set(app.id, app.name.replaceAll("_", " "));
+    const duplicateNames = new Set([...names.values()].filter((name, index, all) => all.indexOf(name) !== index));
+    const {appProfileURL} = await import("./app-catalog.js");
     const body = panel.querySelector("tbody");
     for (const row of rows) {
       const item = body.insertRow();
       const heading = document.createElement("th");
       heading.scope = "row";
-      const link = document.createElement("a");
-      link.href = row.url;
-      link.textContent = row.name;
-      heading.append(link);
+      const toggle = element("button", row.name);
+      toggle.type = "button";
+      toggle.className = "showcase-website-toggle";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", "showcase-details-" + row.id);
+      heading.append(toggle);
       item.append(heading);
       item.insertCell().textContent = format.format(row.published);
       item.insertCell().textContent = format.format(row.pending);
+
+      const detailRow = body.insertRow();
+      detailRow.id = "showcase-details-" + row.id;
+      detailRow.className = "showcase-details";
+      detailRow.hidden = true;
+      const cell = detailRow.insertCell();
+      cell.colSpan = 3;
+      toggle.addEventListener("click", () => {
+        detailRow.hidden = !detailRow.hidden;
+        toggle.setAttribute("aria-expanded", String(!detailRow.hidden));
+      });
+
+      const external = element("a", english ? "Website and contact ↗" : "Website und Kontakt ↗");
+      external.href = row.url;
+      cell.append(external);
+      if (!row.apps.length) {
+        cell.append(element("p", english ? "No submissions or publications recorded." : "Noch keine Einreichungen oder Veröffentlichungen erfasst."));
+        continue;
+      }
+
+      const details = element("table");
+      details.className = "showcase-apps-table";
+      details.setAttribute("aria-label", row.name);
+      const header = details.createTHead().insertRow();
+      for (const label of english ? ["App", "Submitted", "Status", "Published"]
+        : ["App", "Eingereicht", "Status", "Veröffentlicht"]) {
+        const th = element("th", label);
+        th.scope = "col";
+        header.append(th);
+      }
+      const list = details.createTBody();
+      row.apps.sort((a, b) => Number(Boolean(b.publication)) - Number(Boolean(a.publication)) ||
+        alphabet.compare(names.get(a.id) ?? a.id, names.get(b.id) ?? b.id));
+      for (const app of row.apps) {
+        const record = list.insertRow();
+        const name = names.get(app.id) ?? "App " + app.id;
+        const appLink = element("a", duplicateNames.has(name) ? name + " · " + app.id : name);
+        appLink.href = appProfileURL(app.id, english, "statistik");
+        const title = element("th");
+        title.scope = "row";
+        title.append(appLink);
+        record.append(title);
+        record.insertCell().append(dateCell(app.submission?.date));
+        const status = element("span", statusLabels[app.latest.status]);
+        status.className = "showcase-app-status";
+        status.dataset.state = app.latest.status;
+        record.insertCell().append(status);
+        const publication = dateCell(app.publication?.date);
+        const publicationCell = record.insertCell();
+        if (app.publication?.url?.startsWith("https://")) {
+          const article = element("a");
+          article.href = app.publication.url;
+          article.append(publication);
+          publicationCell.append(article);
+        } else {
+          publicationCell.append(publication);
+        }
+      }
+      cell.append(details);
     }
 
     if (published) {
       const chart = panel.querySelector("[data-showcase-chart]");
       renderStatisticsCharts(chart, rows.filter(row => row.published).map(row => ({
-        label: row.name, count: row.published, href: row.url,
+        label: row.name, count: row.published,
       })), english ? "Share of published showcases" : "Anteil an den veröffentlichten App-Vorstellungen");
     }
   } catch {
