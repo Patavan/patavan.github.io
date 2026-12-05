@@ -1,27 +1,42 @@
 [
   {
-    "name": "Apple App Store",
+    "name": "Product Hunt",
     "description": {
-      "de": "App-Veröffentlichungen und Updates von Michael Orend",
-      "en": "App releases and updates by Michael Orend"
+      "de": "Eine fertige App mit Produktseite, Screenshots und Store-Link vorstellen.",
+      "en": "Present a finished app with a product page, screenshots, and a store link."
     },
-    "url": "https://apps.apple.com/de/developer/michael-orend/id1862457810"
+    "url": "https://help.producthunt.com/en/articles/479557-how-to-post-a-product"
   },
   {
-    "name": "MO Apps Newsfeed",
+    "name": "AlternativeTo",
     "description": {
-      "de": "Neuigkeiten, Veröffentlichungen und Änderungen",
-      "en": "News, releases and changes"
+      "de": "Eine App ins Softwareverzeichnis aufnehmen lassen und als Alternative zu anderen Apps vorschlagen.",
+      "en": "Suggest an app for the software directory and list it as an alternative to other apps."
     },
-    "url": "/newsfeed.html",
-    "urlEn": "/newsfeed.en.html"
+    "url": "https://alternativeto.net/faq/"
   },
   {
-    "name": "GitHub",
+    "name": "MacUpdate",
     "description": {
-      "de": "Öffentliches Projekt der MO-Apps-Website",
-      "en": "Public project for the MO Apps website"
+      "de": "Eine Mac-App für einen Verzeichniseintrag zur Prüfung vorschlagen.",
+      "en": "Submit a Mac app for review and possible inclusion in the software directory."
     },
-    "url": "https://github.com/Patavan/patavan.github.io"
+    "url": "https://www.macupdate.com/help"
+  },
+  {
+    "name": "iphone-ticker / ifun",
+    "description": {
+      "de": "Der Redaktion eine neue App mit Store-Link und Screenshots vorstellen.",
+      "en": "Send the editors a tip about a new app with a store link and screenshots."
+    },
+    "url": "https://www.iphone-ticker.de/kontakt/"
+  },
+  {
+    "name": "Mac & i",
+    "description": {
+      "de": "Apple-Magazin für eine mögliche redaktionelle Vorstellung.",
+      "en": "Apple magazine for possible editorial coverage."
+    },
+    "url": "https://www.heise.de/mac-and-i/"
   }
 ]

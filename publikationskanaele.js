@@ -1,9 +1,9 @@
 "use strict";
 
 (async () => {
-  const count = document.querySelector("[data-publishing-count]");
   const list = document.querySelector("[data-publishing-list]");
-  if (!count && !list) return;
+  if (!list) return;
+  const tiles = list.hasAttribute("data-publishing-tiles");
   const status = document.querySelector("[data-publishing-status]");
   const language = document.documentElement.lang;
   const english = language.startsWith("en");
@@ -12,8 +12,6 @@
     const response = await fetch("/publikationskanaele.json", {cache: "no-cache"});
     if (!response.ok) throw new Error("Publishing channels unavailable");
     const channels = await response.json();
-    if (count) count.textContent = new Intl.NumberFormat(language).format(channels.length);
-    if (!list) return;
 
     const fragment = document.createDocumentFragment();
     for (const channel of channels) {
@@ -27,6 +25,12 @@
       const locale = new URLSearchParams(location.search).get("lang");
       if (locale && url.origin === location.origin) url.searchParams.set("lang", locale);
       link.href = url.href;
+      if (tiles) {
+        link.textContent = channel.name;
+        row.append(link);
+        fragment.append(row);
+        continue;
+      }
       name.textContent = channel.name;
       description.textContent = english ? channel.description.en : channel.description.de;
       arrow.setAttribute("aria-hidden", "true");
@@ -37,9 +41,9 @@
       fragment.append(row);
     }
     list.replaceChildren(fragment);
-    status.hidden = true;
+    if (status) status.hidden = true;
   } catch (error) {
-    if (status) status.textContent = english ? "Publishing channels could not be loaded." : "Die Veröffentlichungskanäle konnten nicht geladen werden.";
+    if (status) status.textContent = english ? "App showcase sites could not be loaded." : "Die Websites zur App-Vorstellung konnten nicht geladen werden.";
     console.error(error);
   }
 })();

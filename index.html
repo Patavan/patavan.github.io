@@ -556,7 +556,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 </style>
 <link rel="stylesheet" href="/home-tile-icons.css?v=2">
-<script src="/publikationskanaele.js" defer></script>
+<script src="/publikationskanaele.js?v=app-showcase" defer></script>
 <script src="/tile-counts.js?v=statistics-timestamps" defer></script>
 <script src="/site-footer.js?v=search-top20" defer></script>
 </head>
@@ -591,7 +591,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <a href="#haltung">Unsere Haltung</a>
       <a href="#musikpartner">Musikpartner</a>
       <a href="#werbepartner">Werbepartner</a>
-      <a href="#publikationskanaele">Veröffentlichungskanäle</a>
+      <a href="#publikationskanaele">Apps vorstellen</a>
       <a href="#medien">Medien</a>
       <a href="#quellen">Quellen</a>
       <a href="#karten">Karten &amp; Geografie</a>
@@ -710,10 +710,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   </ul>
   </section>
   <section class="link-group group-publishing-channels" id="publikationskanaele" tabindex="-1">
-    <h2>Veröffentlichungskanäle</h2>
-    <ul>
-      <li><a class="has-tile-count" href="/publikationskanaele.html">Wo wir veröffentlichen<span class="tile-count" data-publishing-count>–</span></a></li>
-    </ul>
+    <h2>Apps vorstellen</h2>
+    <ul data-publishing-list data-publishing-tiles></ul>
   </section>
   <section class="link-group group-gallery" id="medien" tabindex="-1">
   <h2>Medien</h2>
