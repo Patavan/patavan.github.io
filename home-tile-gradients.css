@@ -1,0 +1,24 @@
+.link-group {
+  --tile-companion: light-dark(#deeff4, #283c50);
+}
+
+:is(.group-introduction, .group-community, .group-knowledge, .group-ideas, .group-gallery, .group-legal) {
+  --tile-companion: light-dark(#e1eaff, #293e59);
+}
+
+:is(.group-help, .group-ads, .group-websites, .group-publishing, .group-publishing-channels, .group-values) {
+  --tile-companion: light-dark(#f5dfe8, #493044);
+}
+
+:is(.group-store, .group-music, .group-news, .group-sources, .group-statistics, .group-paragliding) {
+  --tile-companion: light-dark(#e7efc9, #3c462b);
+}
+
+:is(.group-app-sources, .group-reviews, .group-links, .group-maps, .group-webcams, .group-media-directory,
+    .group-social, .group-development) {
+  --tile-companion: light-dark(#e4def8, #3c3155);
+}
+
+.link-group li a:not(.licence-tile) {
+  background: linear-gradient(135deg, var(--tint), var(--tile-companion));
+}

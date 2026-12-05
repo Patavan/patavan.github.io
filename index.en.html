@@ -38,7 +38,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   border-inline-start: .3rem solid var(--accent);
   background: color-mix(in srgb, var(--tint) 48%, transparent);
 }
-.link-group li a { background: var(--tint); }
 .link-group li a:hover { border-color: var(--accent); }
 .has-tile-count { position: relative; }
 .tile-count, .tile-edited {
@@ -340,7 +339,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 #quellen { background: linear-gradient(120deg, light-dark(#c6e7d0, #173b2b), light-dark(#ecf4c7, #3c4921)); }
 #karten { background: linear-gradient(120deg, light-dark(#c6dbfb, #202f58), light-dark(#e4ecfc, #344872)); }
-#karten li a { background: light-dark(#d1e0ff, #354f82); }
+#karten li a { --tint: light-dark(#d1e0ff, #354f82); }
  .link-group {
   background: linear-gradient(120deg,
     color-mix(in srgb, var(--tint) 78%, var(--accent) 22%),
@@ -572,6 +571,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .link-group li a.licence-tile::before { color: light-dark(#744ca1, #d8b8ff); }
 </style>
 <link rel="stylesheet" href="/home-tile-icons.css?v=2">
+<link rel="stylesheet" href="/home-tile-gradients.css">
 <script src="/publikationskanaele.js?v=channels-abc" defer></script>
 <script src="/tile-counts.js?v=statistics-timestamps" defer></script>
 <script src="/site-footer.js?v=search-top20" defer></script>
