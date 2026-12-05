@@ -1,0 +1,104 @@
+name: DWD-Wetterstationen abgleichen
+on:
+  schedule:
+    - cron: '43 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: weather-stations
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Datenzweig vorbereiten
+        run: |
+          cp wetter-stationen.json "$RUNNER_TEMP/wetter-stationen.json"
+          if git ls-remote --exit-code origin refs/heads/weather-stations >/dev/null; then
+            git fetch --depth=1 origin weather-stations
+            git switch -c weather-stations FETCH_HEAD
+          else
+            git switch --orphan weather-stations
+          fi
+      - name: DWD-Katalog prüfen
+        run: |
+          python3 - "$RUNNER_TEMP/wetter-stationen.json" dwd-stationen.json <<'PYTHON'
+          """Publish the names and regions of DWD stations with recent hourly data."""
+          import json
+          import re
+          import sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from urllib.parse import urlencode
+          from urllib.request import urlopen
+
+
+          SOURCE = (
+              "https://opendata.dwd.de/climate_environment/CDC/observations_germany/"
+              "climate/hourly/air_temperature/recent/"
+          )
+          REGION = re.compile(r"(.+?)\s{2,}(.+?)\s{2,}Frei\s*$")
+
+
+          def download(url):
+              with urlopen(url, timeout=30) as response:
+                  return response.read().decode("latin-1")
+
+
+          def build_snapshot(directory, metadata, previous_count):
+              ids = set(re.findall(r'href="stundenwerte_TU_(\d{5})_akt\.zip"', directory))
+              if len(ids) < max(100, previous_count * 0.9):
+                  raise ValueError(f"Unerwartet kurzes DWD-Verzeichnis: {len(ids)} Stationen")
+              by_id = {}
+              observation_dates = set()
+              for line in metadata.splitlines()[2:]:
+                  columns = line.split(maxsplit=6)
+                  if len(columns) != 7 or columns[0] not in ids:
+                      continue
+                  station_id, _, last_date, _, _, _, location = columns
+                  match = REGION.fullmatch(location)
+                  if not match or station_id in by_id:
+                      raise ValueError(f"Ungültige DWD-Metadaten für Station {station_id}")
+                  name, region = match.groups()
+                  observation_dates.add(datetime.strptime(last_date, "%Y%m%d").date())
+                  by_id[station_id] = {
+                      "id": station_id,
+                      "name": name,
+                      "region": region,
+                      "country": "DE",
+                      "url": "https://www.openstreetmap.org/search?" + urlencode({"query": f"{name} {region}"}),
+                  }
+              if by_id.keys() != ids:
+                  raise ValueError("DWD-Metadaten fehlen für Stationen im Datenverzeichnis")
+              return {
+                  "date": max(observation_dates).isoformat(),
+                  "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                  "stations": [by_id[station_id] for station_id in sorted(by_id)],
+              }
+
+
+          if __name__ == "__main__":
+              baseline_path, destination = map(Path, sys.argv[1:])
+              baseline = json.loads(baseline_path.read_text())["dwd"]
+              if destination.exists():
+                  baseline = json.loads(destination.read_text())
+              current = build_snapshot(
+                  download(SOURCE),
+                  download(SOURCE + "TU_Stundenwerte_Beschreibung_Stationen.txt"),
+                  len(baseline["stations"]),
+              )
+              if current["date"] < baseline["date"]:
+                  raise ValueError("DWD-Datenstand ist älter als der letzte erfolgreiche Import")
+              destination.write_text(json.dumps(current, ensure_ascii=False, indent=2) + "\n")
+              print(f'DWD: {len(current["stations"])} Stationen, Datenstand {current["date"]}')
+          PYTHON
+      - name: Geprüften Katalog veröffentlichen
+        run: |
+          git add dwd-stationen.json
+          git config user.name "MO Apps Weather Catalog"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "DWD-Stationskatalog aktualisieren"
+          git push origin HEAD:weather-stations
