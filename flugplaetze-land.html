@@ -19,7 +19,7 @@ body { font:1rem/1.6 system-ui, -apple-system, sans-serif; }
 #flight-places summary { cursor:pointer; font-weight:700; overflow-wrap:anywhere; }
 #flight-places details p { margin-block:.45rem; }
 </style>
-<script src="/flugplaetze-land.js?v=public-place-list" defer></script>
+<script src="/flugplaetze-land.js?v=postcode-filter" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -47,6 +47,7 @@ body { font:1rem/1.6 system-ui, -apple-system, sans-serif; }
 <h2>Einzelne Plätze</h2>
 <div class="flight-search">
   <label>Nach Platz oder Fluggelände suchen <input id="flight-place-search" type="search" disabled></label>
+  <label>Postleitzahl <input id="flight-place-postcode" type="search" autocomplete="postal-code" disabled></label>
   <label>Platzart <select id="flight-place-type" disabled><option value="">Alle Platzarten</option><option value="1">Startplätze</option><option value="2">Landeplätze</option><option value="3">DHV-Typ 3</option></select></label>
   <label>Sortieren nach <select id="flight-place-sort"><option value="asc">A–Z</option><option value="desc">Z–A</option></select></label>
 </div>

@@ -44,6 +44,7 @@ async function setupFlightPlaces(country, target, english) {
   const section = document.querySelector("#flight-places");
   const sort = document.querySelector("#flight-place-sort");
   const search = document.querySelector("#flight-place-search");
+  const postcode = document.querySelector("#flight-place-postcode");
   const type = document.querySelector("#flight-place-type");
   const status = document.querySelector("#flight-place-status");
   const list = document.querySelector("#flight-place-list");
@@ -57,10 +58,14 @@ async function setupFlightPlaces(country, target, english) {
   let places = [];
   let limit = 50;
 
+  const normalizePostcode = value => value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
   function render() {
     const query = search.value.trim().toLocaleLowerCase(language);
+    const prefix = normalizePostcode(postcode.value);
     const matches = places.filter(place =>
-      (!type.value || place.type === type.value) && place.search.includes(query));
+      (!type.value || place.type === type.value) && place.search.includes(query) &&
+      (!prefix || normalizePostcode(place.postcode ?? "").startsWith(prefix)));
     if (sort.value === "desc") matches.reverse();
     status.textContent = english ? `${number.format(matches.length)} results` : `${number.format(matches.length)} Treffer`;
     list.replaceChildren();
@@ -69,7 +74,8 @@ async function setupFlightPlaces(country, target, english) {
       const summary = document.createElement("summary");
       summary.textContent = place.name + " · " + (typeLabels[place.type] ?? place.type);
       const info = document.createElement("p");
-      info.textContent = place.site;
+      const postcodeLabel = place.postcode && (english ? "Postcode " : "PLZ ") + place.postcode;
+      info.textContent = [place.site, postcodeLabel].filter(Boolean).join(" · ");
       const link = document.createElement("a");
       const url = new URL(target);
       url.searchParams.set("filter[Name]", place.site || place.name);
@@ -83,20 +89,21 @@ async function setupFlightPlaces(country, target, english) {
 
   const reset = () => { limit = 50; render(); };
   search.addEventListener("input", reset);
+  postcode.addEventListener("input", reset);
   type.addEventListener("change", reset);
   sort.addEventListener("change", reset);
   more.addEventListener("click", () => { limit += 50; render(); });
   section.hidden = false;
   status.textContent = english ? "Loading sites…" : "Plätze werden geladen…";
   try {
-    const response = await fetch("/flugplaetze-verzeichnis.json");
+    const response = await fetch("/flugplaetze-verzeichnis.json?v=postcode-filter");
     if (!response.ok) throw new Error("Flight place directory unavailable");
     const directory = await response.json();
     places = (directory[country] ?? []).map(place => ({
       ...place,
       search: [place.name, place.site].join(" ").toLocaleLowerCase(language),
     })).sort((a, b) => collator.compare(a.name, b.name));
-    search.disabled = type.disabled = false;
+    search.disabled = postcode.disabled = type.disabled = false;
     render();
   } catch (error) {
     status.textContent = english ? "The location list could not be loaded." : "Die Platzliste konnte nicht geladen werden.";
