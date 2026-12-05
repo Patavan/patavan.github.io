@@ -310,7 +310,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 .group-statistics { --accent: light-dark(#556b2f, #b5ce84); --tint: light-dark(#edf2df, #343e29); }
 .group-development { --accent: light-dark(#4e60a1, #a9b8ff); --tint: light-dark(#edf0ff, #2c3555); }
-.group-development li a::before { content: none; }
+.group-development li a:has(.development-icon)::before { content: none; }
 .group-development .development-icon { display: block; color: var(--accent); font-size: 1.35rem; line-height: 1.25; }
 .link-group li a.telly-source::before { content: none; }
 .telly-source img { display: block; width: 22px; height: 22px; margin: 0 auto .45rem; border-radius: 5px; }
@@ -746,7 +746,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   <section class="link-group group-publishing" id="veroeffentlichung" tabindex="-1">
   <h2>Publishing and documentation</h2>
   <ul>
-    <li><a href="/app-veroeffentlichung.en.html">App publishing guide</a></li>
     <li><a href="/projektinformationen.en.html">Project information (README)</a></li>
     <li><a href="/admob-verkaeufereintrag.en.html">Google AdMob seller entry</a></li>
   </ul>
@@ -804,9 +803,11 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   <section class="link-group group-development" id="app-entwicklung" tabindex="-1" aria-labelledby="entwicklung-heading">
     <h2 id="entwicklung-heading">Padawan development</h2>
     <ul>
-      <li><a href="/versionen.en.html"><span class="development-icon" aria-hidden="true">↻</span>Version</a></li>
+      <li><a href="/versionen.en.html#aktuelle-version"><span class="development-icon" aria-hidden="true">◉</span>Version</a></li>
+      <li><a href="/versionen.en.html"><span class="development-icon" aria-hidden="true">↻</span>Version history</a></li>
       <li><a href="/zukunftsplanung.en.html"><span class="development-icon" aria-hidden="true">◇</span>Roadmap</a></li>
       <li><a href="/funktionsumfang.en.html"><span class="development-icon" aria-hidden="true">✓</span>Current features</a></li>
+      <li><a href="/app-veroeffentlichung.en.html">App publishing guide</a></li>
     </ul>
   </section>
   <section class="link-group group-statistics" id="statistik" tabindex="-1" aria-labelledby="statistik-heading">
