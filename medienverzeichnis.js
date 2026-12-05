@@ -22,7 +22,7 @@ const fields = {
   type: t("Angebotsart", "Service type"), scope: t("Reichweite", "Coverage"),
   classification: t("Einordnung", "Classification"), topic: t("Rubriken", "Topics"),
 };
-const countries = {DE:t("Deutschland","Germany"), AT:t("Österreich","Austria"), CH:t("Schweiz","Switzerland"), DACH:t("DACH-Raum","DACH region"), EU:t("Europäische Union","European Union")};
+const countries = {DE:t("Deutschland","Germany"), AT:t("Österreich","Austria"), CH:t("Schweiz","Switzerland"), DACH:t("DACH-Raum","DACH region"), EU:t("Europäische Union","European Union"), INT:t("International","International")};
 const query = new URLSearchParams(location.search);
 const requested = query.get("bereich");
 const section = Object.hasOwn(areas, requested) ? requested : "";
@@ -197,11 +197,11 @@ function renderEntry(entry, title = entry.name) {
 }
 
 async function start() {
-  const response = await fetch("/medien-katalog.json?v=verified-libraries");
+  const response = await fetch("/medien-katalog.json?v=library-sources");
   if (!response.ok) throw new Error("Catalogue unavailable");
   const [catalogue, destinations, rssEntries] = await Promise.all([
     response.json(),
-    fetch("/medien-anbieterziele.json?v=verified-libraries")
+    fetch("/medien-anbieterziele.json?v=library-sources")
       .then(result => result.ok ? result.json() : {})
       .catch(() => ({})),
     section === "rss" ? fetch("/rss-verzeichnis.json?v=2").then(result => {
