@@ -29,7 +29,7 @@ async function loadFlightCountry() {
   });
   for (const element of [totals, form, providerLink]) element.hidden = false;
 
-  setupFlightPlaces(code, target, english);
+  setupFlightPlaces(code, target, english).catch(console.error);
 
   for (const link of document.querySelectorAll(".language-options a[href]")) {
     const translation = new URL(link.href);
@@ -40,9 +40,9 @@ async function loadFlightCountry() {
 
 loadFlightCountry().catch(console.error);
 
-function setupFlightPlaces(country, target, english) {
+async function setupFlightPlaces(country, target, english) {
   const section = document.querySelector("#flight-places");
-  const file = document.querySelector("#flight-file");
+  const sort = document.querySelector("#flight-place-sort");
   const search = document.querySelector("#flight-place-search");
   const type = document.querySelector("#flight-place-type");
   const status = document.querySelector("#flight-place-status");
@@ -61,6 +61,7 @@ function setupFlightPlaces(country, target, english) {
     const query = search.value.trim().toLocaleLowerCase(language);
     const matches = places.filter(place =>
       (!type.value || place.type === type.value) && place.search.includes(query));
+    if (sort.value === "desc") matches.reverse();
     status.textContent = english ? `${number.format(matches.length)} results` : `${number.format(matches.length)} Treffer`;
     list.replaceChildren();
     for (const place of matches.slice(0, limit)) {
@@ -68,7 +69,7 @@ function setupFlightPlaces(country, target, english) {
       const summary = document.createElement("summary");
       summary.textContent = place.name + " · " + (typeLabels[place.type] ?? place.type);
       const info = document.createElement("p");
-      info.textContent = [...new Set([place.site, place.town, place.region].filter(Boolean))].join(" · ");
+      info.textContent = place.site;
       const link = document.createElement("a");
       const url = new URL(target);
       url.searchParams.set("filter[Name]", place.site || place.name);
@@ -80,48 +81,25 @@ function setupFlightPlaces(country, target, english) {
     more.hidden = limit >= matches.length;
   }
 
-  file.addEventListener("change", async () => {
-    const selected = file.files[0];
-    places = [];
-    search.disabled = type.disabled = true;
-    if (!selected) {
-      render();
-      return;
-    }
-    try {
-      const xml = new DOMParser().parseFromString(await selected.text(), "application/xml");
-      if (xml.querySelector("parsererror") || xml.documentElement.localName !== "DhvXml") {
-        throw new Error("Invalid DHV XML");
-      }
-      const unique = new Map();
-      for (const location of xml.querySelectorAll("FlyingSite > Location")) {
-        const value = tag => location.querySelector(tag)?.textContent.trim() ?? "";
-        if (value("LocationCountry") !== country) continue;
-        const id = value("LocationID");
-        const placeType = value("LocationType");
-        const key = placeType + ":" + id;
-        if (!id || unique.has(key)) continue;
-        const name = value("LocationName");
-        const site = location.parentElement.querySelector("SiteName")?.textContent.trim() ?? "";
-        const town = value("Municipality");
-        const region = value("Region");
-        unique.set(key, {
-          name, site, town, region, type: placeType,
-          search: [name, site, town, region].join(" ").toLocaleLowerCase(language),
-        });
-      }
-      places = [...unique.values()].sort((a, b) => collator.compare(a.name, b.name));
-      search.disabled = type.disabled = false;
-      limit = 50;
-      render();
-    } catch (error) {
-      render();
-      status.textContent = english ? "Select a valid DHV XML export." : "Bitte eine gültige DHV-XML-Datei auswählen.";
-    }
-  });
   const reset = () => { limit = 50; render(); };
   search.addEventListener("input", reset);
   type.addEventListener("change", reset);
+  sort.addEventListener("change", reset);
   more.addEventListener("click", () => { limit += 50; render(); });
   section.hidden = false;
+  status.textContent = english ? "Loading sites…" : "Plätze werden geladen…";
+  try {
+    const response = await fetch("/flugplaetze-verzeichnis.json");
+    if (!response.ok) throw new Error("Flight place directory unavailable");
+    const directory = await response.json();
+    places = (directory[country] ?? []).map(place => ({
+      ...place,
+      search: [place.name, place.site].join(" ").toLocaleLowerCase(language),
+    })).sort((a, b) => collator.compare(a.name, b.name));
+    search.disabled = type.disabled = false;
+    render();
+  } catch (error) {
+    status.textContent = english ? "The location list could not be loaded." : "Die Platzliste konnte nicht geladen werden.";
+    console.error(error);
+  }
 }
