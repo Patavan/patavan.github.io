@@ -18,6 +18,8 @@
     const page = location.pathname === "/index.html" ? "/" : location.pathname;
     const target = new URL("view", service);
     target.searchParams.set("page", page);
+    const source = new URLSearchParams(location.search).get("quelle");
+    if (source === "apple-app" || source === "android-app") target.searchParams.set("source", source);
     await fetch(target, {method: "POST", keepalive: true}).catch(() => undefined);
     if (home) {
       const result = await fetch(new URL("home", service), {cache: "no-cache"})
@@ -41,10 +43,11 @@
   const tbody = document.querySelector("#traffic-pages");
   const views = service ? await fetch(new URL("summary", service), {cache: "no-cache"})
     .then(result => result.ok ? result.json() : null).catch(() => null) : null;
-  const countries = [...new Set((views ?? []).map(row => row.country))]
+  const countries = [...new Set((views ?? []).filter(row => row.day).map(row => row.country))]
     .sort((a, b) => titleSort.compare(countryName(a), countryName(b)));
   for (const code of countries) country.add(new Option(countryName(code), code));
-  for (const control of [from, to, country]) control.disabled = !views;
+  const hasDailyBreakdown = Boolean(views?.some(row => row.day));
+  for (const control of [from, to, country]) control.disabled = !hasDailyBreakdown;
 
   function cell(parent, tag, text) {
     const element = document.createElement(tag);
@@ -91,11 +94,12 @@
       const title = cell(tr, "td", "");
       const link = cell(title, "a", pageTitle(page));
       link.href = page.path;
-      if (rows.length) {
+      const dailyRows = rows.filter(row => row.day);
+      if (dailyRows.length) {
         const details = cell(title, "details", "");
         cell(details, "summary", english ? "By date and country" : "Nach Datum und Land");
         const list = cell(details, "ul", "");
-        for (const row of rows) {
+        for (const row of dailyRows) {
           cell(list, "li", `${row.day} · ${countryName(row.country)} · ${number.format(row.count)}`);
         }
       }
