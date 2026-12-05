@@ -45,3 +45,75 @@
   padding-inline-start: 1.4rem;
 }
 .app-profile-history time { font-weight: 700; }
+
+.app-profile-intro {
+  max-inline-size: 70ch;
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+.app-profile-section {
+  --panel-accent: light-dark(#527ba7, #8cb8e4);
+  border-inline-start: .25rem solid var(--panel-accent);
+  background: linear-gradient(125deg, var(--panel-start), var(--panel-end));
+}
+.app-profile-section[data-theme="release"] {
+  --panel-start: light-dark(#dceafb, #293e59);
+  --panel-end: light-dark(#f0f7ff, #253248);
+}
+.app-profile-section[data-theme="pricing"] {
+  --panel-accent: light-dark(#45805e, #8dd4a4);
+  --panel-start: light-dark(#dcefe1, #213e35);
+  --panel-end: light-dark(#f4f9e9, #293932);
+}
+.app-profile-section[data-theme="advertising"] {
+  --panel-accent: light-dark(#a26b3e, #efb981);
+  --panel-start: light-dark(#f7e5d6, #47362e);
+  --panel-end: light-dark(#fff5e8, #332c36);
+}
+.app-profile-section[data-theme="history"] {
+  --panel-accent: light-dark(#815aaa, #c7a6eb);
+  --panel-start: light-dark(#eadff8, #3b3151);
+  --panel-end: light-dark(#f5effa, #2c293f);
+}
+.app-profile-grid > div {
+  display: grid;
+  align-content: start;
+  gap: .3rem;
+  border: 1px solid light-dark(#cbd8e8, #52627c);
+  line-height: 1.4;
+}
+.app-profile-grid dd { margin: 0; }
+.app-profile [data-state] {
+  border-color: var(--status-border);
+  background: var(--status-bg);
+  color: var(--status-text);
+}
+.app-profile [data-state="pending"] {
+  --status-border: light-dark(#d9b866, #a48642);
+  --status-bg: light-dark(#fff3ce, #483b20);
+  --status-text: light-dark(#5d410b, #ffedb2);
+}
+.app-profile [data-state="confirmed"] {
+  --status-border: light-dark(#99bd9d, #648e6c);
+  --status-bg: light-dark(#e4f4e5, #253e31);
+  --status-text: light-dark(#245337, #c5f3d0);
+}
+.app-profile :is([data-state="excluded"], [data-state="failed"]) {
+  --status-border: light-dark(#d5a4b9, #a16d84);
+  --status-bg: light-dark(#fae7ee, #462b39);
+  --status-text: light-dark(#71314d, #ffd1e1);
+}
+.app-profile .app-profile-status-chip {
+  justify-self: start;
+  margin-block-start: .3rem;
+  padding: .2rem .55rem;
+  border: 1px solid var(--status-border);
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.app-profile-note {
+  padding: .65rem .8rem;
+  border: 1px solid var(--status-border);
+  border-radius: .55rem;
+}

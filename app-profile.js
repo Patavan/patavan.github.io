@@ -31,8 +31,16 @@
     return node;
   }
 
-  function section(heading) {
+  const stateLabels = {
+    confirmed: t("Bestätigt", "Confirmed"),
+    pending: t("Offen", "Pending"),
+    excluded: t("Entfällt", "Not applicable"),
+    failed: t("Störung bestätigt", "Failure confirmed"),
+  };
+
+  function section(heading, theme) {
     const node = element("section", "", "app-profile-section");
+    node.dataset.theme = theme;
     node.append(element("h2", heading));
     content.append(node);
     return node;
@@ -40,9 +48,14 @@
 
   function fields(entries) {
     const list = element("dl", "", "app-profile-grid");
-    for (const [label, value] of entries) {
+    for (const [label, value, state] of entries) {
       const field = element("div");
-      field.append(element("dt", label), element("dd", value));
+      const term = element("dt", label);
+      field.append(term, element("dd", value));
+      if (state) {
+        field.dataset.state = state;
+        field.append(element("dd", stateLabels[state], "app-profile-status-chip"));
+      }
       list.append(field);
     }
     return list;
@@ -78,16 +91,16 @@
 
     title.textContent = app.name;
     document.title = app.name + " · MO Apps";
-    content.append(element("p", profile.description[language]));
+    content.append(element("p", profile.description[language], "app-profile-intro"));
 
-    const details = section(t("Entwicklung und Veröffentlichung", "Development and release"));
+    const details = section(t("Entwicklung und Veröffentlichung", "Development and release"), "release");
     details.append(fields([
       [t("Entwickelt von", "Developed by"), profile.developer],
       [t("Plattformen im App-Katalog", "Platforms in the app catalog"), listFormat.format(app.platforms)],
       [t("iOS-Mindestversion laut Apple", "Minimum iOS version listed by Apple"), profile.minimumOS],
       [t("Erstveröffentlichung", "First release"), formatDate(profile.release)],
       [t("Aktuelle Store-Version", "Current store version"), profile.version],
-      [t("Build-Datum", "Build date"), profile.buildDate ? formatDate(profile.buildDate) : unknown],
+      [t("Build-Datum", "Build date"), profile.buildDate ? formatDate(profile.buildDate) : unknown, profile.buildDate ? "confirmed" : "pending"],
       [t("Bestätigte App-Store-Länder", "Verified App Store markets"), listFormat.format(profile.markets.map(code => countries.of(code)))],
     ]));
     const store = element("p");
@@ -99,27 +112,39 @@
       details.append(related);
     }
 
-    const pricing = section(t("Preise und Freischaltung", "Prices and unlocking"));
+    const pricing = section(t("Preise und Freischaltung", "Prices and unlocking"), "pricing");
     pricing.append(fields([
       [t("Downloadpreis im deutschen App Store", "Download price in the German App Store"),
-        profile.downloadPrice === 0 ? t("Kostenlos", "Free") : currency.format(profile.downloadPrice)],
-      ...profile.offers.map(offer => [offer.name[language], currency.format(offer.eur)]),
+        profile.downloadPrice === 0 ? t("Kostenlos", "Free") : currency.format(profile.downloadPrice), "confirmed"],
+      ...profile.offers.map(offer => [offer.name[language], currency.format(offer.eur), "confirmed"]),
     ]));
     if (!profile.offers.length) {
-      pricing.append(element("p", t("In-App-Käufe, Testdauer und Freischaltbedingungen sind hier noch nicht bestätigt.",
-        "In-app purchases, trial length and unlocking terms have not been verified here.")));
+      const note = element("p", t("In-App-Käufe, Testdauer und Freischaltbedingungen sind hier noch nicht bestätigt.",
+        "In-app purchases, trial length and unlocking terms have not been verified here."), "app-profile-note");
+      note.dataset.state = "pending";
+      pricing.append(note);
     }
 
-    const advertising = section(t("Werbung", "Advertising"));
+    const advertising = section(t("Werbung", "Advertising"), "advertising");
+    const ads = profile.advertising;
+    const provider = ads.provider[language];
+    const placement = ads.description[language];
+    const liveState = ads.adFree ? "excluded" : ads.deliveryState || "pending";
+    const delivery = {
+      excluded: t("Entfällt laut Store-Angabe", "Not applicable according to the store"),
+      confirmed: t("Auf einem Gerät erfolgreich geprüft", "Successfully tested on a device"),
+      failed: t("Bei der Geräteprüfung fehlgeschlagen", "Failed during device testing"),
+      pending: t("Auf einem Gerät noch nicht geprüft", "Not yet tested on a device"),
+    };
     advertising.append(fields([
-      [t("Einbau und Platzierung", "Integration and placement"), profile.advertising.description[language] || unknown],
-      [t("Werbeanbieter", "Ad provider"), profile.advertising.provider[language] || unknown],
-      [t("Live-Auslieferung", "Live ad delivery"), profile.advertising.adFree
-        ? t("Entfällt laut Store-Angabe", "Not applicable according to the store")
-        : t("Auf einem Gerät noch nicht geprüft", "Not yet tested on a device")],
+      [t("Einbau und Platzierung", "Integration and placement"), placement || unknown,
+        ads.adFree ? "excluded" : ads.placementVerified ? "confirmed" : "pending"],
+      [t("Werbeanbieter", "Ad provider"), provider || unknown,
+        ads.adFree ? "excluded" : provider ? "confirmed" : "pending"],
+      [t("Live-Auslieferung", "Live ad delivery"), delivery[liveState], liveState],
     ]));
 
-    const history = section(t("App-Historie", "App history"));
+    const history = section(t("App-Historie", "App history"), "history");
     const timeline = element("ul", "", "app-profile-history");
     if (profile.latestUpdate !== profile.release) {
       const change = profile.latestChanges[language];
