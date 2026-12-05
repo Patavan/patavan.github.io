@@ -26,7 +26,7 @@ async function loadTellyCount(url, badge) {
 }
 
 async function loadTileCounts() {
-  const catalogue = await fetch("/medien-katalog.json");
+  const catalogue = await fetch("/medien-katalog.json?v=source-import");
   if (!catalogue.ok) return;
   const { entries } = await catalogue.json();
   const totals = new Map();
