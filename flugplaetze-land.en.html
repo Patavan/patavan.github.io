@@ -18,6 +18,18 @@ body { font:1rem/1.6 system-ui, -apple-system, sans-serif; }
 #flight-places details { margin:.45rem 0; padding:.7rem 1rem; border:1px solid light-dark(#b4c8dd,#546a85); border-radius:.6rem; background:light-dark(#edf4fc,#263a54); }
 #flight-places summary { cursor:pointer; font-weight:700; overflow-wrap:anywhere; }
 #flight-places details p { margin-block:.45rem; }
+#flight-places .flight-search { align-items:end; }
+#flight-places .flight-search label { min-width:0; }
+#flight-places .flight-search :is(input, select) {
+  box-sizing:border-box;
+  width:100%;
+  height:2.65rem;
+  padding:.45rem .65rem;
+  border:1px solid light-dark(#9baec7,#667d9d);
+  border-radius:.5rem;
+  background-color:light-dark(#fff,#233149);
+  color:inherit;
+}
 </style>
 <script src="/flugplaetze-land.js?v=postcode-filter" defer></script>
 </head>
