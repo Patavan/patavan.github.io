@@ -15,8 +15,11 @@ body { font:1rem/1.6 system-ui, -apple-system, sans-serif; }
 .flight-search label { display:grid; align-content:start; gap:.3rem; }
 .flight-search input, .flight-search select, .flight-search button { font:inherit; min-width:0; padding:.45rem; }
 .flight-country-totals dd { font-size:1.35rem; font-weight:700; margin:0; }
+#flight-places details { margin:.45rem 0; padding:.7rem 1rem; border:1px solid light-dark(#b4c8dd,#546a85); border-radius:.6rem; background:light-dark(#edf4fc,#263a54); }
+#flight-places summary { cursor:pointer; font-weight:700; overflow-wrap:anywhere; }
+#flight-places details p { margin-block:.45rem; }
 </style>
-<script src="/flugplaetze-land.js" defer></script>
+<script src="/flugplaetze-land.js?v=local-place-list" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -40,6 +43,18 @@ body { font:1rem/1.6 system-ui, -apple-system, sans-serif; }
   <button type="submit">Beim DHV suchen</button>
 </form>
 <p><a id="country-dhv" hidden>Alle Plätze dieses Landes beim DHV öffnen</a></p>
+<section id="flight-places" hidden>
+<h2>Einzelne Plätze</h2>
+<p>Die Datei bleibt auf diesem Gerät.</p>
+<div class="flight-search">
+  <label>DHV-XML-Datei öffnen <input id="flight-file" type="file" accept=".xml,text/xml,application/xml"></label>
+  <label>Nach Platz, Fluggelände, Gemeinde oder Region suchen <input id="flight-place-search" type="search" disabled></label>
+  <label>Platzart <select id="flight-place-type" disabled><option value="">Alle Platzarten</option><option value="1">Startplätze</option><option value="2">Landeplätze</option><option value="3">DHV-Typ 3</option></select></label>
+</div>
+<p id="flight-place-status" role="status"></p>
+<div id="flight-place-list"></div>
+<button id="flight-place-more" type="button" hidden>Weitere Plätze anzeigen</button>
+</section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/">← Zur Startseite</a></nav>
 <footer class="site-footer">
