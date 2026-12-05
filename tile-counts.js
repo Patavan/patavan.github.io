@@ -73,11 +73,13 @@ if (directoryBadges.size || statisticsBadges.size) {
 async function loadTotalViews() {
   const config = await fetch("/traffic-service.json", {cache: "no-cache"});
   if (!config.ok) return;
-  const {base} = await config.json();
+  const {base, routeParameter} = await config.json();
   if (!base) return;
   const service = new URL(base, location.origin);
   if (service.protocol !== "https:" && service.origin !== location.origin) return;
-  const response = await fetch(new URL("summary", service), {cache: "no-cache"});
+  const url = routeParameter ? new URL(service) : new URL("summary", service);
+  if (routeParameter) url.searchParams.set(routeParameter, "summary");
+  const response = await fetch(url, {cache: "no-cache"});
   if (!response.ok) return;
   const rows = await response.json();
   const total = rows.reduce((sum, {count}) => sum + count, 0);

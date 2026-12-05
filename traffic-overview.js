@@ -251,7 +251,7 @@
 
   async function loadDuration(params, current) {
     const url = new URL(duration.dataset.trafficDuration);
-    url.search = params.toString();
+    for (const [name, value] of params) url.searchParams.set(name, value);
     try {
       const response = await fetch(url, {cache: "no-cache"});
       if (!response.ok) throw new Error("Duration statistics unavailable");

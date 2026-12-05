@@ -19,6 +19,13 @@
   const base = configuration.base ? new URL(configuration.base, location.origin) : null;
   const service = base && (base.protocol === "https:" || base.origin === location.origin) ? base : null;
 
+  function counterEndpoint(route) {
+    if (!configuration.routeParameter) return new URL(route, service);
+    const url = new URL(service);
+    url.searchParams.set(configuration.routeParameter, route);
+    return url;
+  }
+
   const browserKey = "mo-statistics-browser";
   const optedInFor = 30 * 24 * 60 * 60 * 1000;
   let browserChoice;
@@ -31,7 +38,7 @@
   async function revokeBrowser(token) {
     if (!service || !token) return false;
     try {
-      const result = await fetch(new URL("widerruf", service), {
+      const result = await fetch(counterEndpoint("widerruf"), {
         method: "POST", body: new URLSearchParams({browser: token}), keepalive: true,
       });
       return result.ok;
@@ -42,7 +49,7 @@
 
   const eligible = () => Boolean(browserChoice?.token && !browserChoice.revoked && browserChoice.until > Date.now());
   let recorded = false;
-  const searchEndpoint = service && new URL("../suchstatistik.php", service);
+  const searchEndpoint = service && new URL(configuration.search || "../suchstatistik.php", service);
   const lastSearch = new WeakMap();
   const editedSearches = new WeakSet();
   const searchFields = 'input[type="search"]:not([autocomplete="postal-code"])';
@@ -99,7 +106,7 @@
     let saved = 0;
     let elapsed = 0;
     let visibleSince = document.hidden ? null : performance.now();
-    const target = new URL("dauer", service);
+    const target = counterEndpoint("dauer");
 
     function report() {
       if (!eligible() || browserChoice.token !== token) return;
@@ -138,7 +145,7 @@
   async function recordView() {
     if (!service || !eligible() || recorded) return;
     recorded = true;
-    const target = new URL("view", service);
+    const target = counterEndpoint("view");
     target.searchParams.set("page", location.pathname === "/index.html" ? "/" : location.pathname);
     const source = new URLSearchParams(location.search).get("quelle");
     if (source === "apple-app" || source === "android-app") target.searchParams.set("source", source);
@@ -252,7 +259,7 @@
 
   async function updateHomeCount() {
     if (home) {
-      const result = await fetch(new URL("home", service), {cache: "no-cache"})
+      const result = await fetch(counterEndpoint("home"), {cache: "no-cache"})
         .then(response => response.ok ? response.json() : null).catch(() => null);
       if (Number.isFinite(result?.count)) {
         home.textContent = number.format(result.count);
@@ -277,7 +284,7 @@
   const sort = document.querySelector("#traffic-sort");
   const charts = report.querySelector(".traffic-charts");
   const tbody = document.querySelector("#traffic-pages");
-  const views = service ? await fetch(new URL("summary", service), {cache: "no-cache"})
+  const views = service ? await fetch(counterEndpoint("summary"), {cache: "no-cache"})
     .then(result => result.ok ? result.json() : null).catch(() => null) : null;
   const countries = [...new Set((views ?? []).filter(row => row.day).map(row => row.country))]
     .sort((a, b) => titleSort.compare(countryName(a), countryName(b)));
