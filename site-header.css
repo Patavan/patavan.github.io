@@ -389,3 +389,15 @@ nav.page-nav a[data-media-home] {
   background: light-dark(#e2f2eb, #193c32);
   color: light-dark(#184a38, #e2f2eb);
 }
+
+/* Context navigation follows Back and Home and has its own button color. */
+nav.page-nav > a[href]:nth-of-type(3) {
+  margin-inline-start: 0;
+  padding: .55rem .85rem;
+  border-color: #c49a5b;
+  background: #fff0d6;
+  color: #603c12;
+  border-color: light-dark(#c49a5b, #9e7746);
+  background: light-dark(#fff0d6, #49351e);
+  color: light-dark(#603c12, #ffe2af);
+}
