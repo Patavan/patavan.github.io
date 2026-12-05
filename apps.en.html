@@ -17,6 +17,7 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
 .catalog-family .platform:last-child { margin-bottom: 0; }
 .platform {
   --tile: light-dark(#e8edff, #303d68);
+  --tile-companion: light-dark(#dceaf8, #284457);
   --accent: light-dark(#4664ba, #a5b8ff);
   margin: 0 0 1rem;
   padding: clamp(.85rem, 2.5vw, 1.25rem);
@@ -25,9 +26,15 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
   border-radius: .9rem;
   background: color-mix(in srgb, var(--tile) 32%, transparent);
 }
-#apple-apps .platform:nth-child(2) { --tile: light-dark(#e2f4ee, #254239); --accent: light-dark(#28755d, #80ccaf); }
-#apple-apps .platform:nth-child(3) { --tile: light-dark(#f2eafb, #463459); --accent: light-dark(#7853a1, #c9a9ea); }
-#android-apps .platform { --tile: light-dark(#fff0db, #473821); --accent: light-dark(#a36722, #f3ba71); }
+#system-ipad {
+  --tile-companion: light-dark(#e8f1d7, #35472e);
+  --tile: light-dark(#e2f4ee, #254239); --accent: light-dark(#28755d, #80ccaf); }
+#system-iphone {
+  --tile-companion: light-dark(#e5e6fc, #343d60);
+  --tile: light-dark(#f2eafb, #463459); --accent: light-dark(#7853a1, #c9a9ea); }
+#android-apps .platform {
+  --tile-companion: light-dark(#f8e1d3, #51382e);
+  --tile: light-dark(#fff0db, #473821); --accent: light-dark(#a36722, #f3ba71); }
 .platform h3 { margin: 0 0 .7rem; font-size: 1.2rem; }
 .platform p { margin: 0; }
 .platform ul {
@@ -52,7 +59,7 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
   padding: .8rem .9rem;
   border: 1px solid transparent;
   border-radius: .65rem;
-  background: var(--tile);
+  background: linear-gradient(135deg, var(--tile), var(--tile-companion));
   color: inherit;
   font-weight: 650;
   text-decoration: none;
@@ -74,7 +81,7 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
   padding: .65rem .8rem;
   border: 1px solid light-dark(#b6c4e3, #7282a8);
   border-radius: .75rem;
-  background: light-dark(#e8edff, #303d68);
+  background: linear-gradient(135deg, light-dark(#e8edff, #303d68), light-dark(#dceaf8, #284457));
   color: light-dark(#22396b, #eef2ff);
   font-weight: 650;
   text-align: center;
@@ -84,18 +91,20 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
 .family-stores .store-link::before { margin: 0; }
 .android-family .store-link {
   border-color: light-dark(#a7c3a9, #6d9477);
-  background: light-dark(#e3f0e2, #36543f);
+  background: linear-gradient(135deg, light-dark(#e3f0e2, #36543f), light-dark(#e9efd6, #414a2c));
   color: light-dark(#264b35, #e1f4e3);
 }
 .windows-family .store-link {
   border-color: light-dark(#a6c4d9, #6d93b3);
-  background: light-dark(#e1eef7, #304b64);
+  background: linear-gradient(135deg, light-dark(#e1eef7, #304b64), light-dark(#dcefe9, #294844));
   color: light-dark(#214763, #e4f3ff);
 }
 .family-stores .store-link:hover { border-color: currentColor; text-decoration: underline; }
 .family-stores .store-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .windows-family { background: light-dark(#edf5fa, #263748); }
-.windows-platform { --tile: light-dark(#e1eef7, #304b64); --accent: light-dark(#426f91, #a5cdeb); }
+.windows-platform {
+  --tile-companion: light-dark(#dcefe9, #294844);
+  --tile: light-dark(#e1eef7, #304b64); --accent: light-dark(#426f91, #a5cdeb); }
 .catalog-jump { display:flex; flex-wrap:wrap; gap:.75rem; margin-block:1rem; }
 .catalog-jump label { display:grid; gap:.35rem; flex:1 1 13rem; min-width:0; font-weight:650; }
 .catalog-jump select { width:100%; min-width:0; min-height:2.75rem; padding:.45rem .7rem; font:inherit; color:inherit; border:1px solid #8797bc; border-radius:.65rem; background:light-dark(#edf2fc,#303d68); }
