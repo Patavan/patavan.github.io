@@ -13,13 +13,13 @@
   padding: .8rem 1rem;
   border: 1px solid light-dark(#c5d6db, #596485);
   border-radius: .75rem;
-  background: light-dark(#f7fbff, #252b3e);
+  background: linear-gradient(135deg, light-dark(#f7fbff, #252b3e), light-dark(#ebf3ee, #2e3c44));
 }
 .licence-totals div:first-child {
-  background: light-dark(#e4f4ec, #253f38);
+  background: linear-gradient(135deg, light-dark(#e4f4ec, #253f38), light-dark(#edf3db, #36422f));
 }
 .licence-totals div:last-child {
-  background: light-dark(#f8edff, #402d50);
+  background: linear-gradient(135deg, light-dark(#f8edff, #402d50), light-dark(#e8ebfb, #333752));
 }
 .licence-overview dt { font-weight: 700; }
 .licence-overview dd { margin: .25rem 0 0; }

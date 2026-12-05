@@ -37,7 +37,7 @@
   padding: .9rem 1rem;
   border: 1px solid light-dark(#cbd8e9, #425573);
   border-radius: .85rem;
-  background: light-dark(#f5f8fc, #202c41);
+  background: linear-gradient(135deg, light-dark(#f5f8fc, #202c41), light-dark(#e7edf9, #2c3554));
 }
 .traffic-overview-card:first-child { grid-column: 1 / -1; }
 .traffic-overview-card h3 { margin: 0 0 .45rem; }

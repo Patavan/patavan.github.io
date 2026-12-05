@@ -70,7 +70,7 @@
   border-inline-start: .22rem solid var(--detail-accent);
   border-radius: .55rem;
   padding: .75rem;
-  background: light-dark(#f6f7fc, #262c3e);
+  background: linear-gradient(135deg, light-dark(#f6f7fc, #262c3e), light-dark(#e7edf9, #303853));
 }
 .md-detail-web, .md-detail-dab { --detail-accent: light-dark(#087867, #63dfca); }
 .md-detail-library { --detail-accent: light-dark(#7a409c, #d8a8fa); }

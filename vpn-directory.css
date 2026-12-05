@@ -12,8 +12,8 @@ body { font: 1rem/1.6 system-ui, sans-serif; }
 .channel-country-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .65rem; padding: .65rem; align-items: start; }
 .channel-country-body .station-section { margin: 0; padding: .6rem .8rem; }
 .channel-country-body h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
-.vpn-free { background: light-dark(#edf7f1, #253b34); }
-.vpn-paid { background: light-dark(#fceff3, #453140); }
+.vpn-free { background: linear-gradient(135deg, light-dark(#edf7f1, #253b34), light-dark(#e1efd5, #343f2b)); }
+.vpn-paid { background: linear-gradient(135deg, light-dark(#fceff3, #453140), light-dark(#f6e5f4, #41314c)); }
 .channel-status { list-style: none; padding: 0; margin: 0; }
 .channel-status li { padding-block: .6rem; border-bottom: 1px solid light-dark(#cbd4e4, #414b65); }
 .channel-status li:last-child { border-bottom: 0; }
