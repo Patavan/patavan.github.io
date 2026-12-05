@@ -63,8 +63,9 @@ async function setupFlightPlaces(country, target, english) {
   function render() {
     const query = search.value.trim().toLocaleLowerCase(language);
     const prefix = normalizePostcode(postcode.value);
+    const selectedTypes = type.value === "both" ? ["1", "2"] : type.value ? [type.value] : null;
     const matches = places.filter(place =>
-      (!type.value || place.type === type.value) && place.search.includes(query) &&
+      (!selectedTypes || selectedTypes.includes(place.type)) && place.search.includes(query) &&
       (!prefix || normalizePostcode(place.postcode ?? "").startsWith(prefix)));
     if (sort.value === "desc") matches.reverse();
     status.textContent = english ? `${number.format(matches.length)} results` : `${number.format(matches.length)} Treffer`;

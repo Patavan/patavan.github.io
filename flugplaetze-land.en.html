@@ -31,7 +31,7 @@ body { font:1rem/1.6 system-ui, -apple-system, sans-serif; }
   color:inherit;
 }
 </style>
-<script src="/flugplaetze-land.js?v=postcode-filter" defer></script>
+<script src="/flugplaetze-land.js?v=place-type" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -60,7 +60,7 @@ body { font:1rem/1.6 system-ui, -apple-system, sans-serif; }
 <div class="flight-search">
   <label>Search by location or flying site <input id="flight-place-search" type="search" disabled></label>
   <label>Postcode <input id="flight-place-postcode" type="search" autocomplete="postal-code" disabled></label>
-  <label>Location type <select id="flight-place-type" disabled><option value="">All location types</option><option value="1">Take-off sites</option><option value="2">Landing sites</option><option value="3">DHV type 3</option></select></label>
+  <label>Location type <select id="flight-place-type" disabled><option value="">All location types</option><option value="both">Take-off and landing sites</option><option value="1">Take-off sites</option><option value="2">Landing sites</option><option value="3">DHV type 3</option></select></label>
   <label>Sort by <select id="flight-place-sort"><option value="asc">A–Z</option><option value="desc">Z–A</option></select></label>
 </div>
 <p id="flight-place-status" role="status"></p>
