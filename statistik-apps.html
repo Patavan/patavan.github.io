@@ -20,6 +20,7 @@ h2 { margin-top: 1.65rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
+<script src="/inventory-statistics.js?v=1" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -30,9 +31,11 @@ h2 { margin-top: 1.65rem; }
 <nav class="page-nav" aria-label="Seitennavigation"><a href="/">← Zur Startseite</a></nav>
 <main>
 <h1>Apps · Statistik</h1>
-<section aria-labelledby="apps-statistics">
+<section aria-labelledby="apps-statistics" data-inventory="apps" data-source="/app-katalog.json">
 <h2 id="apps-statistics">Apps</h2>
-<dl class="stats-totals"><div><dt><a href="/apps.html">Apps im öffentlichen Katalog</a></dt><dd>10</dd></div></dl>
+<dl class="stats-totals"><div><dt><a href="/apps.html">Apps im öffentlichen Katalog</a></dt><dd data-total>10</dd></div></dl>
+<h3>Apps je Plattform</h3><dl class="stats-totals"><div><dt>iPhone</dt><dd data-platform="iPhone">10</dd></div><div><dt>iPad</dt><dd data-platform="iPad">10</dd></div><div><dt>Mac</dt><dd data-platform="Mac">2</dd></div></dl>
+<p>Eine App kann auf mehreren Plattformen verfügbar sein.</p>
 </section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/">← Zur Startseite</a></nav>

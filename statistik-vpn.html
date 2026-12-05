@@ -20,6 +20,7 @@ h2 { margin-top: 1.65rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
+<script src="/inventory-statistics.js?v=1" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -30,12 +31,12 @@ h2 { margin-top: 1.65rem; }
 <nav class="page-nav" aria-label="Seitennavigation"><a href="/">← Zur Startseite</a></nav>
 <main>
 <h1>VPN · Statistik</h1>
-<section aria-labelledby="vpn-statistics">
+<section aria-labelledby="vpn-statistics" data-inventory="vpn" data-source="/vpn-server.html">
 <h2 id="vpn-statistics">VPN</h2>
 <dl class="stats-totals">
-<div><dt>Deutschland</dt><dd class="vpn-statistic-count">18 Anbieter · 19 Tarife</dd></div>
-<div><dt>Österreich</dt><dd class="vpn-statistic-count">13 Anbieter · 13 Tarife</dd></div>
-<div><dt>Schweiz</dt><dd class="vpn-statistic-count">17 Anbieter · 18 Tarife</dd></div>
+<div data-country="de"><dt>Deutschland</dt><dd class="vpn-statistic-count" data-vpn-count>18 Anbieter · 19 Tarife</dd><dd class="vpn-statistic-count" data-vpn-cost></dd></div>
+<div data-country="at"><dt>Österreich</dt><dd class="vpn-statistic-count" data-vpn-count>13 Anbieter · 13 Tarife</dd><dd class="vpn-statistic-count" data-vpn-cost></dd></div>
+<div data-country="ch"><dt>Schweiz</dt><dd class="vpn-statistic-count" data-vpn-count>17 Anbieter · 18 Tarife</dd><dd class="vpn-statistic-count" data-vpn-cost></dd></div>
 </dl>
 <p><a href="/vpn-server.html">Zum VPN-Verzeichnis</a></p>
 </section>

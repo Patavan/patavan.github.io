@@ -20,6 +20,7 @@ h2 { margin-top: 1.65rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
+<script src="/inventory-statistics.js?v=1" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -30,9 +31,10 @@ h2 { margin-top: 1.65rem; }
 <nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <main>
 <h1>Weather · Statistics</h1>
-<section aria-labelledby="weather-statistics">
+<section aria-labelledby="weather-statistics" data-inventory="weather" data-source="/index.en.html">
 <h2 id="weather-statistics">Weather</h2>
-<dl class="stats-totals"><div><dt><a href="/index.en.html#quellen">Published weather sources</a></dt><dd>9</dd></div></dl>
+<dl class="stats-totals"><div><dt><a href="/index.en.html#quellen">Published weather sources</a></dt><dd data-total>9</dd></div></dl>
+<ul data-weather-list hidden></ul>
 </section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>
