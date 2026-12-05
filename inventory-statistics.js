@@ -178,6 +178,23 @@ async function updateInventory() {
       stationInventory.dwd = refreshedDwd;
     }
     const detailRoute = statsEnglish ? "/wetterquelle.en.html" : "/wetterquelle.html";
+    const serviceNotes = {
+      "open-meteo": {
+        de: "Open-Meteo stellt Vorhersagen verschiedener Wetterdienste über eine API bereit. Je nach Standort und gewünschtem Modell verwendet der Dienst beispielsweise Modellrechnungen des DWD, ECMWF oder NOAA. Die Vorhersage für einen Ort wird aus den Modellrastern berechnet.",
+        en: "Open-Meteo provides forecasts from several weather services through an API. Depending on the location and model selected, it can use forecasts from DWD, ECMWF or NOAA. Point forecasts are calculated from model grids.",
+        href: "https://open-meteo.com/en/docs",
+      },
+      ecmwf: {
+        de: "Das ECMWF verarbeitet Beobachtungen von Wetterdiensten, Satelliten und weiteren Messsystemen. Sie helfen, den Ausgangszustand der Atmosphäre zu bestimmen. Darauf bauen die Vorhersagen des physikalischen IFS und des KI-Systems AIFS auf.",
+        en: "ECMWF uses observations from weather services, satellites and other observing systems to estimate the initial state of the atmosphere. This feeds forecasts from its physics-based IFS and its AI-based AIFS.",
+        href: "https://www.ecmwf.int/en/forecasts",
+      },
+      rainviewer: {
+        de: "RainViewer bündelt Wetterradarbilder öffentlicher und anderer Radarbetreiber. Aus aufeinanderfolgenden Radarbildern erstellt der Dienst eine animierte Niederschlagskarte. Die Radarstandorte sind in der Abdeckungskarte des Anbieters dokumentiert.",
+        en: "RainViewer combines weather radar imagery from public agencies and other operators. Successive radar images form an animated precipitation map. RainViewer documents the radar locations in its coverage map.",
+        href: "https://www.rainviewer.com/coverage.html",
+      },
+    };
     const rows = sources.map(source => {
       const label = source.textContent.trim();
       const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -253,6 +270,16 @@ async function updateInventory() {
       document.querySelector("h1").textContent = source.label;
       document.title = `${source.label} · MO Apps`;
       const stationData = stationInventory[slug];
+      const service = serviceNotes[slug];
+      if (service) {
+        inventory.querySelector("h2").textContent = statsEnglish ? "Where the data comes from" : "Woher die Daten kommen";
+        const description = inventory.querySelector("[data-weather-station-count]");
+        description.textContent = statsEnglish ? service.en : service.de;
+        const reference = document.createElement("a");
+        reference.href = service.href;
+        reference.textContent = statsEnglish ? "Official documentation" : "Offizielle Dokumentation";
+        description.after(reference);
+      }
       if (stationData?.stations.length) {
         const stationCount = number.format(stationData.stations.length);
         const description = inventory.querySelector("[data-weather-station-count]");
@@ -285,6 +312,24 @@ async function updateInventory() {
     renderStatisticsCharts(inventory, stationRows, statsEnglish
       ? "Share of station locations listed here"
       : "Anteile der hier gelisteten Messstationen");
+    const serviceRows = rows.filter(row => serviceNotes[row.slug] && !stationInventory[row.slug]?.stations.length);
+    if (serviceRows.length) {
+      const section = document.createElement("section");
+      const heading = document.createElement("h3");
+      heading.textContent = statsEnglish ? "Weather services without station entries" : "Wetterdienste ohne Stationseinträge";
+      const links = document.createElement("ul");
+      links.className = "station-link-list";
+      for (const service of serviceRows) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = service.href;
+        link.textContent = service.label;
+        item.append(link);
+        links.append(item);
+      }
+      section.append(heading, links);
+      inventory.append(section);
+    }
     return;
   }
 
