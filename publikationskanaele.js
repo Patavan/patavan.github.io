@@ -26,7 +26,26 @@
       if (locale && url.origin === location.origin) url.searchParams.set("lang", locale);
       link.href = url.href;
       if (tiles) {
-        link.textContent = channel.name;
+        const emblem = document.createElement("span");
+        emblem.className = "app-channel-icon";
+        emblem.setAttribute("aria-hidden", "true");
+        const fallback = () => {
+          emblem.dataset.fallback = "";
+          emblem.textContent = channel.monogram || channel.name.match(/\p{L}/gu)?.slice(0, 2).join("").toUpperCase() || "•";
+        };
+        if (channel.icon) {
+          const image = document.createElement("img");
+          image.src = channel.icon;
+          image.alt = "";
+          image.width = 28;
+          image.height = 28;
+          image.addEventListener("error", fallback, {once: true});
+          emblem.append(image);
+        } else {
+          fallback();
+        }
+        name.textContent = channel.name;
+        link.append(emblem, name);
         row.append(link);
         fragment.append(row);
         continue;

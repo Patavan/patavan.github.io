@@ -6,7 +6,8 @@
       "de": "Eine fertige App mit Produktseite, Screenshots und Store-Link vorstellen.",
       "en": "Present a finished app with a product page, screenshots, and a store link."
     },
-    "url": "https://help.producthunt.com/en/articles/479557-how-to-post-a-product"
+    "url": "https://help.producthunt.com/en/articles/479557-how-to-post-a-product",
+    "icon": "/app-channel-product-hunt.png"
   },
   {
     "id": "alternativeto",
@@ -15,7 +16,8 @@
       "de": "Eine App ins Softwareverzeichnis aufnehmen lassen und als Alternative zu anderen Apps vorschlagen.",
       "en": "Suggest an app for the software directory and list it as an alternative to other apps."
     },
-    "url": "https://alternativeto.net/faq/"
+    "url": "https://alternativeto.net/faq/",
+    "icon": "/app-channel-alternativeto.png"
   },
   {
     "id": "macupdate",
@@ -24,7 +26,8 @@
       "de": "Eine Mac-App für einen Verzeichniseintrag zur Prüfung vorschlagen.",
       "en": "Submit a Mac app for review and possible inclusion in the software directory."
     },
-    "url": "https://www.macupdate.com/help"
+    "url": "https://www.macupdate.com/help",
+    "icon": "/app-channel-macupdate.png"
   },
   {
     "id": "iphone-ticker-ifun",
@@ -33,7 +36,8 @@
       "de": "Der Redaktion eine neue App mit Store-Link und Screenshots vorstellen.",
       "en": "Send the editors a tip about a new app with a store link and screenshots."
     },
-    "url": "https://www.iphone-ticker.de/kontakt/"
+    "url": "https://www.iphone-ticker.de/kontakt/",
+    "icon": "/app-channel-iphone-ticker-ifun.png"
   },
   {
     "id": "mac-and-i",
@@ -42,7 +46,8 @@
       "de": "Apple-Magazin für eine mögliche redaktionelle Vorstellung.",
       "en": "Apple magazine for possible editorial coverage."
     },
-    "url": "https://www.heise.de/mac-and-i/"
+    "url": "https://www.heise.de/mac-and-i/",
+    "icon": "/app-channel-mac-and-i.png"
   },
   {
     "id": "uneed",
@@ -51,7 +56,8 @@
       "de": "Eine Produktseite mit Beschreibung, Screenshots und Link zur App erstellen.",
       "en": "Create a product page with a description, screenshots, and a link to the app."
     },
-    "url": "https://help.uneed.best/getting-started/how-to-submit-your-first-product"
+    "url": "https://help.uneed.best/getting-started/how-to-submit-your-first-product",
+    "icon": "/app-channel-uneed.png"
   },
   {
     "id": "launching-next",
@@ -60,7 +66,8 @@
       "de": "Eine fertige App als Projekt zur redaktionellen Prüfung einreichen.",
       "en": "Submit a finished app as a project for editorial review."
     },
-    "url": "https://www.launchingnext.com/submit/"
+    "url": "https://www.launchingnext.com/submit/",
+    "monogram": "LN"
   },
   {
     "id": "show-hn",
@@ -69,7 +76,8 @@
       "de": "Eine eigene, direkt ausprobierbare App der Hacker-News-Community vorstellen.",
       "en": "Show the Hacker News community an app you built that people can try."
     },
-    "url": "https://news.ycombinator.com/showhn.html"
+    "url": "https://news.ycombinator.com/showhn.html",
+    "icon": "/app-channel-show-hn.svg"
   },
   {
     "id": "macstories",
@@ -78,7 +86,8 @@
       "de": "Der englischsprachigen Apple-Redaktion eine App zur möglichen Vorstellung vorschlagen.",
       "en": "Suggest an app for possible coverage by the English-language Apple publication."
     },
-    "url": "https://www.macstories.net/about/"
+    "url": "https://www.macstories.net/about/",
+    "icon": "/app-channel-macstories.png"
   },
   {
     "id": "appgefahren",
@@ -87,7 +96,8 @@
       "de": "Dem deutschsprachigen Apple-Magazin eine App zur möglichen Vorstellung vorschlagen.",
       "en": "Suggest an app for possible coverage by the German-language Apple publication."
     },
-    "url": "https://www.appgefahren.de/kontakt-2"
+    "url": "https://www.appgefahren.de/kontakt-2",
+    "icon": "/app-channel-appgefahren.png"
   },
   {
     "id": "appagg",
@@ -96,6 +106,7 @@
       "de": "Den bestehenden Store-Link für einen Verzeichniseintrag einreichen.",
       "en": "Submit an existing store link for a directory listing."
     },
-    "url": "https://appagg.com/add/?hl=en"
+    "url": "https://appagg.com/add/?hl=en",
+    "icon": "/app-channel-appagg.png"
   }
 ]
