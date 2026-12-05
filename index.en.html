@@ -285,9 +285,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-social a[href*="youtube.com"]::before { background: light-dark(#ff0033, #ff5674); }
 .group-social a[href*="mixcloud.com"]::before { background: light-dark(#5000ff, #ad89ff); }
 
-.link-group li a::before {
-  background: light-dark(var(--card-icon-color, color-mix(in srgb, var(--accent) 84%, #172038)), color-mix(in srgb, var(--card-icon-color, var(--accent)) 40%, #f3f6ff));
-}
 .link-group a[href*="apps.apple.com"] { --card-icon-color: #202631; }
 .link-group a[href*="samsung.com"] { --card-icon-color: #1428a0; }
 .link-group a[href*="appgallery.huawei.com"] { --card-icon-color: #cf0a2c; }
@@ -436,6 +433,56 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   border-color: light-dark(#c49a5b, #9e7746);
   background: light-dark(#fff0d6, #49351e);
   color: light-dark(#603c12, #ffe2af);
+}
+
+/* Theme colors apply to the symbol only. */
+.link-group li a::before {
+  background: var(--tile-icon-color, light-dark(
+    var(--card-icon-color, color-mix(in srgb, var(--accent) 84%, #172038)),
+    color-mix(in srgb, var(--card-icon-color, var(--accent)) 45%, #e2ebff)
+  ));
+}
+.link-group a > :is(.development-icon, .map-icon) {
+  color: var(--tile-icon-color, var(--accent));
+}
+:is(.group-statistics a[href*="#media-statistics"], .group-media-directory a) {
+  --tile-icon-color: light-dark(#b02668, #ff8cbe);
+}
+.group-statistics a[href*="/statistik-apps"] {
+  --tile-icon-color: light-dark(#255cc0, #8cb8ff);
+}
+.group-statistics a[href*="/statistik-wetter"] {
+  --tile-icon-color: light-dark(#905400, #ffd178);
+}
+:is(.group-statistics a[href*="/statistik-vpn"], .group-links a[href*="/vpn-server"]) {
+  --tile-icon-color: light-dark(#237543, #83df9e);
+}
+:is(.group-statistics a[href*="/statistik-flugplaetze"], .group-paragliding a) {
+  --tile-icon-color: light-dark(#b34b21, #ffab83);
+}
+:is(.group-statistics a[href*="/statistik-webcams"], .group-webcams a, .group-sources a[href*="/eigene-webcam"]) {
+  --tile-icon-color: light-dark(#007479, #74dedf);
+}
+.group-statistics a[href*="/statistik-zugriffe"] {
+  --tile-icon-color: light-dark(#7145b4, #c8a9ff);
+}
+.group-websites a[href*="ilct.nicepage.io"] {
+  --tile-icon-color: light-dark(#2862a9, #8bbdff);
+}
+.group-websites a[href*="orend.org"] {
+  --tile-icon-color: light-dark(#7845a6, #d2afff);
+}
+.group-websites a[href*="spielplatzexperten.de"] {
+  --tile-icon-color: light-dark(#28743c, #9be0a4);
+}
+.group-development a[href*="/versionen"] {
+  --tile-icon-color: light-dark(#2459b3, #90b4ff);
+}
+.group-development a[href*="/zukunftsplanung"] {
+  --tile-icon-color: light-dark(#813db0, #d1a0ff);
+}
+.group-development a[href*="/funktionsumfang"] {
+  --tile-icon-color: light-dark(#237543, #83df9e);
 }
 </style>
 <script src="/tile-counts.js?v=statistics-timestamps" defer></script>
