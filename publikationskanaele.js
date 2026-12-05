@@ -12,6 +12,7 @@
     const response = await fetch("/publikationskanaele.json", {cache: "no-cache"});
     if (!response.ok) throw new Error("Publishing channels unavailable");
     const channels = await response.json();
+    const {showcaseChannelLabel} = await import("./showcase-channel-icons.js");
 
     const fragment = document.createDocumentFragment();
     for (const channel of channels) {
@@ -26,30 +27,12 @@
       if (locale && url.origin === location.origin) url.searchParams.set("lang", locale);
       link.href = url.href;
       if (tiles) {
-        const emblem = document.createElement("span");
-        emblem.className = "app-channel-icon";
-        emblem.setAttribute("aria-hidden", "true");
-        const fallback = () => {
-          emblem.dataset.fallback = "";
-          emblem.textContent = channel.monogram || channel.name.match(/\p{L}/gu)?.slice(0, 2).join("").toUpperCase() || "•";
-        };
-        if (channel.icon) {
-          const image = document.createElement("img");
-          image.src = channel.icon;
-          image.alt = "";
-          image.width = 28;
-          image.height = 28;
-          image.addEventListener("error", fallback, {once: true});
-          emblem.append(image);
-        } else {
-          fallback();
-        }
-        link.append(emblem, document.createTextNode(channel.name));
+        link.append(showcaseChannelLabel(channel));
         row.append(link);
         fragment.append(row);
         continue;
       }
-      name.textContent = channel.name;
+      name.append(showcaseChannelLabel(channel));
       description.textContent = english ? channel.description.en : channel.description.de;
       arrow.setAttribute("aria-hidden", "true");
       arrow.textContent = url.origin === location.origin ? "→" : "↗";

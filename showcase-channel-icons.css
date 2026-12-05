@@ -1,0 +1,36 @@
+.showcase-channel-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+.showcase-channel-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: .28rem;
+  overflow: hidden;
+}
+.showcase-channel-icon img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+.showcase-channel-icon[data-fallback] {
+  background: linear-gradient(135deg, #8549a6, #a63b66);
+  color: #fff;
+  font-size: .62rem;
+  font-weight: 750;
+}
+#publikationskanaele .showcase-channel-label {
+  display: grid;
+  justify-items: center;
+}
+#publikationskanaele .showcase-channel-icon {
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
+  border-radius: .45rem;
+}
+#publikationskanaele .showcase-channel-icon[data-fallback] { font-size: .73rem; }

@@ -117,7 +117,8 @@
       "en": "Suggest apps for editorial review."
     },
     "url": "https://www.macworld.com/about/contact",
-    "monogram": "MW"
+    "monogram": "MW",
+    "icon": "/app-channel-macworld.png"
   },
   {
     "id": "9to5mac",
@@ -127,7 +128,8 @@
       "en": "Tip the newsroom about a new Apple app or a major update."
     },
     "url": "https://9to5mac.com/contact/",
-    "monogram": "9M"
+    "monogram": "9M",
+    "icon": "/app-channel-9to5mac.png"
   },
   {
     "id": "macrumors",
@@ -137,7 +139,8 @@
       "en": "Submit app news as an editorial tip."
     },
     "url": "https://feeds.macrumors.com/share.php",
-    "monogram": "MR"
+    "monogram": "MR",
+    "icon": "/app-channel-macrumors.png"
   },
   {
     "id": "mac-life",

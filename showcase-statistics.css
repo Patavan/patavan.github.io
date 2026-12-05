@@ -104,7 +104,7 @@
   color: var(--pending);
 }
 .showcase-website-toggle[aria-expanded="true"]::before { content: "▾" / ""; }
-.showcase-website-toggle img { flex: none; inline-size: 1.25rem; block-size: 1.25rem; object-fit: contain; }
+
 .showcase-statistics .showcase-details > td {
   padding: .85rem;
   background: light-dark(#f4f1fb, #302a41);
@@ -124,7 +124,7 @@
 @media (max-width: 34rem) {
   .showcase-ranking > table > thead { font-size: .8rem; overflow-wrap: anywhere; }
   .showcase-website-toggle { gap: .28rem; }
-  .showcase-website-toggle img { inline-size: 1rem; block-size: 1rem; }
+
   .showcase-apps-table { font-size: .78rem; }
   .showcase-statistics .showcase-details > td { padding: .45rem; }
 }

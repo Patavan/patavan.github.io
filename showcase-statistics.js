@@ -74,7 +74,9 @@
     const names = new Map(Object.entries(profileData.showcaseAppNames ?? {}));
     for (const app of catalog.apps) names.set(app.id, app.name.replaceAll("_", " "));
     const duplicateNames = new Set([...names.values()].filter((name, index, all) => all.indexOf(name) !== index));
-    const {appProfileURL} = await import("./app-catalog.js");
+    const [{appProfileURL}, {showcaseChannelLabel}] = await Promise.all([
+      import("./app-catalog.js"), import("./showcase-channel-icons.js"),
+    ]);
     const body = panel.querySelector("tbody");
     for (const row of rows) {
       const item = body.insertRow();
@@ -82,16 +84,7 @@
       const heading = document.createElement("th");
       heading.scope = "row";
       const toggle = element("button");
-      if (row.icon) {
-        const image = element("img");
-        image.src = row.icon;
-        image.alt = "";
-        image.width = 20;
-        image.height = 20;
-        image.addEventListener("error", () => image.remove(), {once: true});
-        toggle.append(image);
-      }
-      toggle.append(element("span", row.name));
+      toggle.append(showcaseChannelLabel(row));
       toggle.type = "button";
       toggle.className = "showcase-website-toggle";
       toggle.setAttribute("aria-expanded", "false");

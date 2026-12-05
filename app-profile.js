@@ -157,7 +157,9 @@
   async function renderShowcases(records, load) {
     const panel = section(t("App-Vorstellungen", "App showcases"), "showcases");
     try {
-      const channels = await load("/publikationskanaele.json");
+      const [channels, {showcaseChannelLabel}] = await Promise.all([
+        load("/publikationskanaele.json", {cache: "no-cache"}), import("./showcase-channel-icons.js"),
+      ]);
       const alphabet = new Intl.Collator(locale || language, {numeric: true, sensitivity: "base"});
       channels.sort((a, b) => alphabet.compare(a.name, b.name));
       const states = {
@@ -180,7 +182,9 @@
         const published = latest?.status === "published" && latest.url?.startsWith("https://");
         const badge = element("span", label, "app-profile-showcase-chip");
         badge.dataset.state = state;
-        summary.append(link(channel.name, published ? latest.url : channel.url), badge);
+        const channelLink = link("", published ? latest.url : channel.url);
+        channelLink.append(showcaseChannelLabel(channel));
+        summary.append(channelLink, badge);
         summary.append(latest ? dated(latest.date) : element("span", "–", "app-profile-showcase-date"));
         row.append(summary);
         if (events.length > 1) {
@@ -208,8 +212,8 @@
   }
 
   try {
-    const load = async path => {
-      const response = await fetch(path);
+    const load = async (path, options) => {
+      const response = await fetch(path, options);
       if (!response.ok) throw new Error("App catalog unavailable");
       return response.json();
     };
