@@ -29,15 +29,35 @@
   font-weight: 650;
 }
 .app-profile-grid dd { margin: .15rem 0 0; }
+.app-profile-store-links {
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  margin-block: 1.15rem;
+  text-align: center;
+}
 .app-profile-store {
   display: inline-flex;
   align-items: center;
+  gap: .45rem;
   min-block-size: 2.75rem;
-  padding: .3rem .9rem;
-  border: 1px solid light-dark(#9db7df, #748dba);
+  padding-inline: .5rem;
+  font-weight: 750;
+  color: light-dark(#204e91, #a9cbff);
+  text-underline-offset: .22em;
+}
+.app-profile-store::after { content: "↗" / ""; }
+.page-nav-bottom > .app-profile-verified {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+  padding: .55rem .85rem;
+  border: 1px solid light-dark(#b6a3d8, #8b75b4);
   border-radius: .65rem;
-  background: light-dark(#e2edff, #2b4369);
-  font-weight: 700;
+  background: light-dark(#f2eafb, #3c2d57);
+  color: light-dark(#4e3571, #ecdfff);
+  font-size: .82rem;
+  font-weight: 650;
 }
 .app-profile-history {
   display: grid;

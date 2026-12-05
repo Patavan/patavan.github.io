@@ -109,14 +109,13 @@
       [t("Build-Datum", "Build date"), profile.buildDate ? formatDate(profile.buildDate) : unknown, profile.buildDate ? "confirmed" : "pending"],
       [t("Bestätigte App-Store-Länder", "Verified App Store markets"), listFormat.format(profile.markets.map(code => countries.of(code)))],
     ]));
-    const store = element("p");
+    const store = element("div", "", "app-profile-store-links");
     store.append(link(t("Im Apple App Store öffnen", "Open in the Apple App Store"), app.storeURL, "app-profile-store"));
-    details.append(store);
     if (profile.relatedStore) {
-      const related = element("p");
-      related.append(link(t("Weitere Ausgabe im Apple App Store öffnen", "Open the other edition in the Apple App Store"), profile.relatedStore));
-      details.append(related);
+      store.append(link(t("Weitere Ausgabe im Apple App Store öffnen", "Open the other edition in the Apple App Store"),
+        profile.relatedStore, "app-profile-store"));
     }
+    content.append(store);
 
     const pricing = section(t("Preise und Freischaltung", "Prices and unlocking"), "pricing");
     pricing.append(fields([
@@ -164,7 +163,10 @@
       english ? "/newsfeed.en.html" : "/newsfeed.html"));
     history.append(historyLink);
 
-    content.append(element("p", t("Store-Angaben geprüft am ", "Store details checked on ") + formatDate(data.verifiedOn) + "."));
+    const verified = element("time", t("Store-Angaben geprüft am ", "Store details checked on ") +
+      formatDate(data.verifiedOn), "app-profile-verified");
+    verified.dateTime = data.verifiedOn;
+    document.querySelector(".page-nav-bottom")?.append(verified);
     status.textContent = "";
   } catch (error) {
     console.error(error);
