@@ -158,6 +158,8 @@
     const panel = section(t("App-Vorstellungen", "App showcases"), "showcases");
     try {
       const channels = await load("/publikationskanaele.json");
+      const alphabet = new Intl.Collator(locale || language, {numeric: true, sensitivity: "base"});
+      channels.sort((a, b) => alphabet.compare(a.name, b.name));
       const states = {
         prepared: [t("Vorbereitet", "Prepared"), "submitted"],
         submitted: [t("Eingereicht", "Submitted"), "submitted"],

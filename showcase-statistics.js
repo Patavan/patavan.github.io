@@ -7,7 +7,7 @@
   const english = document.documentElement.lang.startsWith("en");
   const locale = new URLSearchParams(location.search).get("lang") || document.documentElement.lang;
   const format = new Intl.NumberFormat(locale);
-  const alphabet = new Intl.Collator(locale);
+  const alphabet = new Intl.Collator(locale, {numeric: true, sensitivity: "base"});
   const message = panel?.querySelector("[role=status]");
 
   const dates = new Intl.DateTimeFormat(locale, {dateStyle: "medium", timeZone: "UTC"});
@@ -59,8 +59,7 @@
       }
     }
 
-    const rows = [...results.values()].sort((a, b) =>
-      b.published - a.published || b.accepted - a.accepted || b.submitted - a.submitted || alphabet.compare(a.name, b.name));
+    const rows = [...results.values()].sort((a, b) => alphabet.compare(a.name, b.name));
     const total = field => rows.reduce((sum, row) => sum + row[field], 0);
     const published = total("published");
     if (badge) badge.textContent = format.format(published);
@@ -169,7 +168,7 @@
 
     if (published) {
       const chart = panel.querySelector("[data-showcase-chart]");
-      renderStatisticsCharts(chart, rows.filter(row => row.published).map(row => ({
+      renderStatisticsCharts(chart, rows.filter(row => row.published).sort((a, b) => b.published - a.published).map(row => ({
         label: row.name, count: row.published,
       })), english ? "Share of published showcases" : "Anteil an den veröffentlichten App-Vorstellungen");
     }
