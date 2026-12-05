@@ -173,7 +173,12 @@
         }
         list.append(row);
       }
-      panel.append(list);
+      const statisticsURL = new URL(english ? "/statistik-apps.en.html" : "/statistik-apps.html", location.origin);
+      statisticsURL.hash = "app-veroeffentlichungen";
+      if (locale) statisticsURL.searchParams.set("lang", locale);
+      const overview = element("p");
+      overview.append(link(t("Statistik der App-Veröffentlichungen", "App showcase publication statistics"), statisticsURL));
+      panel.append(list, overview);
     } catch {
       panel.append(element("p", t("Die Liste der Websites ist gerade nicht verfügbar.", "The list of websites is temporarily unavailable.")));
     }

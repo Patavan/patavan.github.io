@@ -17,12 +17,18 @@ h2 { margin-top: 1.65rem; }
 .stats-bars li div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem .75rem; }
 .stats-bars li span { margin-inline-start:auto; font-variant-numeric:tabular-nums; }
 .stats-totals .vpn-statistic-count { font-size: 1rem; }
+.showcase-statistics { scroll-margin-block-start: 1rem; }
+.showcase-statistics table { inline-size: 100%; border-collapse: collapse; }
+.showcase-statistics th, .showcase-statistics td { padding: .5rem; text-align: start; border-block-end: 1px solid light-dark(#cbd4e4, #414b65); }
+.showcase-statistics :is(th, td):not(:first-child) { text-align: end; }
+.showcase-statistics tbody tr:nth-child(even) { background: light-dark(#edf2f9, #273448); }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=last-edited" defer></script>
 <script src="/statistics-charts.js?v=percent-2" defer></script>
 <script src="/inventory-statistics.js?v=entry-context" defer></script>
 <link rel="stylesheet" href="/statistics-charts.css?v=app-list">
+<script src="/showcase-statistics.js?v=1" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -40,6 +46,20 @@ h2 { margin-top: 1.65rem; }
 <p>Eine App kann auf mehreren Plattformen verfügbar sein.</p>
 <h3>Apps nach Plattform</h3>
 <div data-inventory-details></div>
+</section>
+<section class="showcase-statistics" id="app-veroeffentlichungen" aria-labelledby="showcase-statistics-title" data-showcase-statistics>
+<h2 id="showcase-statistics-title">App-Veröffentlichungen</h2>
+<p>Ausgewertet werden App-Vorstellungen pro Website. Jede App zählt pro Website einmal.</p>
+<dl class="stats-totals">
+  <div><dt>Veröffentlicht</dt><dd data-showcase-published>–</dd></div>
+  <div><dt>Eingereicht oder angenommen</dt><dd data-showcase-pending>–</dd></div>
+</dl>
+<p role="status">Statistik wird geladen …</p>
+<div data-showcase-chart data-comparison-title="App-Veröffentlichungen"><h2 hidden>App-Veröffentlichungen</h2></div>
+<table>
+  <thead><tr><th scope="col">Website</th><th scope="col">Veröffentlicht</th><th scope="col">Eingereicht oder angenommen</th></tr></thead>
+  <tbody></tbody>
+</table>
 </section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/#statistik" data-stats-back>← Zurück</a><a href="/">← Zur Startseite</a></nav>
