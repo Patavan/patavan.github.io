@@ -124,8 +124,6 @@ async function updateInventory() {
   if (inventory.dataset.inventory === "weather") {
     const sources = [...directory.querySelectorAll("[data-weather-sources] > li > a")];
     if (!sources.length) return;
-    const total = inventory.querySelector("[data-total]");
-    if (total) total.textContent = number.format(sources.length);
     const list = inventory.querySelector("[data-weather-list]");
     const stationInventory = await fetchInventory("/wetter-stationen.json", "json").catch(() => ({}));
     const detailRoute = statsEnglish ? "/wetterquelle.en.html" : "/wetterquelle.html";
@@ -138,6 +136,17 @@ async function updateInventory() {
         provider: new URL(source.getAttribute("href"), location.origin).href,
       };
     });
+
+    for (const [slug, stationData] of Object.entries(stationInventory)) {
+      if (!stationData.label || rows.some(row => row.slug === slug)) continue;
+      rows.push({
+        label: stationData.label,
+        slug,
+        href: `${detailRoute}?anbieter=${encodeURIComponent(slug)}`,
+      });
+    }
+    const total = inventory.querySelector("[data-total]");
+    if (total) total.textContent = number.format(rows.length);
 
     if (inventory.hasAttribute("data-weather-detail")) {
       const slug = new URLSearchParams(location.search).get("anbieter");
@@ -175,6 +184,11 @@ async function updateInventory() {
         description.textContent = statsEnglish
           ? `${stationCount} station links · Catalogue as of ${date}`
           : `${stationCount} Stationslinks · Katalogstand ${date}`;
+        if (stationData.attribution) {
+          const credit = document.createElement("small");
+          credit.textContent = `${stationData.attribution} · ${stationData.licence}`;
+          description.after(credit);
+        }
         renderWeatherStationList(stationData.stations, inventory.querySelector("[data-station-browser]"));
       }
       inventory.hidden = false;
