@@ -15,12 +15,15 @@ h2 { margin-top: 1.65rem; }
 .feed-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; padding: 0 1rem 1rem; }
 .feed-topics section { border: 1px solid #8797b060; border-radius: .6rem; padding: .75rem; }
 .feed-topics h3, .feed-topics ul { margin-block: 0 .4rem; }
+[data-media-home][hidden] { display:none; }
+.page-nav a + a { margin-inline-start:.5rem; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
 <link rel="stylesheet" href="/medienverzeichnis.css?v=6">
 <script src="/media-topics.js?v=2" defer></script>
 <script src="/medienverzeichnis.js?v=regional-station-guides" defer></script>
+<script src="/media-navigation.js?v=1" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -28,13 +31,13 @@ h2 { margin-top: 1.65rem; }
   <a class="partner-logo" href="/aufsmaulwurf.en.html"><img src="/aufsmaulwurf-logo.png" alt="AufsMaulWurf – Sound and beats" width="50" height="72"></a>
   <a href="/index.en.html" aria-label="MO Apps home"><img src="/mo-apps-logo.png" alt="MO Apps" width="72" height="72"></a>
 </header>
-<nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html">← Back to home</a></nav>
+<nav class="page-nav" aria-label="Page navigation"><a data-media-back href="/index.en.html#medienverzeichnis">← Back</a> <a data-media-home href="/index.en.html">Home</a></nav>
 <main id="media-directory" data-language="en">
 <h1>Media directory</h1>
 <p role="status">Loading directory…</p>
 <noscript>Enable JavaScript to search the directory.</noscript>
 </main>
-<nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>
+<nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a data-media-back href="/index.en.html#medienverzeichnis">← Back</a> <a data-media-home href="/index.en.html">Home</a></nav>
 <footer class="site-footer">
   <span>© 2025–<span data-copyright-year>2026</span> MO Apps · Designed and Developed by Michael Orend · Version 1.2.10 · Build 141</span>
   <div class="site-footer-actions">
