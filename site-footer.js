@@ -2,6 +2,15 @@ for (const year of document.querySelectorAll("[data-copyright-year]")) {
   year.textContent = new Date().getFullYear();
 }
 
+// Keep the release label in the shared footer aligned with the website history.
+for (const label of document.querySelectorAll(".site-footer > span")) {
+  for (const node of label.childNodes) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      node.textContent = node.textContent.replace(/Version \d+\.\d+\.\d+ · Build \d+/, "Version 1.2.88 · Build 219");
+    }
+  }
+}
+
 const selectedLocale = new URLSearchParams(location.search).get("lang");
 const supportedLocales = new Set(["zh-CN", "ru", "ar", "he", "it", "es", "pt", "fr", "el", "ja", "nl", "no"]);
 
