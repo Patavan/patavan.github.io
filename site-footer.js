@@ -96,6 +96,8 @@ if ((!selectedLocale && location.pathname === "/versionen.en.html") || supported
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (/^\/(?:index(?:\.en)?\.html)?$/.test(location.pathname)) return;
+
   const pageLocale = selectedLocale || document.documentElement.lang;
   const languageCode = pageLocale.toLowerCase().split("-")[0];
   const labels = {
@@ -136,15 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
     home.href = homeUrl.href;
     home.textContent = homeLabel;
     home.dataset.siteHome = "";
-    home.addEventListener("click", event => {
-      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const isHome = /^\/(?:index(?:\.en)?\.html)?$/.test(location.pathname);
-      if (isHome && new URL(home.href).search === location.search) {
-        event.preventDefault();
-        if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
-        window.scrollTo(0, 0);
-      }
-    });
+
 
     for (const link of [...nav.children]) {
       if (link === previousBack || link.matches("a[data-media-home], a[data-site-home], a[data-site-back]") ||
