@@ -39,6 +39,7 @@
   const from = document.querySelector("#traffic-from");
   const to = document.querySelector("#traffic-to");
   const country = document.querySelector("#traffic-country");
+  const sort = document.querySelector("#traffic-sort");
   const charts = report.querySelector(".traffic-charts");
   const tbody = document.querySelector("#traffic-pages");
   const views = service ? await fetch(new URL("summary", service), {cache: "no-cache"})
@@ -58,6 +59,10 @@
 
   const pageTitle = page => page.path === "/" ? (english ? "Home page" : "Startseite") : page.title;
 
+  const byName = (a, b) => titleSort.compare(pageTitle(a.page), pageTitle(b.page)) ||
+    titleSort.compare(a.page.path, b.page.path);
+  const byViews = (a, b) => b.count - a.count || byName(a, b);
+
   function render() {
     const query = search.value.toLocaleLowerCase(language).trim();
     const filtered = new Map();
@@ -71,8 +76,8 @@
       .map(page => {
         const rows = filtered.get(page.path) ?? [];
         return {page, rows, count: rows.reduce((sum, row) => sum + row.count, 0)};
-      }).sort((a, b) => b.count - a.count || titleSort.compare(a.page.title, b.page.title));
-    const visited = matches.filter(row => row.count > 0);
+      });
+    const visited = matches.filter(row => row.count > 0).sort(byViews);
     const total = visited.reduce((sum, row) => sum + row.count, 0);
     if (charts && typeof renderStatisticsCharts === "function") {
       const leadingPages = visited.slice(0, 8).map(({page, count}) => ({
@@ -87,7 +92,13 @@
     }
     tbody.replaceChildren();
     const homePage = matches.find(({page}) => page.path === "/");
-    const ordered = homePage ? [homePage, ...matches.filter(row => row !== homePage)] : matches;
+    const comparators = {
+      "name-asc": byName,
+      "name-desc": (a, b) => byName(b, a),
+      "views-asc": (a, b) => a.count - b.count || byName(a, b),
+    };
+    const ordered = matches.filter(row => row !== homePage).sort(comparators[sort?.value] ?? byViews);
+    if (homePage) ordered.unshift(homePage);
     for (const {page, rows, count} of ordered) {
       const tr = document.createElement("tr");
       tr.toggleAttribute("data-traffic-start", page.path === "/");
@@ -116,6 +127,7 @@
   }
 
   search.addEventListener("input", render);
+  sort?.addEventListener("change", render);
   for (const control of [from, to, country]) control.addEventListener("change", render);
   render();
 })().catch(console.error);

@@ -47,6 +47,7 @@ body { font:1rem/1.6 system-ui,sans-serif; }
   <label>Von <input id="traffic-from" type="date"></label>
   <label>Bis <input id="traffic-to" type="date"></label>
   <label>Land <select id="traffic-country"><option value="">Alle Länder</option></select></label>
+  <label>Sortieren nach <select id="traffic-sort"><option value="views-desc">Aufrufe · höchste zuerst</option><option value="views-asc">Aufrufe · niedrigste zuerst</option><option value="name-asc">Seitenname A–Z</option><option value="name-desc">Seitenname Z–A</option></select></label>
 </div>
 <section class="traffic-charts" data-comparison-title="Aufrufe und Anteil je Seite" hidden><h2>Seitenaufrufe im Überblick</h2></section>
 <div class="traffic-table"><table><thead><tr><th scope="col">Seite</th><th scope="col">Aufrufe</th></tr></thead><tbody id="traffic-pages"></tbody></table></div>

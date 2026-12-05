@@ -47,6 +47,7 @@ body { font:1rem/1.6 system-ui,sans-serif; }
   <label>From <input id="traffic-from" type="date"></label>
   <label>To <input id="traffic-to" type="date"></label>
   <label>Country <select id="traffic-country"><option value="">All countries</option></select></label>
+  <label>Sort by <select id="traffic-sort"><option value="views-desc">Views · highest first</option><option value="views-asc">Views · lowest first</option><option value="name-asc">Page name A–Z</option><option value="name-desc">Page name Z–A</option></select></label>
 </div>
 <section class="traffic-charts" data-comparison-title="Views and share by page" hidden><h2>Page views at a glance</h2></section>
 <div class="traffic-table"><table><thead><tr><th scope="col">Page</th><th scope="col">Views</th></tr></thead><tbody id="traffic-pages"></tbody></table></div>
