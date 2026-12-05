@@ -200,11 +200,11 @@ function renderEntry(entry, title = entry.name) {
 }
 
 async function start() {
-  const response = await fetch("/medien-katalog.json?v=austria-radio");
+  const response = await fetch("/medien-katalog.json?v=swiss-radio-programmes");
   if (!response.ok) throw new Error("Catalogue unavailable");
   const [catalogue, destinations, rssEntries] = await Promise.all([
     response.json(),
-    fetch("/medien-anbieterziele.json?v=austria-radio")
+    fetch("/medien-anbieterziele.json?v=swiss-radio-programmes")
       .then(result => result.ok ? result.json() : {})
       .catch(() => ({})),
     section === "rss" ? fetch("/rss-verzeichnis.json?v=2").then(result => {
