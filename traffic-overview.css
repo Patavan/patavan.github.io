@@ -155,3 +155,23 @@
 .traffic-duration .traffic-bars { max-inline-size: none; }
 .traffic-duration .traffic-bars:empty { display: none; }
 .traffic-duration-amount { white-space: nowrap; }
+
+.traffic-hour-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.traffic-hour-heading label { display: grid; gap: .2rem; }
+.traffic-hour-heading select { font: inherit; max-inline-size: 100%; }
+.traffic-hour-columns {
+  max-inline-size: none;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  row-gap: .85rem;
+  overflow: visible;
+}
+.traffic-hour-columns[data-all-hours] { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+@media (max-width: 40rem) {
+  .traffic-hour-columns[data-all-hours] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

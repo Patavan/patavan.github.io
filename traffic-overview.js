@@ -33,6 +33,16 @@
     countries.split(" ").map(country => [country, region])));
   const regionName = code => code === "ZZ" ? unknown : regions.of(code);
   const time = hour => String(hour).padStart(2, "0") + ":00";
+  const endTime = hour => String(hour).padStart(2, "0") + ":59";
+  const dayPeriods = [
+    {start: 0, end: 6, name: t("Nachts", "Night")},
+    {start: 6, end: 12, name: t("Morgens", "Morning")},
+    {start: 12, end: 15, name: t("Mittags", "Midday")},
+    {start: 15, end: 18, name: t("Nachmittags", "Afternoon")},
+    {start: 18, end: 24, name: t("Abends", "Evening")},
+  ];
+  const periodLabel = period => period.name + " · " + time(period.start) + "–" + endTime(period.end - 1);
+  let shownHours = "all";
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -54,14 +64,12 @@
     return [...totals].map(([label, count]) => ({label, count}));
   }
 
-  function chart(title, rows, {columns = false, note = ""} = {}) {
-    const card = element("section", "", "traffic-overview-card");
-    card.append(element("h3", title));
-    if (note) card.append(element("p", note, "traffic-overview-note"));
-    const total = sum(rows);
-    if (!total) {
-      card.append(element("p", t("Für diesen Zeitraum liegen keine Daten vor.", "No data for this period.")));
-      return card;
+  function plot(title, rows, {
+    columns = false, total = sum(rows),
+    maximum = Math.max(1, ...rows.map(row => row.count)), showZeros = false,
+  } = {}) {
+    if (!total && !showZeros) {
+      return element("p", t("Für diesen Zeitraum liegen keine Daten vor.", "No data for this period."));
     }
     const list = element("ul", "", columns ? "traffic-columns" : "traffic-bars stats-chart-legend");
     if (columns) {
@@ -69,19 +77,19 @@
       list.tabIndex = 0;
       list.setAttribute("aria-label", title);
     }
-    const max = Math.max(...rows.map(row => row.count));
     for (const [index, {label, count}] of rows.entries()) {
       const item = element("li");
       item.style.setProperty("--chart-color", statsColors[index % statsColors.length]);
       if (columns) {
-        const description = counts.format(count) + " · " + percentages.format(count / total);
+        const share = total ? count / total : 0;
+        const description = counts.format(count) + " · " + percentages.format(share);
         const track = element("span", "", "traffic-column-track");
         const fill = element("span", "", "traffic-column-fill");
-        fill.style.setProperty("--height", (100 * count / max) + "%");
+        fill.style.setProperty("--height", (100 * count / maximum) + "%");
         track.append(fill);
         item.title = label + " · " + description;
         item.append(element("strong", counts.format(count)), track, element("span", label));
-        if (count) item.append(element("small", percentages.format(count / total)));
+        if (count) item.append(element("small", percentages.format(share)));
       } else {
         const track = element("span", "", "stats-chart-track");
         track.style.setProperty("--chart-width", (100 * count / total) + "%");
@@ -90,7 +98,56 @@
       }
       list.append(item);
     }
-    card.append(list);
+    return list;
+  }
+
+  function chart(title, rows, {columns = false, note = ""} = {}) {
+    const card = element("section", "", "traffic-overview-card");
+    card.append(element("h3", title));
+    if (note) card.append(element("p", note, "traffic-overview-note"));
+    card.append(plot(title, rows, {columns}));
+    return card;
+  }
+
+  function hourChart(hours) {
+    const title = t("Uhrzeit", "Hour");
+    const card = element("section", "", "traffic-overview-card traffic-hour-card");
+    const header = element("div", "", "traffic-hour-heading");
+    const label = element("label", t("Uhrzeit anzeigen", "Show hours"));
+    const select = element("select");
+    select.id = "traffic-hour-range";
+    label.append(select);
+    header.append(element("h3", title), label);
+    const periods = element("optgroup");
+    periods.label = t("Tageszeiten", "Times of day");
+    for (const [index, period] of dayPeriods.entries()) periods.append(new Option(periodLabel(period), "period-" + index));
+    const singles = element("optgroup");
+    singles.label = t("Einzelne Stunden", "Individual hours");
+    for (const [hour, row] of hours.entries()) {
+      singles.append(new Option(row.label + "–" + endTime(hour), "hour-" + hour));
+    }
+    select.append(new Option(t("Alle 24 Stunden", "All 24 hours"), "all"), periods, singles);
+    select.value = shownHours;
+    const output = element("div", "", "traffic-hour-output");
+    const total = sum(hours);
+    const maximum = Math.max(1, ...hours.map(row => row.count));
+    function update() {
+      shownHours = select.value;
+      const [kind, index] = shownHours.split("-");
+      const period = kind === "period" ? dayPeriods[Number(index)] : null;
+      const rows = period ? hours.slice(period.start, period.end) :
+        kind === "hour" ? hours.slice(Number(index), Number(index) + 1) : hours;
+      const list = plot(title, rows, {columns: true, total, maximum, showZeros: true});
+      list.classList.add("traffic-hour-columns");
+      list.toggleAttribute("data-all-hours", rows.length === 24);
+      output.replaceChildren(list);
+    }
+    select.addEventListener("change", update);
+    card.append(header, element("p", t(
+      "Berliner Zeit. Die Prozentanteile beziehen sich auf alle Aufrufe im gewählten Datumsbereich.",
+      "Berlin time. Percentages are based on all views in the selected date range."
+    ), "traffic-overview-note"), output);
+    update();
     return card;
   }
 
@@ -98,13 +155,8 @@
     renderTrafficWorldMap(data.countries);
     const hourMap = new Map(data.hours.map(row => [Number(row.label), row.count]));
     const hours = Array.from({length: 24}, (_, hour) => ({label: time(hour), count: hourMap.get(hour) ?? 0}));
-    const dayPeriods = t(
-      ["Nachts · 00–06 Uhr", "Morgens · 06–12 Uhr", "Mittags · 12–15 Uhr", "Nachmittags · 15–18 Uhr", "Abends · 18–24 Uhr"],
-      ["Night · 00–06", "Morning · 06–12", "Midday · 12–15", "Afternoon · 15–18", "Evening · 18–24"]
-    );
-    const boundaries = [0, 6, 12, 15, 18, 24];
-    const periods = dayPeriods.map((label, index) => ({
-      label, count: sum(hours.slice(boundaries[index], boundaries[index + 1])),
+    const periods = dayPeriods.map(period => ({
+      label: periodLabel(period), count: sum(hours.slice(period.start, period.end)),
     }));
     const byWeekday = new Map(group(data.dates, day => new Date(day + "T00:00:00Z").getUTCDay())
       .map(row => [row.label, row.count]));
@@ -123,7 +175,7 @@
       returning: t("Wiederkehrend · an mehreren Tagen", "Returning · seen on multiple days"),
     };
     content.replaceChildren(
-      chart(t("Uhrzeit", "Hour"), hours, {columns: true, note: t("Berliner Zeit", "Berlin time")}),
+      hourChart(hours),
       chart(t("Wochentage", "Days of the week"), week, {columns: true}),
       chart(t("Tageszeiten", "Times of day"), periods),
       chart(t("Aufrufe je Datum", "Views by date"), data.dates.map(row =>
