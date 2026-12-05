@@ -3,14 +3,29 @@
   display: flex;
   flex-wrap: wrap;
   align-items: end;
-  gap: .7rem;
+  justify-content: center;
+  gap: .7rem 1rem;
   padding: .8rem 1rem;
   border-radius: .75rem;
   background: light-dark(#eaf2fc, #253853);
 }
 .traffic-overview-controls label { display: grid; gap: .25rem; }
-.traffic-overview-controls input { font: inherit; max-inline-size: 100%; }
-.traffic-overview-controls p { margin: 0; align-self: center; }
+.traffic-overview-controls input {
+  box-sizing: border-box;
+  min-block-size: 2.65rem;
+  font: inherit;
+  max-inline-size: 100%;
+}
+.traffic-overview-controls p {
+  display: grid;
+  align-items: center;
+  min-block-size: 2.65rem;
+  margin: 0;
+  text-align: center;
+}
+@media (max-width: 34rem) {
+  .traffic-overview-controls p { flex-basis: 100%; min-block-size: 0; }
+}
 .traffic-overview-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
