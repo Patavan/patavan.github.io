@@ -200,11 +200,11 @@ function renderEntry(entry, title = entry.name) {
 }
 
 async function start() {
-  const response = await fetch("/medien-katalog.json?v=radiofabrik-pinzgau");
+  const response = await fetch("/medien-katalog.json?v=agora-nostalgie");
   if (!response.ok) throw new Error("Catalogue unavailable");
   const [catalogue, destinations, rssEntries] = await Promise.all([
     response.json(),
-    fetch("/medien-anbieterziele.json?v=radiofabrik-pinzgau")
+    fetch("/medien-anbieterziele.json?v=agora-nostalgie")
       .then(result => result.ok ? result.json() : {})
       .catch(() => ({})),
     section === "rss" ? fetch("/rss-verzeichnis.json?v=news-tech-feeds").then(result => {
