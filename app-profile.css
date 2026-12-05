@@ -21,7 +21,9 @@
 .app-profile-grid > div {
   padding: .65rem .8rem;
   border-radius: .55rem;
-  background: light-dark(#fff, #2c3b53);
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--panel-start, #eff5fb) 48%, light-dark(white, #243149)),
+    var(--panel-end, light-dark(#f4f8ff, #2c3b53)));
   overflow-wrap: anywhere;
 }
 .app-profile-grid dt {
@@ -127,6 +129,10 @@
   background: var(--status-bg);
   color: var(--status-text);
 }
+.app-profile-grid > div[data-state] {
+  background: linear-gradient(135deg, var(--status-bg),
+    color-mix(in srgb, var(--status-bg) 67%, var(--panel-end)));
+}
 .app-profile [data-state="pending"] {
   --status-border: light-dark(#d9b866, #a48642);
   --status-bg: light-dark(#fff3ce, #483b20);
@@ -169,7 +175,8 @@
   padding: .85rem;
   border-color: color-mix(in srgb, var(--price-accent) 35%, transparent);
   border-block-start: .2rem solid var(--price-accent);
-  background: linear-gradient(155deg, var(--price-surface), light-dark(#fff, #202c33));
+  background: linear-gradient(135deg, var(--price-surface),
+    color-mix(in srgb, var(--price-surface) 40%, var(--panel-end)));
   color: inherit;
 }
 .app-profile-section[data-theme="pricing"] [data-state="confirmed"]:nth-child(4n + 2) {
@@ -219,7 +226,9 @@
   border: 1px solid light-dark(#c6d6e5, #566682);
   border-radius: .6rem;
   padding: .8rem 1rem;
-  background: light-dark(#ffffffc9, #182738b8);
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--panel-start) 45%, light-dark(white, #263248)),
+    var(--panel-end));
 }
 .app-profile-feature-grid h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
 .app-profile-feature-grid p { margin: 0; line-height: 1.55; }
@@ -384,8 +393,13 @@
   list-style: none;
 }
 .app-profile-showcase-list > li {
-  border-block-start: 1px solid light-dark(#c9a9be, #77546d);
-  padding-block: .7rem;
+  margin-block-end: .45rem;
+  padding: .65rem .8rem;
+  border: 1px solid light-dark(#d5b9c9, #77546d);
+  border-radius: .6rem;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--panel-start) 66%, light-dark(white, #392940)),
+    var(--panel-end));
 }
 .app-profile-showcase-row {
   display: grid;
