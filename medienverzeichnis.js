@@ -207,7 +207,7 @@ async function start() {
     fetch("/medien-anbieterziele.json?v=radio-shows-252")
       .then(result => result.ok ? result.json() : {})
       .catch(() => ({})),
-    section === "rss" ? fetch("/rss-verzeichnis.json?v=welt-rss-18").then(result => {
+    section === "rss" ? fetch("/rss-verzeichnis.json?v=rss-press-dach").then(result => {
       if (!result.ok) throw new Error("RSS directory unavailable");
       return result.json();
     }) : Promise.resolve(null),
