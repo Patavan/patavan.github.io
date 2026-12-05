@@ -10,10 +10,13 @@ for (const tile of document.querySelectorAll(".link-group li > a[href], .hero-ap
   const area = /^\/medienverzeichnis(?:\.en)?\.html$/.test(url.pathname) && url.origin === location.origin
     ? url.searchParams.get("bereich")
     : null;
-  const badge = document.createElement("span");
-  badge.className = "tile-count";
-  tile.classList.add("has-tile-count");
-  tile.append(badge);
+  let badge = tile.querySelector(".tile-count");
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "tile-count";
+    tile.classList.add("has-tile-count");
+    tile.append(badge);
+  }
   if (tile.closest("[data-weather-sources]")) {
     weatherBadges.set(tile.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-"), badge);
     badge.textContent = "1";
@@ -49,7 +52,7 @@ async function loadTileCounts() {
   for (const [area, badge] of directoryBadges) {
     if (area !== "rss") badge.textContent = tileNumber.format(totals.get(area) ?? 0);
   }
-  return [...totals.values()].reduce((sum, count) => sum + count, 0);
+  return [...totals].reduce((sum, [area, count]) => sum + (area === "rss" ? 0 : count), 0);
 }
 
 async function loadFeedCount() {
