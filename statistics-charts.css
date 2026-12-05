@@ -126,3 +126,27 @@ a.stats-value:is(:hover, :focus-visible) .stats-value-count { text-decoration: u
 .station-more { padding:.55rem .85rem; border:1px solid #aebed9; border-radius:.55rem; font:inherit; cursor:pointer; }
 @media (max-width:560px) { .station-controls { grid-template-columns:1fr; } }
 [data-weather-detail] > .station-link-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.45rem; max-inline-size:none; padding:0; list-style:none; }
+
+.vpn-country-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+  margin-block: 1.15rem;
+}
+.vpn-country-card {
+  min-inline-size: 0;
+  padding: .9rem;
+  border: 1px solid light-dark(#c6d6e8, #465675);
+  border-radius: .85rem;
+  background: light-dark(#f4f8fc, #253247);
+}
+.vpn-country-card dt { display: flex; align-items: baseline; gap: .5rem; font-size: 1.1rem; font-weight: 750; }
+.vpn-country-card dd { margin-inline: 0; }
+.vpn-country-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-block: .75rem; }
+.vpn-country-metrics span { display: grid; padding: .42rem .65rem; border-radius: .6rem; background: light-dark(#fff, #202b3e); font-size: .85rem; }
+.vpn-country-metrics strong { font-size: 1.4rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.vpn-country-split { block-size: .4rem; border-radius: .5rem; overflow: hidden; background: #956bb7; }
+.vpn-country-split span { display: block; block-size: 100%; background: #378866; }
+.vpn-country-costs { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: .55rem .75rem; font-size: .8rem; }
+.vpn-country-costs [data-plan-cost] { margin-inline-start: 0; }
+.vpn-country-action { padding-block-start: .55rem; border-block-start: 1px solid light-dark(#dce5ef, #465675); font-size: .86rem; }

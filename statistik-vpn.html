@@ -21,8 +21,8 @@ h2 { margin-top: 1.65rem; }
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
 <script src="/statistics-charts.js?v=percent-2" defer></script>
-<script src="/inventory-statistics.js?v=vpn-list-1" defer></script>
-<link rel="stylesheet" href="/statistics-charts.css?v=vpn-list-1">
+<script src="/inventory-statistics.js?v=vpn-country-cards" defer></script>
+<link rel="stylesheet" href="/statistics-charts.css?v=vpn-country-cards">
 </head>
 <body>
 <header class="site-header">
@@ -36,10 +36,37 @@ h2 { margin-top: 1.65rem; }
 <section aria-labelledby="vpn-statistics" data-inventory="vpn" data-source="/vpn-server.html">
 <h2 id="vpn-statistics">VPN</h2>
 <dl class="stats-totals"><div><dt>Tarife je Land gezählt</dt><dd data-vpn-total>50</dd></div><div><dt>Unterschiedliche Anbieter</dt><dd data-vpn-providers>–</dd></div></dl>
-<dl class="stats-totals">
-<div data-country="de"><dt>Deutschland</dt><dd class="vpn-statistic-count" data-vpn-count>18 Anbieter · 19 Tarife</dd><dd class="vpn-statistic-count" data-vpn-cost></dd></div>
-<div data-country="at"><dt>Österreich</dt><dd class="vpn-statistic-count" data-vpn-count>13 Anbieter · 13 Tarife</dd><dd class="vpn-statistic-count" data-vpn-cost></dd></div>
-<div data-country="ch"><dt>Schweiz</dt><dd class="vpn-statistic-count" data-vpn-count>17 Anbieter · 18 Tarife</dd><dd class="vpn-statistic-count" data-vpn-cost></dd></div>
+<dl class="vpn-country-grid">
+<div class="vpn-country-card" data-country="de">
+<dt><span aria-hidden="true">🇩🇪</span> <a data-vpn-country-link href="/vpn-server.html?land=de">Deutschland</a></dt>
+<dd class="vpn-country-metrics">
+  <span><strong data-vpn-provider-count>18</strong>Anbieter</span>
+  <span><strong data-vpn-plan-count>19</strong>Tarife</span>
+</dd>
+<dd class="vpn-country-split" aria-hidden="true"><span style="inline-size:26.3158%"></span></dd>
+<dd class="vpn-country-costs"><span data-plan-cost="free"><strong data-vpn-free>5</strong> Kostenlos</span> <span data-plan-cost="paid"><strong data-vpn-paid>14</strong> Kostenpflichtig</span></dd>
+<dd class="vpn-country-action"><a href="/vpn-server.html?land=de">Tarife im Verzeichnis ansehen <span aria-hidden="true">→</span></a></dd>
+</div>
+<div class="vpn-country-card" data-country="at">
+<dt><span aria-hidden="true">🇦🇹</span> <a data-vpn-country-link href="/vpn-server.html?land=at">Österreich</a></dt>
+<dd class="vpn-country-metrics">
+  <span><strong data-vpn-provider-count>13</strong>Anbieter</span>
+  <span><strong data-vpn-plan-count>13</strong>Tarife</span>
+</dd>
+<dd class="vpn-country-split" aria-hidden="true"><span style="inline-size:0.0000%"></span></dd>
+<dd class="vpn-country-costs"><span data-plan-cost="free"><strong data-vpn-free>0</strong> Kostenlos</span> <span data-plan-cost="paid"><strong data-vpn-paid>13</strong> Kostenpflichtig</span></dd>
+<dd class="vpn-country-action"><a href="/vpn-server.html?land=at">Tarife im Verzeichnis ansehen <span aria-hidden="true">→</span></a></dd>
+</div>
+<div class="vpn-country-card" data-country="ch">
+<dt><span aria-hidden="true">🇨🇭</span> <a data-vpn-country-link href="/vpn-server.html?land=ch">Schweiz</a></dt>
+<dd class="vpn-country-metrics">
+  <span><strong data-vpn-provider-count>17</strong>Anbieter</span>
+  <span><strong data-vpn-plan-count>18</strong>Tarife</span>
+</dd>
+<dd class="vpn-country-split" aria-hidden="true"><span style="inline-size:22.2222%"></span></dd>
+<dd class="vpn-country-costs"><span data-plan-cost="free"><strong data-vpn-free>4</strong> Kostenlos</span> <span data-plan-cost="paid"><strong data-vpn-paid>14</strong> Kostenpflichtig</span></dd>
+<dd class="vpn-country-action"><a href="/vpn-server.html?land=ch">Tarife im Verzeichnis ansehen <span aria-hidden="true">→</span></a></dd>
+</div>
 </dl>
 <p><a href="/vpn-server.html">Zum VPN-Verzeichnis</a></p>
 <h3>Tarife nach Land</h3>
