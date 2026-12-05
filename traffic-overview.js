@@ -1,11 +1,9 @@
 "use strict";
 
-(() => {
+(async () => {
   const section = document.querySelector("[data-traffic-overview]");
   if (!section) return;
-  const language = document.documentElement.lang;
-  const english = language.startsWith("en");
-  const t = (de, en) => english ? en : de;
+  const {language, t} = await window.moFeatureTranslation;
   const counts = new Intl.NumberFormat(language);
   const percentages = new Intl.NumberFormat(language, {style: "percent", maximumFractionDigits: 2});
   const dates = new Intl.DateTimeFormat(language, {dateStyle: "medium", timeZone: "UTC"});
@@ -23,7 +21,8 @@
   if (params.get("from")) from.value = params.get("from");
   if (params.get("to")) to.value = params.get("to");
   const unknown = t("Unbekannt", "Unknown");
-  const weekdays = t(["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
+  const weekdayFormat = new Intl.DateTimeFormat(language, {weekday: "short", timeZone: "UTC"});
+  const weekdays = Array.from({length: 7}, (_, day) => weekdayFormat.format(Date.UTC(2024, 0, 7 + day)));
 
   // Country groupings derived from Unicode CLDR territory containment.
   const groups = {
@@ -39,7 +38,7 @@
     countries.split(" ").map(country => [country, region])));
   const regionName = code => code === "ZZ" ? unknown : regions.of(code);
   if (countryPage && validCountry) {
-    const title = t("Zugriffsstatistik · ", "Traffic statistics · ") + regionName(countryCode);
+    const title = t("Zugriffsstatistik", "Traffic statistics") + " · " + regionName(countryCode);
     document.querySelector("main h1").textContent = title;
     document.title = title + " · MO Apps";
   }
@@ -239,12 +238,15 @@
   const durationStatus = duration?.querySelector("[role=status]");
   const durationRows = duration?.querySelector("ul");
 
+  const secondsFormat = new Intl.NumberFormat(language, {style: "unit", unit: "second"});
+  const minutesFormat = new Intl.NumberFormat(language, {style: "unit", unit: "minute"});
+
   function formatDuration(seconds) {
     const rounded = Math.round(seconds);
     const minutes = Math.floor(rounded / 60);
     const remainder = rounded % 60;
-    const brief = counts.format(remainder) + t(" Sek.", " sec");
-    return minutes ? counts.format(minutes) + t(" Min. ", " min ") + brief : brief;
+    const brief = secondsFormat.format(remainder);
+    return minutes ? minutesFormat.format(minutes) + " " + brief : brief;
   }
 
   async function loadDuration(params, current) {
@@ -265,8 +267,9 @@
       }
       const seconds = data.reduce((total, row) => total + row.seconds, 0);
       durationStatus.textContent = t(
-        "Durchschnitt: " + formatDuration(seconds / samples) + " · " + counts.format(samples) + " gemessene Aufrufe",
-        "Average: " + formatDuration(seconds / samples) + " · " + counts.format(samples) + " measured views"
+        "Durchschnitt: {duration} · {count} gemessene Aufrufe",
+        "Average: {duration} · {count} measured views",
+        {duration: formatDuration(seconds / samples), count: counts.format(samples)}
       );
       const rows = data.map(row => ({...row, average: row.seconds / row.samples}))
         .sort((a, b) => b.average - a.average);
@@ -276,7 +279,7 @@
         item.style.setProperty("--chart-color", statsColors[index % statsColors.length]);
         const label = row.page === "/" ? t("Startseite", "Home page") : (names.get(row.page) ?? row.page);
         const value = element("strong", formatDuration(row.average), "traffic-duration-amount");
-        value.title = t(counts.format(row.samples) + " gemessene Aufrufe", counts.format(row.samples) + " measured views");
+        value.title = t("{count} gemessene Aufrufe", "{count} measured views", {count: counts.format(row.samples)});
         const track = element("span", "", "stats-chart-track");
         track.style.setProperty("--chart-width", (100 * row.average / maximum) + "%");
         track.setAttribute("aria-hidden", "true");
@@ -331,8 +334,8 @@
       if (current !== sequence) return;
       render(data, names);
       status.textContent = t(
-        counts.format(sum(data.dates)) + " Aufrufe im gewählten Zeitraum",
-        counts.format(sum(data.dates)) + " views in the selected period"
+        "{count} Aufrufe im gewählten Zeitraum", "{count} views in the selected period",
+        {count: counts.format(sum(data.dates))}
       );
     } catch {
       if (current === sequence) status.textContent = t("Die Auswertung ist gerade nicht erreichbar.", "Statistics are temporarily unavailable.");

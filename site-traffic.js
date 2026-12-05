@@ -1,12 +1,17 @@
 "use strict";
 
 (async () => {
-  const language = document.documentElement.lang;
-  const english = language.startsWith("en");
+  const {language, t} = (await window.moFeatureTranslation) ?? {
+    language: document.documentElement.lang,
+    t(de, en, values = {}) {
+      return (document.documentElement.lang.startsWith("en") ? en : de)
+        .replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
+    },
+  };
   const number = new Intl.NumberFormat(language);
   const titleSort = new Intl.Collator(language);
   const regions = new Intl.DisplayNames(language, { type: "region" });
-  const countryName = code => code === "ZZ" ? (english ? "Unknown" : "Unbekannt") : regions.of(code);
+  const countryName = code => code === "ZZ" ? (t("Unbekannt", "Unknown")) : regions.of(code);
   const report = document.querySelector("[data-traffic-report]");
   const home = document.querySelector("[data-traffic-home]");
   const status = document.querySelector("#traffic-status");
@@ -151,7 +156,7 @@
   const preferenceStatus = document.querySelector("#traffic-browser-status");
   const banner = document.querySelector("[data-traffic-consent]");
   const bannerStatus = banner?.querySelector("[role=status]");
-  const failure = english ? "Your choice could not be saved yet." : "Die Auswahl konnte noch nicht gespeichert werden.";
+  const failure = t("Die Auswahl konnte noch nicht gespeichert werden.", "Your choice could not be saved yet.");
 
   if (preference && preferenceStatus) {
     preference.disabled = !service;
@@ -235,7 +240,7 @@
     return element;
   }
 
-  const pageTitle = page => page.path === "/" ? (english ? "Home page" : "Startseite") : page.title;
+  const pageTitle = page => page.path === "/" ? (t("Startseite", "Home page")) : page.title;
 
   const byName = (a, b) => titleSort.compare(pageTitle(a.page), pageTitle(b.page)) ||
     titleSort.compare(a.page.path, b.page.path);
@@ -263,10 +268,11 @@
       }));
       const remainder = total - leadingPages.reduce((sum, row) => sum + row.count, 0);
       if (remainder) {
-        leadingPages.push({label: english ? "Other pages" : "Weitere Seiten", count: remainder});
+        leadingPages.push({label: t("Weitere Seiten", "Other pages"), count: remainder});
       }
       charts.hidden = !total;
-      renderStatisticsCharts(charts, leadingPages, english ? "Share of page views" : "Anteil an den Seitenaufrufen");
+      charts.dataset.comparisonTitle = t("Aufrufe und Anteil je Seite", "Views and share by page");
+      renderStatisticsCharts(charts, leadingPages, t("Anteil an den Seitenaufrufen", "Share of page views"));
     }
     tbody.replaceChildren();
     const homePage = matches.find(({page}) => page.path === "/");
@@ -286,7 +292,7 @@
       const dailyRows = rows.filter(row => row.day);
       if (dailyRows.length) {
         const details = cell(title, "details", "");
-        cell(details, "summary", english ? "By date and country" : "Nach Datum und Land");
+        cell(details, "summary", t("Nach Datum und Land", "By date and country"));
         const list = cell(details, "ul", "");
         for (const row of dailyRows) {
           cell(list, "li", `${row.day} · ${countryName(row.country)} · ${number.format(row.count)}`);
@@ -299,9 +305,9 @@
     const pageCount = number.format(matches.length);
     if (views) {
       const formattedTotal = number.format(total);
-      status.textContent = english ? `${pageCount} pages · ${formattedTotal} views` : `${pageCount} Seiten · ${formattedTotal} Aufrufe`;
+      status.textContent = t("{pages} Seiten · {total} Aufrufe", "{pages} pages · {total} views", {pages: pageCount, total: formattedTotal});
     } else {
-      status.textContent = english ? `${pageCount} pages · Counter not connected` : `${pageCount} Seiten · Zähler noch nicht verbunden`;
+      status.textContent = t("{pages} Seiten · Zähler noch nicht verbunden", "{pages} pages · Counter not connected", {pages: pageCount});
     }
   }
 

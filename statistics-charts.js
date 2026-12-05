@@ -1,10 +1,11 @@
 "use strict";
 
 const statsEnglish = document.documentElement.lang.startsWith("en");
-const statsFormat = new Intl.NumberFormat(document.documentElement.lang);
+const statsLocale = window.moFeatureLocale || document.documentElement.lang;
+const statsFormat = new Intl.NumberFormat(statsLocale);
 const statsColors = ["#237a70", "#375eb2", "#8649a1", "#b25217", "#b33469", "#557520", "#8c5a14", "#276d94", "#6750a4"];
 
-const statsPercentFormat = new Intl.NumberFormat(document.documentElement.lang, {
+const statsPercentFormat = new Intl.NumberFormat(statsLocale, {
   style: "percent", maximumFractionDigits: 2,
 });
 
@@ -37,7 +38,7 @@ function renderStatisticsCharts(section, rows, caption, hasBars = false) {
   const panel = document.createElement("figure");
   panel.className = "stats-visuals";
   const title = document.createElement("figcaption");
-  title.textContent = `${caption} · ${statsFormat.format(sum)} = 100 %`;
+  title.textContent = `${caption} · ${statsFormat.format(sum)} = ${statsPercentFormat.format(1)}`;
   const pie = document.createElement("div");
   pie.className = "stats-pie";
   pie.setAttribute("aria-hidden", "true");

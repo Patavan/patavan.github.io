@@ -6,7 +6,9 @@
   const {pages, links} = await request.json();
   const current = new URL(location.href);
   const ownStamp = pageStamp(current);
-  const english = document.documentElement.lang.startsWith("en");
+  const {t} = (await window.moFeatureTranslation) ?? {
+    t: (de, en) => document.documentElement.lang.startsWith("en") ? en : de,
+  };
   const home = /^\/(?:index(?:\.en)?\.html)?$/.test(current.pathname);
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
@@ -38,8 +40,8 @@
     return true;
   }
 
-  const pageLabel = english ? "Last edited, Berlin time" : "Zuletzt bearbeitet, Berliner Zeit";
-  const linkLabel = english ? "Link last edited on our site, Berlin time" : "Link bei uns zuletzt bearbeitet, Berliner Zeit";
+  const pageLabel = t("Zuletzt bearbeitet, Berliner Zeit", "Last edited, Berlin time");
+  const linkLabel = t("Link bei uns zuletzt bearbeitet, Berliner Zeit", "Link last edited on our site, Berlin time");
   const siteBadge = document.createElement("time");
   siteBadge.className = "site-edited-badge";
   if (writeTime(siteBadge, ownStamp, pageLabel)) {

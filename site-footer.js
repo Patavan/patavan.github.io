@@ -5,6 +5,23 @@ for (const year of document.querySelectorAll("[data-copyright-year]")) {
 const selectedLocale = new URLSearchParams(location.search).get("lang");
 const supportedLocales = new Set(["zh-CN", "ru", "ar", "he", "it", "es", "pt", "fr", "el", "ja", "nl", "no"]);
 
+const featureLanguage = supportedLocales.has(selectedLocale) || ["en-US", "de-BE", "nl-BE", "fr-BE"].includes(selectedLocale)
+  ? selectedLocale : document.documentElement.lang;
+const featureCode = featureLanguage === "zh-CN" ? featureLanguage : featureLanguage.split("-")[0];
+window.moFeatureLocale = featureLanguage;
+window.moFeatureDictionary = supportedLocales.has(featureCode)
+  ? fetch("/feature-locales.json?v=1").then(response => response.ok ? response.json() : {})
+      .then(locales => locales[featureCode] || {}).catch(() => ({}))
+  : Promise.resolve({});
+window.moFeatureTranslation = window.moFeatureDictionary.then(dictionary => {
+  function t(de, en, values = {}) {
+    const label = featureCode === "de" ? de : dictionary[en] || en;
+    return label.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
+  }
+  window.moFeatureText = t;
+  return {language: featureLanguage, t};
+});
+
 async function applyLocale(locale) {
   const languageCode = locale === "zh-CN" ? locale : locale.split("-")[0];
   const ideaLabels = {"ar": ["أرسل فكرة", "عبر البريد الإلكتروني"], "he": ["שליחת רעיון", "בדוא״ל"], "ru": ["Предложить идею", "По электронной почте"], "zh-CN": ["提交创意", "通过电子邮件"], "es": ["Enviar una idea", "Por correo electrónico"], "it": ["Invia un’idea", "Via email"], "pt": ["Enviar uma ideia", "Por e-mail"], "fr": ["Proposer une idée", "Par e-mail"], "el": ["Υποβολή ιδέας", "Μέσω email"], "ja": ["アイデアを送る", "メールで送信"], "nl": ["Dien een idee in", "Per e-mail"], "no": ["Send inn en idé", "På e-post"]};
@@ -37,6 +54,7 @@ async function applyLocale(locale) {
       }
     }
   }
+  Object.assign(dictionary, await window.moFeatureDictionary);
   document.documentElement.lang = locale;
   if (locale === "ar" || locale === "he") document.documentElement.dir = "rtl";
 
@@ -64,7 +82,7 @@ async function applyLocale(locale) {
     }
   }
 
-  for (const section of document.querySelectorAll("title, .site-header, main, .page-nav, .site-feedback, .site-ideas, .language-group > p")) translate(section);
+  for (const section of document.querySelectorAll("title, .site-header, main, .page-nav, .site-feedback, .site-ideas, .language-group > p, [data-traffic-consent]")) translate(section);
   if (Object.keys(dictionary).length) {
     for (const history of document.querySelectorAll(".dev-history[lang=de]")) history.lang = locale;
   }
@@ -152,9 +170,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 if (document.querySelector("main")) {
   const traffic = document.createElement("script");
-  traffic.src = "/site-traffic.js?v=traffic-duration-4";
+  traffic.src = "/site-traffic.js?v=localized-1";
   document.head.append(traffic);
   const edited = document.createElement("script");
-  edited.src = "/site-last-edited.js?v=1";
+  edited.src = "/site-last-edited.js?v=localized-1";
   document.head.append(edited);
 }
