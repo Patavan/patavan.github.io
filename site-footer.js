@@ -94,3 +94,64 @@ async function applyLocale(locale) {
 if ((!selectedLocale && location.pathname === "/versionen.en.html") || supportedLocales.has(selectedLocale) || ["en-US", "de-BE", "nl-BE", "fr-BE"].includes(selectedLocale)) {
   applyLocale(selectedLocale || "en").catch(console.error);
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const pageLocale = selectedLocale || document.documentElement.lang;
+  const languageCode = pageLocale.toLowerCase().split("-")[0];
+  const labels = {
+    de: ["Zurück", "Zur Startseite"], en: ["Back", "Home"],
+    fr: ["Retour", "Accueil"], it: ["Indietro", "Home"], es: ["Volver", "Inicio"],
+    pt: ["Voltar", "Início"], nl: ["Terug", "Startpagina"], no: ["Tilbake", "Forside"],
+    el: ["Πίσω", "Αρχική"], ru: ["Назад", "Главная"], ar: ["رجوع", "الرئيسية"],
+    he: ["חזרה", "דף הבית"], ja: ["戻る", "ホーム"], zh: ["返回", "首页"],
+  };
+  const [backLabel, homeLabel] = labels[languageCode] || labels.en;
+  const englishPage = location.pathname.endsWith(".en.html");
+  const homeUrl = new URL(englishPage ? "/index.en.html" : "/", location.origin);
+  if (selectedLocale) homeUrl.searchParams.set("lang", selectedLocale);
+  const navigations = [...document.querySelectorAll("nav.page-nav")];
+  const mainContent = document.querySelector("main");
+  if (!navigations.length && mainContent) {
+    const nav = document.createElement("nav");
+    nav.className = "page-nav";
+    nav.setAttribute("aria-label", `${backLabel} / ${homeLabel}`);
+    mainContent.before(nav);
+    navigations.push(nav);
+  }
+
+  for (const nav of navigations) {
+    const previousBack = nav.querySelector("[data-stats-back], [data-media-back]");
+    const back = document.createElement("a");
+    back.href = previousBack?.href || homeUrl.href;
+    back.textContent = `← ${backLabel}`;
+    back.dataset.siteBack = "";
+    back.addEventListener("click", event => {
+      if (history.length < 2 || !document.referrer ||
+          event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.back();
+    });
+
+    const home = document.createElement("a");
+    home.href = homeUrl.href;
+    home.textContent = homeLabel;
+    home.dataset.siteHome = "";
+    home.addEventListener("click", event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const isHome = /^\/(?:index(?:\.en)?\.html)?$/.test(location.pathname);
+      if (isHome && new URL(home.href).search === location.search) {
+        event.preventDefault();
+        if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+        window.scrollTo(0, 0);
+      }
+    });
+
+    for (const link of [...nav.children]) {
+      if (link === previousBack || link.matches("a[data-media-home], a[data-site-home], a[data-site-back]") ||
+          (link.matches("a[href]") && /^\/(?:index(?:\.en)?\.html)?$/.test(new URL(link.href).pathname))) {
+        link.remove();
+      }
+    }
+    nav.prepend(back, document.createTextNode(" "), home);
+  }
+});

@@ -29,47 +29,47 @@ async function updateInventory() {
   if (inventory.dataset.inventory === "weather") {
     const sources = [...directory.querySelectorAll("[data-weather-sources] > li > a")];
     if (!sources.length) return;
-    inventory.querySelector("[data-total]").textContent = number.format(sources.length);
+    const total = inventory.querySelector("[data-total]");
+    if (total) total.textContent = number.format(sources.length);
     const list = inventory.querySelector("[data-weather-list]");
+    const detailRoute = statsEnglish ? "/wetterquelle.en.html" : "/wetterquelle.html";
     const rows = sources.map(source => {
       const label = source.textContent.trim();
       const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-      const item = document.createElement("li");
-      const details = document.createElement("details");
-      details.id = `wetter-${slug}`;
-      const summary = document.createElement("summary");
-      summary.textContent = label;
-      const stationCount = document.createElement("p");
-      stationCount.textContent = statsEnglish
-        ? "Station count: no verified total recorded"
-        : "Messstationen: keine bestätigte Gesamtzahl erfasst";
-      const link = document.createElement("a");
-      link.href = new URL(source.getAttribute("href"), location.origin).href;
-      link.textContent = statsEnglish ? "Open provider" : "Anbieter öffnen";
-      details.append(summary, stationCount, link);
-
-      if (slug === "holfuy") {
-        const stationHelp = document.createElement("p");
-        const stationLink = document.createElement("a");
-        stationLink.href = "https://holfuy.com/en/support/find-holfuy-station-id";
-        stationLink.textContent = statsEnglish ? "Find a Holfuy station" : "Holfuy-Station finden";
-        stationHelp.append(stationLink);
-        details.append(stationHelp);
-      }
-      item.append(details);
-      return { label, href: `#${details.id}`, count: 1, item, details };
+      return {
+        label, slug, count: 1,
+        href: `${detailRoute}?anbieter=${encodeURIComponent(slug)}`,
+        provider: new URL(source.getAttribute("href"), location.origin).href,
+      };
     });
-    list.replaceChildren(...rows.map(row => row.item));
+
+    if (inventory.hasAttribute("data-weather-detail")) {
+      const slug = new URLSearchParams(location.search).get("anbieter");
+      const source = rows.find(row => row.slug === slug);
+      if (!source) return;
+      document.querySelector("h1").textContent = source.label;
+      document.title = `${source.label} · MO Apps`;
+      const provider = inventory.querySelector("[data-weather-provider]");
+      provider.href = source.provider;
+      const stationHelp = inventory.querySelector("[data-weather-help]");
+      stationHelp.hidden = slug !== "holfuy";
+      inventory.hidden = false;
+      inventory.previousElementSibling.hidden = true;
+      return;
+    }
+
+    list.replaceChildren(...rows.map(row => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.textContent = row.label;
+      link.href = row.href;
+      item.append(link);
+      return item;
+    }));
     list.hidden = false;
     renderStatisticsCharts(inventory, rows, statsEnglish
       ? "Published weather sources by provider"
       : "Veröffentlichte Wetterquellen je Anbieter");
-    function openWeatherSource() {
-      const row = rows.find(row => row.href === location.hash);
-      if (row) row.details.open = true;
-    }
-    openWeatherSource();
-    window.addEventListener("hashchange", openWeatherSource);
     return;
   }
 
