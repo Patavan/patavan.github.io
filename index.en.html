@@ -554,12 +554,14 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .app-channel-icon {
   display: grid;
   place-items: center;
-  inline-size: 30px;
-  block-size: 30px;
+  justify-self: center;
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
+  margin-block-end: .45rem;
   border-radius: .45rem;
   overflow: hidden;
 }
-.app-channel-icon img { display: block; object-fit: contain; }
+.app-channel-icon img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
 .app-channel-icon[data-fallback] {
   background: linear-gradient(135deg, #8549a6, #a63b66);
   color: #fff;
@@ -569,7 +571,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 </style>
 <link rel="stylesheet" href="/home-tile-icons.css?v=2">
-<script src="/publikationskanaele.js?v=channel-icons" defer></script>
+<script src="/publikationskanaele.js?v=aligned-channel-icons" defer></script>
 <script src="/tile-counts.js?v=statistics-timestamps" defer></script>
 <script src="/site-footer.js?v=search-top20" defer></script>
 </head>

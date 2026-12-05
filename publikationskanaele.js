@@ -44,8 +44,7 @@
         } else {
           fallback();
         }
-        name.textContent = channel.name;
-        link.append(emblem, name);
+        link.append(emblem, document.createTextNode(channel.name));
         row.append(link);
         fragment.append(row);
         continue;
