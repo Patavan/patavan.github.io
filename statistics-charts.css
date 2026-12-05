@@ -170,3 +170,46 @@ a.stats-value:is(:hover, :focus-visible) .stats-value-count { text-decoration: u
 .vpn-country-costs [data-plan-cost] > span { grid-column: 1 / -1; overflow-wrap: anywhere; }
 .vpn-country-costs strong { font-size: 1.15rem; }
 .vpn-country-costs small { justify-self: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+[data-inventory="apps"] .stats-detail { overflow: clip; }
+[data-inventory="apps"] .stats-detail summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .8rem 1rem;
+  background: light-dark(#edf2fc, #273953);
+}
+[data-inventory="apps"] .stats-detail summary::before {
+  content: "▸";
+  color: light-dark(#405b8b, #bad0f5);
+}
+[data-inventory="apps"] .stats-detail[open] summary::before { content: "▾"; }
+[data-inventory="apps"] .stats-detail-count {
+  margin-inline-start: auto;
+  padding: .1rem .6rem;
+  border-radius: 1rem;
+  background: light-dark(#dce7fa, #182740);
+  font-variant-numeric: tabular-nums;
+}
+[data-inventory="apps"] .stats-detail ul { max-inline-size: none; padding: .35rem .7rem .65rem; }
+[data-inventory="apps"] .stats-detail li {
+  align-items: center;
+  gap: .35rem 1rem;
+  padding: .55rem .65rem;
+  border: 0;
+  border-radius: .45rem;
+}
+[data-inventory="apps"] .stats-detail li:nth-child(even) { background: light-dark(#f4f7fc, #222e42); }
+[data-inventory="apps"] .stats-detail li > a { font-weight: 650; overflow-wrap: anywhere; }
+[data-inventory="apps"] .stats-app-platforms {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+}
+[data-inventory="apps"] .stats-app-platforms > span {
+  padding: .1rem .45rem;
+  border-radius: .4rem;
+  background: light-dark(#e3edff, #30496c);
+}
+[data-inventory="apps"] [data-device="iPad"] { background: light-dark(#e3f3ed, #244c41); }
+[data-inventory="apps"] [data-device="Mac"] { background: light-dark(#f1e8fa, #48385f); }

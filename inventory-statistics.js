@@ -23,13 +23,23 @@ function makeInventoryList(title, rows) {
   count.setAttribute("aria-label", `${count.textContent} ${statsEnglish ? "entries" : "Einträge"}`);
   summary.append(name, document.createTextNode(" "), count);
   const list = document.createElement("ul");
-  for (const { label, href, note, cost } of rows) {
+  for (const { label, href, note, cost, platforms } of rows) {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.textContent = label;
     link.href = href;
     item.append(link);
-    if (note) {
+    if (platforms?.length) {
+      const badges = document.createElement("span");
+      badges.className = "stats-app-platforms";
+      for (const platform of platforms) {
+        const badge = document.createElement("span");
+        badge.dataset.device = platform;
+        badge.textContent = platform;
+        badges.append(badge);
+      }
+      item.append(badges);
+    } else if (note) {
       const description = document.createElement("span");
       description.textContent = note;
       if (cost) description.dataset.planCost = cost;
@@ -103,7 +113,7 @@ async function updateInventory() {
     const details = inventory.querySelector("[data-inventory-details]");
     const sortedApps = [...apps].sort((a, b) => a.name.localeCompare(b.name, language));
     const appRows = records => records.map(app => ({
-      label: app.name, href: app.storeURL, note: app.platforms.join(" · "),
+      label: app.name, href: app.storeURL, platforms: app.platforms,
     }));
     details.append(makeInventoryList(statsEnglish ? "All apps" : "Alle Apps", appRows(sortedApps)));
     const rows = [...inventory.querySelectorAll("[data-platform]")].map(cell => {
