@@ -42,6 +42,53 @@
 
   const eligible = () => Boolean(browserChoice?.token && !browserChoice.revoked && browserChoice.until > Date.now());
   let recorded = false;
+  const searchEndpoint = service && new URL("../suchstatistik.php", service);
+  const lastSearch = new WeakMap();
+  const editedSearches = new WeakSet();
+  const searchFields = 'input[type="search"]:not([autocomplete="postal-code"])';
+  let searchCatalog;
+
+  const normalizeSearch = value => value.normalize("NFC").trim().replace(/\s+/gu, " ").toLowerCase();
+
+  function loadSearchCatalog() {
+    if (!searchEndpoint || !eligible() || !browserChoice.searchTerms) return;
+    const url = new URL(searchEndpoint);
+    url.searchParams.set("catalog", "1");
+    searchCatalog ??= fetch(url).then(response => {
+      if (!response.ok) throw new Error("Search statistics unavailable");
+      return response.json();
+    }).then(terms => new Map(terms.map(term => [normalizeSearch(term), term])))
+      .catch(() => { searchCatalog = undefined; });
+  }
+
+  document.addEventListener("input", event => {
+    if (!event.isTrusted || !event.target.matches?.(searchFields)) return;
+    editedSearches.add(event.target);
+    if (!event.target.value.trim()) lastSearch.delete(event.target);
+    loadSearchCatalog();
+  });
+
+  async function recordSearch(event) {
+    const field = event.target;
+    if (!event.isTrusted || !editedSearches.has(field) || !searchEndpoint || !eligible() || !browserChoice.searchTerms) return;
+    const token = browserChoice.token;
+    const value = normalizeSearch(field.value);
+    if (!value || lastSearch.get(field) === value) return;
+    lastSearch.set(field, value);
+    loadSearchCatalog();
+    const term = (await searchCatalog)?.get(value);
+    if (!term || !eligible() || !browserChoice.searchTerms || browserChoice.token !== token) return;
+    fetch(searchEndpoint, {
+      method: "POST", body: new URLSearchParams({term}), keepalive: true,
+    }).catch(() => undefined);
+  }
+
+  document.addEventListener("focusout", recordSearch);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.repeat && !event.isComposing) recordSearch(event);
+  });
+  loadSearchCatalog();
+
 
   function newToken() {
     return Array.from(crypto.getRandomValues(new Uint8Array(16)),
@@ -156,6 +203,7 @@
   const preferenceStatus = document.querySelector("#traffic-browser-status");
   const banner = document.querySelector("[data-traffic-consent]");
   const bannerStatus = banner?.querySelector("[role=status]");
+  const searchChoice = banner?.querySelector("[data-traffic-search-choice]");
   const failure = t("Die Auswahl konnte noch nicht gespeichert werden.", "Your choice could not be saved yet.");
 
   if (preference && preferenceStatus) {
@@ -176,7 +224,7 @@
     });
   }
 
-  if (service && banner && (!(browserChoice?.until > Date.now()) || (eligible() && !browserChoice.duration))) {
+  if (service && banner && (!(browserChoice?.until > Date.now()) || (eligible() && (!browserChoice.duration || (searchChoice && !("searchTerms" in browserChoice)))))) {
     banner.hidden = false;
     const buttons = [...banner.querySelectorAll("button[data-traffic-choice]")];
     for (const button of buttons) {
@@ -185,6 +233,10 @@
         try {
           const saved = await setPreference(button.dataset.trafficChoice === "allow");
           if (saved) {
+            if (eligible() && searchChoice) {
+              storeChoice({...browserChoice, searchTerms: searchChoice.checked});
+              loadSearchCatalog();
+            }
             banner.hidden = true;
             if (eligible()) await recordView();
             await updateHomeCount();

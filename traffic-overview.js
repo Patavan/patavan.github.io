@@ -293,6 +293,27 @@
     }
   }
 
+  const searchBars = section.querySelector("#traffic-search-bars");
+
+  async function loadSearchTerms(filters, current) {
+    const title = t("Häufigste Suchbegriffe · Top 20", "Most frequent search terms · Top 20");
+    const note = t("Abgeschlossene Suchen nach erfassten öffentlichen Begriffen. Prozentanteile beziehen sich auf die angezeigten Begriffe.",
+      "Completed searches for tracked public terms. Percentages refer to the displayed terms.");
+    const url = new URL("https://bodtke.org/statistik/suchstatistik.php");
+    url.search = filters.toString();
+    searchBars.replaceChildren(chart(title, [], {note: t("Suchstatistik wird geladen …", "Loading search statistics …")}));
+    try {
+      const response = await fetch(url, {cache: "no-cache"});
+      if (!response.ok) throw new Error("Search statistics unavailable");
+      const rows = await response.json();
+      if (current === sequence) searchBars.replaceChildren(chart(title, rows, {note}));
+    } catch {
+      if (current === sequence) searchBars.replaceChildren(chart(title, [], {
+        note: t("Die Suchstatistik ist gerade nicht erreichbar.", "Search statistics are temporarily unavailable."),
+      }));
+    }
+  }
+
   let sequence = 0;
   async function load() {
     const current = ++sequence;
@@ -326,6 +347,7 @@
       }
     }
     if (duration) loadDuration(url.searchParams, current);
+    if (searchBars) loadSearchTerms(url.searchParams, current);
     try {
       const response = await fetch(url, {cache: "no-cache"});
       if (!response.ok) throw new Error("Statistics unavailable");

@@ -168,7 +168,9 @@
 .traffic-map-legend li:nth-child(5)::before { background:var(--map-4); }
 .traffic-world-map [role=status]:empty { display:none; }
 
-#traffic-country-bars .traffic-bars { max-inline-size: none; }
+#traffic-search-bars { margin-block-start: .75rem; }
+#traffic-country-bars .traffic-bars,
+#traffic-search-bars .traffic-bars { max-inline-size: none; }
 #traffic-country-bars .stats-chart-track { block-size: .65rem; }
 
 .traffic-duration { margin-block: 1rem; }

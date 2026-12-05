@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 if (document.querySelector("main")) {
   const traffic = document.createElement("script");
-  traffic.src = "/site-traffic.js?v=localized-1";
+  traffic.src = "/site-traffic.js?v=search-top20";
   document.head.append(traffic);
   const edited = document.createElement("script");
   edited.src = "/site-last-edited.js?v=localized-1";
