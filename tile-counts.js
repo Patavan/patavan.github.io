@@ -3,7 +3,6 @@
 const tileNumber = new Intl.NumberFormat(document.documentElement.lang);
 const directoryBadges = new Map();
 const statisticsBadges = new Map();
-const weatherBadges = new Map();
 
 for (const tile of document.querySelectorAll(".link-group li > a[href], .hero-apps[href]")) {
   const url = new URL(tile.href);
@@ -18,7 +17,6 @@ for (const tile of document.querySelectorAll(".link-group li > a[href], .hero-ap
     tile.append(badge);
   }
   if (tile.closest("[data-weather-sources]")) {
-    weatherBadges.set(tile.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-"), badge);
     badge.textContent = "1";
   } else if (tile.closest("#statistik")) statisticsBadges.set(url.pathname.replace(/(?:\.en)?\.html$/, ""), badge);
   else if (area) directoryBadges.set(area, badge);
@@ -90,9 +88,5 @@ if (statisticsBadges.size) {
   ]).then(([catalog, dwd]) => {
     if (dwd?.stations?.length && dwd.date >= (catalog.dwd?.date || "")) catalog.dwd = dwd;
     setStatistic("/statistik-wetter", Object.values(catalog).reduce((sum, provider) => sum + provider.stations.length, 0));
-    for (const [slug, badge] of weatherBadges) {
-      const count = catalog[slug]?.stations.length;
-      if (count) badge.textContent = tileNumber.format(count);
-    }
   }).catch(console.error);
 }
