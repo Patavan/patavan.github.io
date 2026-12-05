@@ -9,7 +9,9 @@
 <link rel="stylesheet" href="/information.css">
 <link rel="stylesheet" href="/statistics-charts.css">
 <script src="/statistics-charts.js?v=traffic-pie" defer></script>
-<script src="/site-footer.js?v=traffic-details-2" defer></script>
+<link rel="stylesheet" href="/traffic-overview.css?v=1">
+<script src="/traffic-overview.js?v=1" defer></script>
+<script src="/site-footer.js?v=traffic-public-3" defer></script>
 
 
 
@@ -17,6 +19,7 @@
 body { font:1rem/1.6 system-ui,sans-serif; }
 .traffic-filters { display:flex; flex-wrap:wrap; gap:.7rem; margin-block:1rem; padding:.8rem; border-radius:.65rem; background:light-dark(#edf4fc,#263a54); }
 .traffic-filters label { flex:1 1 8rem; display:grid; gap:.25rem; }
+.traffic-filters label:has(:is(#traffic-from,#traffic-to,#traffic-country):disabled) { display:none; }
 .traffic-filters input, .traffic-filters select { min-width:0; font:inherit; }
 .traffic-table { overflow:hidden; }
 .traffic-table table { width:100%; border-collapse:collapse; }
@@ -90,9 +93,6 @@ body { font:1rem/1.6 system-ui,sans-serif; }
 @media (min-width: 700px) {
   .traffic-charts .stats-visuals { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
 }
-.traffic-preferences { margin-block-start:1.75rem; padding:1rem; border-radius:.75rem; background:light-dark(#edf4fc,#263a54); }
-.traffic-preferences h2 { margin-block-start:0; }
-.traffic-preferences p:empty { display:none; }
 </style>
 </head>
 <body>
@@ -113,15 +113,18 @@ body { font:1rem/1.6 system-ui,sans-serif; }
   <label>Sortieren nach <select id="traffic-sort"><option value="views-desc">Aufrufe · höchste zuerst</option><option value="views-asc">Aufrufe · niedrigste zuerst</option><option value="name-asc">Seitenname A–Z</option><option value="name-desc">Seitenname Z–A</option></select></label>
 </div>
 <section class="traffic-charts" data-comparison-title="Aufrufe und Anteil je Seite" hidden><h2>Seitenaufrufe im Überblick</h2></section>
-<div class="traffic-table"><table><thead><tr><th scope="col">Seite</th><th scope="col">Aufrufe</th></tr></thead><tbody id="traffic-pages"></tbody></table></div>
-<section class="traffic-preferences">
-<h2>Optionale Browserstatistik</h2>
-<label><input id="traffic-browser-choice" type="checkbox" disabled> Wiederkehrende Besuche mitzählen</label>
-<p>Eine zufällige Browser-Kennung gilt 30 Tage. Die Auswertung zählt Browser, die an mehreren Tagen wiederkommen. Wenn du die Einstellung ausschaltest, werden die gespeicherten Besuchstage dieser Kennung gelöscht.</p>
-<p>Der Zugriffszähler fasst Seitenaufrufe nach Stunde und ungefährem Herkunftsland zusammen. Das Land wird auf dem Server ermittelt, in der Zählerdatenbank steht nur der Ländercode.</p>
-<p id="traffic-browser-status" role="status"></p>
-<a href="https://bodtke.org/statistik/zaehler-v2.php/bericht">Geschützte Auswertung öffnen</a>
+<section class="traffic-overview" data-traffic-overview="https://bodtke.org/statistik/uebersicht.php" aria-labelledby="traffic-overview-heading">
+  <h2 id="traffic-overview-heading">Wann und woher die Aufrufe kommen</h2>
+  <p>Gesamtauswertung aller Seiten seit der Umstellung auf freiwillige Teilnahme.</p>
+  <div class="traffic-overview-controls">
+    <label>Von <input id="overview-from" type="date"></label>
+    <label>Bis <input id="overview-to" type="date"></label>
+    <p role="status">Auswertung wird geladen …</p>
+  </div>
+  <div data-overview-charts class="traffic-overview-grid"></div>
+  <p class="traffic-overview-source">Länder sind Näherungswerte. <a href="https://db-ip.com/">IP Geolocation by DB-IP</a></p>
 </section>
+<div class="traffic-table"><table><thead><tr><th scope="col">Seite</th><th scope="col">Aufrufe</th></tr></thead><tbody id="traffic-pages"></tbody></table></div>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/">← Zur Startseite</a></nav>
 <footer class="site-footer">

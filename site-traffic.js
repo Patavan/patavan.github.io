@@ -35,64 +35,107 @@
     }
   }
 
+  const eligible = () => Boolean(browserChoice?.token && !browserChoice.revoked && browserChoice.until > Date.now());
+  let recorded = false;
+
+  async function recordView() {
+    if (!service || !eligible() || recorded) return;
+    recorded = true;
+    const target = new URL("view", service);
+    target.searchParams.set("page", location.pathname === "/index.html" ? "/" : location.pathname);
+    const source = new URLSearchParams(location.search).get("quelle");
+    if (source === "apple-app" || source === "android-app") target.searchParams.set("source", source);
+    await fetch(target, {
+      method: "POST", body: new URLSearchParams({browser: browserChoice.token}), keepalive: true,
+    }).catch(() => undefined);
+  }
+
+  function storeChoice(value) {
+    localStorage.setItem(browserKey, JSON.stringify(value));
+    browserChoice = value;
+  }
+
+  async function setPreference(enabled) {
+    if (enabled) {
+      if (eligible()) return true;
+      if (browserChoice?.token && !await revokeBrowser(browserChoice.token)) return false;
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      const token = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+      storeChoice({token, until: Date.now() + optedInFor});
+      return true;
+    }
+    const token = browserChoice?.token;
+    const declined = {until: Date.now() + optedInFor};
+    storeChoice(token ? {...declined, token, revoked: true} : declined);
+    if (!token || await revokeBrowser(token)) {
+      storeChoice(declined);
+      return true;
+    }
+    return false;
+  }
+
   if (browserChoice?.token && (browserChoice.revoked || browserChoice.until <= Date.now())) {
     browserChoice.revoked = true;
     if (await revokeBrowser(browserChoice.token)) {
-      try { localStorage.removeItem(browserKey); } catch { /* Optional storage may be unavailable. */ }
-      browserChoice = null;
+      try {
+        if (browserChoice.until > Date.now()) storeChoice({until: browserChoice.until});
+        else {
+          localStorage.removeItem(browserKey);
+          browserChoice = null;
+        }
+      } catch {
+        browserChoice = null;
+      }
     }
   }
-  const eligible = () => browserChoice && !browserChoice.revoked && browserChoice.until > Date.now();
-  const preference = report?.querySelector("#traffic-browser-choice");
-  const preferenceStatus = report?.querySelector("#traffic-browser-status");
+
+  const preference = document.querySelector("#traffic-browser-choice");
+  const preferenceStatus = document.querySelector("#traffic-browser-status");
+  const banner = document.querySelector("[data-traffic-consent]");
+  const bannerStatus = banner?.querySelector("[role=status]");
+  const failure = english ? "Your choice could not be saved yet." : "Die Auswahl konnte noch nicht gespeichert werden.";
+
   if (preference && preferenceStatus) {
-    function showPreference() {
-      preference.checked = Boolean(eligible());
-      preferenceStatus.textContent = browserChoice?.revoked
-        ? (english ? "Removal will be retried." : "Die Löschung wird erneut versucht.")
-        : "";
-    }
     preference.disabled = !service;
-    showPreference();
+    preference.checked = eligible();
+    preferenceStatus.textContent = browserChoice?.revoked ? failure : "";
     preference.addEventListener("change", async () => {
       preference.disabled = true;
       try {
-        if (preference.checked) {
-          if (browserChoice?.revoked && !await revokeBrowser(browserChoice.token)) {
-            showPreference();
-            return;
-          }
-          const bytes = crypto.getRandomValues(new Uint8Array(16));
-          const token = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
-          browserChoice = {token, until: Date.now() + optedInFor};
-          localStorage.setItem(browserKey, JSON.stringify(browserChoice));
-        } else if (browserChoice?.token) {
-          browserChoice = {...browserChoice, revoked: true};
-          localStorage.setItem(browserKey, JSON.stringify(browserChoice));
-          if (await revokeBrowser(browserChoice.token)) {
-            localStorage.removeItem(browserKey);
-            browserChoice = null;
-          }
-        }
-        showPreference();
+        preferenceStatus.textContent = await setPreference(preference.checked) ? "" : failure;
+        if (eligible()) await recordView();
       } catch {
-        browserChoice = null;
-        showPreference();
-        preferenceStatus.textContent = english ? "Storage is unavailable." : "Browserspeicher nicht verfügbar.";
+        preferenceStatus.textContent = failure;
       } finally {
+        preference.checked = eligible();
         preference.disabled = false;
       }
     });
   }
 
-  if (service) {
-    const page = location.pathname === "/index.html" ? "/" : location.pathname;
-    const target = new URL("view", service);
-    target.searchParams.set("page", page);
-    const source = new URLSearchParams(location.search).get("quelle");
-    if (source === "apple-app" || source === "android-app") target.searchParams.set("source", source);
-    const body = eligible() ? new URLSearchParams({browser: browserChoice.token}) : undefined;
-    await fetch(target, {method: "POST", body, keepalive: true}).catch(() => undefined);
+  if (service && banner && !(browserChoice?.until > Date.now())) {
+    banner.hidden = false;
+    const buttons = [...banner.querySelectorAll("button[data-traffic-choice]")];
+    for (const button of buttons) {
+      button.addEventListener("click", async () => {
+        for (const choice of buttons) choice.disabled = true;
+        try {
+          const saved = await setPreference(button.dataset.trafficChoice === "allow");
+          if (saved) {
+            banner.hidden = true;
+            if (eligible()) await recordView();
+            await updateHomeCount();
+          } else if (bannerStatus) bannerStatus.textContent = failure;
+        } catch {
+          if (bannerStatus) bannerStatus.textContent = failure;
+        } finally {
+          for (const choice of buttons) choice.disabled = false;
+        }
+      });
+    }
+  }
+
+  async function updateHomeCount() {
     if (home) {
       const result = await fetch(new URL("home", service), {cache: "no-cache"})
         .then(response => response.ok ? response.json() : null).catch(() => null);
@@ -101,6 +144,11 @@
         document.querySelector("[data-traffic-home-status]")?.setAttribute("hidden", "");
       }
     }
+  }
+
+  if (service) {
+    await recordView();
+    await updateHomeCount();
   }
   if (!report) return;
 

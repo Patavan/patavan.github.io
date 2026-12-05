@@ -1,0 +1,67 @@
+.traffic-overview { margin-block: 1.75rem; }
+.traffic-overview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .7rem;
+  padding: .8rem 1rem;
+  border-radius: .75rem;
+  background: light-dark(#eaf2fc, #253853);
+}
+.traffic-overview-controls label { display: grid; gap: .25rem; }
+.traffic-overview-controls input { font: inherit; max-inline-size: 100%; }
+.traffic-overview-controls p { margin: 0; align-self: center; }
+.traffic-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: .75rem;
+  margin-block: .9rem;
+}
+.traffic-overview-card {
+  min-inline-size: 0;
+  padding: .9rem 1rem;
+  border: 1px solid light-dark(#cbd8e9, #425573);
+  border-radius: .85rem;
+  background: light-dark(#f5f8fc, #202c41);
+}
+.traffic-overview-card:first-child { grid-column: 1 / -1; }
+.traffic-overview-card h3 { margin: 0 0 .45rem; }
+.traffic-overview-note, .traffic-overview-source { font-size: .88rem; }
+.traffic-overview-note { margin: .2rem 0 .7rem; }
+.traffic-bars { gap: .65rem; }
+.traffic-columns {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(2.4rem, 1fr));
+  gap: .18rem;
+  margin: .5rem 0 0;
+  padding: .12rem .08rem .4rem;
+  overflow-x: auto;
+  list-style: none;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.traffic-columns li {
+  display: grid;
+  grid-template-rows: 1.2rem 5.2rem 1.35rem 1.15rem;
+  align-items: end;
+  justify-items: center;
+  gap: .12rem;
+  padding: 0;
+  font-size: .76rem;
+}
+.traffic-columns small { white-space: nowrap; font-size: .71rem; }
+.traffic-column-track {
+  display: flex;
+  align-items: end;
+  inline-size: min(100%, 1.35rem);
+  block-size: 100%;
+  border-radius: .35rem;
+  background: light-dark(#e1e9f4, #334660);
+  overflow: hidden;
+}
+.traffic-column-fill {
+  inline-size: 100%;
+  block-size: var(--height);
+  border-radius: .28rem;
+  background: var(--chart-color);
+}

@@ -374,8 +374,40 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   }
   .account-preview-bar > a:has(.patavan-banner) { width:min(55%,12rem); }
 }
+
+.home-traffic-consent {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.85rem 1.25rem;
+  margin:.6rem 0 1.2rem;
+  padding:.9rem 1rem;
+  border:1px solid light-dark(#b4c7e4,#496586);
+  border-radius:.85rem;
+  background:light-dark(#edf4fc,#253853);
+}
+.home-traffic-consent[hidden], .home-traffic-consent [role=status]:empty { display:none; }
+.home-traffic-consent h2 { margin:0; font-size:1.05rem; }
+.home-traffic-consent p { margin:.25rem 0; }
+.home-traffic-consent > div:first-child { flex:1 1 19rem; }
+.home-traffic-consent-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.home-traffic-consent-actions button {
+  min-height:2.6rem;
+  padding:.45rem .8rem;
+  border:1px solid light-dark(#879fc4,#6c8cb7);
+  border-radius:.55rem;
+  background:light-dark(#fff,#304765);
+  color:inherit;
+  font:inherit;
+  font-weight:650;
+  cursor:pointer;
+}
+.home-traffic-consent-actions button:is(:hover, :focus-visible) {
+  background:light-dark(#dceafb,#3c5477);
+}
 </style>
-<script src="/site-footer.js?v=traffic-statistics" defer></script>
+<script src="/site-footer.js?v=traffic-public-3" defer></script>
 <script src="/tile-counts.js?v=webcam-regions" defer></script>
 </head>
 <body>
@@ -426,6 +458,18 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   <a href="/bilder.en.html#patavan"><img class="patavan-banner" src="/patavan-vorschau.png" alt="Patavan" width="640" height="360"></a>
   <a class="home-traffic" href="/statistik-zugriffe.en.html"><span class="home-traffic-title">Visitor counter</span><strong class="home-traffic-count" data-traffic-home>–</strong><small>Home page views</small><small data-traffic-home-status>Counter not connected</small></a>
 </div>
+<section class="home-traffic-consent" data-traffic-consent hidden aria-labelledby="traffic-consent-title">
+  <div>
+    <h2 id="traffic-consent-title">Allow access statistics?</h2>
+    <p>With your permission, we count page views and use a random identifier for 30 days to recognise returning browsers.</p>
+    <a href="/datenschutz.en.html#website-statistik">Privacy and withdrawal</a>
+    <p role="status"></p>
+  </div>
+  <div class="home-traffic-consent-actions">
+    <button type="button" data-traffic-choice="deny">Decline</button>
+    <button type="button" data-traffic-choice="allow">Allow</button>
+  </div>
+</section>
 <dialog class="account-preview" id="account-preview" aria-labelledby="account-preview-title" aria-describedby="account-preview-note">
   <header>
     <h2 id="account-preview-title">My account</h2>
