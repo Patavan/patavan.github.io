@@ -33,6 +33,11 @@ const PAGE_SIZE = 50;
 let limit = PAGE_SIZE;
 let providerPages = {};
 let catalogueDate = "";
+let playbackEntries = new Map();
+let playbackPlayer;
+let playbackFrame;
+let playbackStatus;
+let playbackKey;
 
 function node(tag, value, className) {
   const element = document.createElement(tag);
@@ -123,10 +128,106 @@ function renderRssTopics(sections) {
   return block;
 }
 
+async function loadPlaybackEntries() {
+  const configured = directory.dataset.playbackService;
+  if (!configured) return;
+  const service = new URL(configured, location.href);
+  if (service.protocol !== "https:" && service.origin !== location.origin) return;
+  const response = await fetch(new URL("manifest", service));
+  if (!response.ok) return;
+  const entries = await response.json();
+  playbackEntries = new Map(entries.flatMap(({key, kind, id}) => {
+    if (typeof key !== "string" || !["audio", "video"].includes(kind) || !/^[a-z0-9-]+$/.test(id)) return [];
+    return [[key, {kind, url: new URL("stream/" + id, service).href}]];
+  }));
+}
+
+function stopPlayback() {
+  if (!playbackPlayer) return;
+  playbackPlayer.pause();
+  playbackPlayer.removeAttribute("src");
+  playbackPlayer.load();
+  playbackPlayer.remove();
+  playbackPlayer = undefined;
+  playbackKey = undefined;
+  playbackFrame.hidden = true;
+}
+
+function controlPlayback(command, key, title, source) {
+  if (command === "pause") {
+    if (playbackKey === key) playbackPlayer.pause();
+    return;
+  }
+  if (command === "stop") {
+    if (playbackKey === key) stopPlayback();
+    return;
+  }
+  if (playbackKey !== key) {
+    stopPlayback();
+    const media = node(source.kind);
+    media.controls = true;
+    media.playsInline = true;
+    media.preload = "none";
+    media.src = source.url;
+    media.setAttribute("aria-label", title);
+    playbackFrame.append(media);
+    playbackPlayer = media;
+    playbackKey = key;
+    playbackFrame.hidden = false;
+  }
+  const current = playbackPlayer;
+  playbackStatus.textContent = title;
+  current.play().catch(error => {
+    if (playbackPlayer === current && error.name !== "AbortError") {
+      playbackStatus.textContent = t("Wiedergabe derzeit nicht verfügbar", "Playback currently unavailable");
+    }
+  });
+}
+
+function playbackControls(entry) {
+  const actions = node("span", "", "md-playback-actions");
+  for (const area of Object.keys(entry.areas)) {
+    const key = [entry.country, entry.name, area].join("|");
+    const source = playbackEntries.get(key);
+    if (!source) continue;
+    const label = Object.keys(entry.areas).length > 1 ? entry.name + " · " + areas[area] : entry.name;
+    const controls = node("span", "", "md-playback-buttons");
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", label);
+    for (const [command, icon, name] of [
+      ["play", "▶", t("Abspielen", "Play")],
+      ["pause", "Ⅱ", t("Pause", "Pause")],
+      ["stop", "■", t("Stopp", "Stop")],
+    ]) {
+      const button = node("button", icon, "md-playback-button md-playback-" + command);
+      button.type = "button";
+      button.title = name;
+      button.setAttribute("aria-label", name + " · " + label);
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        controlPlayback(command, key, label, source);
+      });
+      controls.append(button);
+    }
+    actions.append(controls);
+  }
+  return actions;
+}
+
 function renderEntry(entry, title = entry.name) {
   const panel = node("details", "", "md-entry");
   const topicCount = rssTopicCount(entry);
-  panel.append(entry.rssSections ? countedSummary(title, topicCount) : node("summary", title));
+  const summary = entry.rssSections ? countedSummary(title, topicCount) : node("summary", title);
+  const controls = playbackControls(entry);
+  if (controls.childElementCount) {
+    const summaryTitle = node("span", "", "md-playback-title");
+    summaryTitle.append(...summary.childNodes);
+    summary.append(summaryTitle, controls);
+    summary.classList.add("md-has-playback");
+    summary.dataset.entryTitle = title;
+  }
+  panel.append(summary);
   const content = node("div", "", "md-entry-content");
   for (const [area, detail] of Object.entries(entry.areas)) {
     const label = areas[area] + (detail.register ? t(" · Registereintrag", " · Register entry") : "");
@@ -151,7 +252,7 @@ function renderEntry(entry, title = entry.name) {
     if (entry.rssSections) card.append(renderRssTopics(entry.rssSections));
     const destination = providerPages[entry.country + "|" + entry.name]?.[area];
     const footer = node("div", "", "md-provider-footer");
-    if (destination?.checked) {
+    if (destination?.state === "ok" && destination.url && destination.checked) {
       footer.append(node("p", t("Anbieterziel geprüft: ", "Provider destination checked: ") + dateTime(destination.checked), "md-target-checked"));
     }
     if (destination?.state === "ok" && destination.url) {
@@ -185,14 +286,8 @@ function renderEntry(entry, title = entry.name) {
         displayOpened(stamp);
       });
       footer.append(action, opened);
-    } else {
-      const unavailable = destination?.state === "down";
-      const label = unavailable ? t("Nicht erreichbar", "Unavailable")
-        : destination ? t("Erreichbarkeit unklar", "Availability unconfirmed")
-        : t("Kein Anbieterziel hinterlegt", "No provider destination");
-      footer.append(node("span", label, "md-provider-action " + (unavailable ? "md-provider-down" : "md-provider-unknown")));
     }
-    card.append(footer);
+    if (footer.childElementCount) card.append(footer);
     content.append(card);
   }
   panel.append(content);
@@ -229,6 +324,16 @@ async function start() {
     navigation.setAttribute("aria-label", t("Medienbereiche", "Media categories"));
     for (const key of Object.keys(areas)) navigation.append(sectionLink(key));
     directory.append(navigation);
+  }
+
+  await loadPlaybackEntries().catch(console.error);
+  if (playbackEntries.size) {
+    playbackFrame = node("section", "", "md-player");
+    playbackFrame.hidden = true;
+    playbackStatus = node("p");
+    playbackStatus.setAttribute("role", "status");
+    playbackFrame.append(playbackStatus);
+    directory.append(playbackFrame);
   }
 
   const entries = (rssEntries || catalogue.entries).filter(entry => !section || entry.areas[section]).map(entry => ({
@@ -330,7 +435,7 @@ async function start() {
           const list = card.querySelector("dl");
           list.prepend(node("dt", t("Redaktion / Angebot", "Newsroom / service")), node("dd", entries[0].name));
         }
-        panel.open = opened.has(panel.firstElementChild.textContent) || searching && publishers.size === 1;
+        panel.open = opened.has(panel.firstElementChild.dataset.entryTitle || panel.firstElementChild.textContent) || searching && publishers.size === 1;
         results.append(panel);
       } else {
         const panel = node("details", "", "md-group");
@@ -350,7 +455,7 @@ async function start() {
   }
 
   function refresh(keepOpen = false) {
-    const opened = new Set(keepOpen ? [...results.querySelectorAll("details[open]")].map(panel => panel.firstElementChild.textContent) : []);
+    const opened = new Set(keepOpen ? [...results.querySelectorAll("details[open]")].map(panel => panel.firstElementChild.dataset.entryTitle || panel.firstElementChild.textContent) : []);
     const active = filters.filter(([, control]) => control.value);
     const tokens = normalize(search.value).trim().split(/\s+/).filter(Boolean);
     const matches = indexed.filter(({entry, terms}) => tokens.every(token => terms.includes(token)) &&
@@ -406,7 +511,7 @@ async function start() {
       }
       container.append(...group.map(entry => {
         const panel = renderEntry(entry);
-        if (opened.has(panel.firstElementChild.textContent)) panel.open = true;
+        if (opened.has(panel.firstElementChild.dataset.entryTitle || panel.firstElementChild.textContent)) panel.open = true;
         return panel;
       }));
     }
