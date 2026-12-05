@@ -13,6 +13,8 @@
   --pending-tint: light-dark(#eee5fa, #403255);
   --accepted: light-dark(#69470c, #ffe2a5);
   --accepted-tint: light-dark(#fff0cc, #483b20);
+  --declined: light-dark(#863757, #f8c3d6);
+  --declined-tint: light-dark(#fae7ee, #552e43);
 }
 
 .showcase-statistics .stats-totals {
@@ -36,6 +38,10 @@
 .showcase-statistics .stats-totals > div:has([data-showcase-accepted]) {
   color: var(--accepted);
   background: linear-gradient(125deg, var(--accepted-tint), var(--paper));
+}
+.showcase-statistics .stats-totals > div:has([data-showcase-declined]) {
+  color: var(--declined);
+  background: linear-gradient(125deg, var(--declined-tint), var(--paper));
 }
 .showcase-statistics .stats-totals dt { font-weight: 650; }
 .showcase-statistics .stats-totals dd {
@@ -79,6 +85,7 @@
 }
 .showcase-stat-number[data-kind="submitted"] { color: var(--pending); background: var(--pending-tint); }
 .showcase-stat-number[data-kind="accepted"] { color: var(--accepted); background: var(--accepted-tint); }
+.showcase-stat-number[data-kind="declined"] { color: var(--declined); background: var(--declined-tint); }
 .showcase-stat-number[data-empty] { color: inherit; background: transparent; font-weight: 500; }
 
 .showcase-website-toggle {
@@ -126,7 +133,7 @@
 }
 .showcase-app-status[data-state="accepted"] { color: var(--accepted); background: var(--accepted-tint); }
 .showcase-app-status[data-state="published"] { color: var(--published); background: var(--published-tint); }
-.showcase-app-status[data-state="declined"] { background: light-dark(#fae7ee,#552e43); }
+.showcase-app-status[data-state="declined"] { color: var(--declined); background: var(--declined-tint); }
 
 @media (max-width: 34rem) {
   .showcase-ranking > table > thead { font-size: .8rem; overflow-wrap: anywhere; }

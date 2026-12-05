@@ -52,7 +52,7 @@
       load("/publikationskanaele.json"),
       load("/app-profile-data.json"),
     ]);
-    const results = new Map(channels.map(channel => [channel.id, {...channel, published: 0, submitted: 0, accepted: 0, apps: []}]));
+    const results = new Map(channels.map(channel => [channel.id, {...channel, published: 0, submitted: 0, accepted: 0, declined: 0, apps: []}]));
     for (const [id, app] of Object.entries(profileData.showcases ?? {})) {
       for (const [channel, events] of Object.entries(app)) {
         const result = results.get(channel);
@@ -66,7 +66,7 @@
         const submission = history.findLast(event => event.status === "submitted");
         result.apps.push({id, latest, submission, publication, article});
         if (publication) result.published++;
-        else if (latest.status === "submitted" || latest.status === "accepted") result[latest.status]++;
+        else result[latest.status]++;
       }
     }
 
@@ -76,9 +76,16 @@
     if (badge) badge.textContent = format.format(published);
     if (!panel) return;
 
-    panel.querySelector("[data-showcase-published]").textContent = format.format(published);
-    panel.querySelector("[data-showcase-submitted]").textContent = format.format(total("submitted"));
-    panel.querySelector("[data-showcase-accepted]").textContent = format.format(total("accepted"));
+    const colors = {
+      submitted: "#7651a5",
+      accepted: "#a6731a",
+      published: "#217a66",
+      declined: "#a23e68",
+    };
+    const columns = Object.keys(colors);
+    for (const kind of columns) {
+      panel.querySelector(`[data-showcase-${kind}]`).textContent = format.format(total(kind));
+    }
     message.hidden = published > 0;
     message.textContent = english ? "No publications have been confirmed yet." : "Bisher ist keine Veröffentlichung bestätigt.";
     const catalog = await load("/app-katalog.json").catch(() => ({apps: []}));
@@ -116,7 +123,7 @@
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-controls", "showcase-details-" + row.id);
       item.append(heading);
-      for (const kind of ["submitted", "accepted", "published"]) {
+      for (const kind of columns) {
         const count = element("span", format.format(row[kind]));
         count.className = "showcase-stat-number";
         count.dataset.kind = kind;
@@ -129,7 +136,7 @@
       detailRow.className = "showcase-details";
       detailRow.hidden = true;
       const cell = detailRow.insertCell();
-      cell.colSpan = 4;
+      cell.colSpan = columns.length + 1;
       toggle.addEventListener("click", () => {
         detailRow.hidden = !detailRow.hidden;
         toggle.setAttribute("aria-expanded", String(!detailRow.hidden));
@@ -185,12 +192,10 @@
       cell.append(details);
     }
 
-    if (published) {
-      const chart = panel.querySelector("[data-showcase-chart]");
-      renderStatisticsCharts(chart, rows.filter(row => row.published).sort((a, b) => b.published - a.published).map(row => ({
-        label: row.name, count: row.published,
-      })), english ? "Share of published showcases" : "Anteil an den veröffentlichten App-Vorstellungen");
-    }
+    const chart = panel.querySelector("[data-showcase-chart]");
+    renderStatisticsCharts(chart, columns.map(kind => ({
+      label: statusLabels[kind], count: total(kind), color: colors[kind],
+    })), english ? "Total app showcases by status" : "App-Vorstellungen gesamt nach Status");
   } catch {
     if (message) message.textContent = english ? "Statistics are temporarily unavailable." : "Die Statistik ist gerade nicht verfügbar.";
   }
