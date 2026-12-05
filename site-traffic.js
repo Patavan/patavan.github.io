@@ -38,6 +38,51 @@
   const eligible = () => Boolean(browserChoice?.token && !browserChoice.revoked && browserChoice.until > Date.now());
   let recorded = false;
 
+  function newToken() {
+    return Array.from(crypto.getRandomValues(new Uint8Array(16)),
+      byte => byte.toString(16).padStart(2, "0")).join("");
+  }
+
+  function measureVisibleTime(session, token) {
+    let saved = 0;
+    let elapsed = 0;
+    let visibleSince = document.hidden ? null : performance.now();
+    const target = new URL("dauer", service);
+
+    function report() {
+      if (!eligible() || browserChoice.token !== token) return;
+      const seconds = Math.min(86400, Math.floor(
+        (elapsed + (visibleSince === null ? 0 : performance.now() - visibleSince)) / 1000
+      ));
+      if (seconds <= saved) return;
+      fetch(target, {
+        method: "POST",
+        body: new URLSearchParams({browser: token, "view-session": session, seconds}),
+        keepalive: true,
+      }).then(response => {
+        if (response.ok) saved = Math.max(saved, seconds);
+      }).catch(() => undefined);
+    }
+
+    function pause() {
+      if (visibleSince !== null) elapsed += performance.now() - visibleSince;
+      visibleSince = null;
+      report();
+    }
+
+    function resume() {
+      if (!document.hidden && visibleSince === null) visibleSince = performance.now();
+    }
+
+    document.addEventListener("visibilitychange", () => document.hidden ? pause() : resume());
+    window.addEventListener("pagehide", pause);
+    window.addEventListener("pageshow", resume);
+    const interval = setInterval(() => {
+      if (!eligible() || browserChoice.token !== token || saved >= 86400) clearInterval(interval);
+      else if (!document.hidden) report();
+    }, 15000);
+  }
+
   async function recordView() {
     if (!service || !eligible() || recorded) return;
     recorded = true;
@@ -45,9 +90,12 @@
     target.searchParams.set("page", location.pathname === "/index.html" ? "/" : location.pathname);
     const source = new URLSearchParams(location.search).get("quelle");
     if (source === "apple-app" || source === "android-app") target.searchParams.set("source", source);
-    await fetch(target, {
-      method: "POST", body: new URLSearchParams({browser: browserChoice.token}), keepalive: true,
-    }).catch(() => undefined);
+    const token = browserChoice.token;
+    const body = new URLSearchParams({browser: token});
+    const session = browserChoice.duration ? newToken() : null;
+    if (session) body.set("view-session", session);
+    const response = await fetch(target, {method: "POST", body, keepalive: true}).catch(() => null);
+    if (session && response?.ok && eligible() && browserChoice.token === token) measureVisibleTime(session, token);
   }
 
   function storeChoice(value) {
@@ -57,11 +105,12 @@
 
   async function setPreference(enabled) {
     if (enabled) {
-      if (eligible()) return true;
+      if (eligible()) {
+        storeChoice({...browserChoice, duration: true});
+        return true;
+      }
       if (browserChoice?.token && !await revokeBrowser(browserChoice.token)) return false;
-      const bytes = crypto.getRandomValues(new Uint8Array(16));
-      const token = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
-      storeChoice({token, until: Date.now() + optedInFor});
+      storeChoice({token: newToken(), until: Date.now() + optedInFor, duration: true});
       return true;
     }
     const token = browserChoice?.token;
@@ -89,6 +138,15 @@
     }
   }
 
+  window.addEventListener("storage", event => {
+    if (event.key !== browserKey && event.key !== null) return;
+    try {
+      browserChoice = JSON.parse(event.newValue || "null");
+    } catch {
+      browserChoice = null;
+    }
+  });
+
   const preference = document.querySelector("#traffic-browser-choice");
   const preferenceStatus = document.querySelector("#traffic-browser-status");
   const banner = document.querySelector("[data-traffic-consent]");
@@ -113,7 +171,7 @@
     });
   }
 
-  if (service && banner && !(browserChoice?.until > Date.now())) {
+  if (service && banner && (!(browserChoice?.until > Date.now()) || (eligible() && !browserChoice.duration))) {
     banner.hidden = false;
     const buttons = [...banner.querySelectorAll("button[data-traffic-choice]")];
     for (const button of buttons) {
@@ -147,7 +205,7 @@
   }
 
   if (service) {
-    await recordView();
+    if (!banner || banner.hidden) await recordView();
     await updateHomeCount();
   }
   if (!report) return;

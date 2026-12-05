@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="/information.css">
 <link rel="stylesheet" href="/statistics-charts.css">
 <script src="/statistics-charts.js?v=traffic-pie" defer></script>
-<link rel="stylesheet" href="/traffic-overview.css?v=filter-align">
+<link rel="stylesheet" href="/traffic-overview.css?v=duration">
 <script src="/traffic-world-map.js?v=1" defer></script>
-<script src="/traffic-overview.js?v=map-bars" defer></script>
-<script src="/site-footer.js?v=traffic-public-3" defer></script>
+<script src="/traffic-overview.js?v=duration" defer></script>
+<script src="/site-footer.js?v=traffic-duration-4" defer></script>
 
 
 
@@ -123,6 +123,12 @@ body { font:1rem/1.6 system-ui,sans-serif; }
     <p role="status">Loading statistics…</p>
   </div>
   <div data-overview-charts class="traffic-overview-grid"></div>
+  <section class="traffic-overview-card traffic-duration" id="traffic-duration" data-traffic-duration="https://bodtke.org/statistik/zaehler-v4.php/dauer" aria-labelledby="traffic-duration-title">
+    <h3 id="traffic-duration-title">Time spent on the page</h3>
+    <p class="traffic-overview-note">Average measured time in the visible tab, with consent.</p>
+    <p role="status">Loading viewing time…</p>
+    <ul class="traffic-bars stats-chart-legend"></ul>
+  </section>
   <section class="traffic-world-map traffic-overview-card" data-traffic-world-map aria-labelledby="traffic-world-map-title">
     <h3 id="traffic-world-map-title">World map · Views by country</h3>
     <div class="traffic-map-controls">

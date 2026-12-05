@@ -150,3 +150,8 @@
 
 #traffic-country-bars .traffic-bars { max-inline-size: none; }
 #traffic-country-bars .stats-chart-track { block-size: .65rem; }
+
+.traffic-duration { margin-block: 1rem; }
+.traffic-duration .traffic-bars { max-inline-size: none; }
+.traffic-duration .traffic-bars:empty { display: none; }
+.traffic-duration-amount { white-space: nowrap; }

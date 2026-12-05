@@ -140,6 +140,66 @@
     countryBars.replaceChildren(chart(t("Aufrufe und Anteil je Land", "Views and share by country"), countries));
   }
 
+  const duration = section.querySelector("[data-traffic-duration]");
+  const durationStatus = duration.querySelector("[role=status]");
+  const durationRows = duration.querySelector("ul");
+  let pageNames;
+
+  function formatDuration(seconds) {
+    const rounded = Math.round(seconds);
+    const minutes = Math.floor(rounded / 60);
+    const remainder = rounded % 60;
+    const brief = counts.format(remainder) + t(" Sek.", " sec");
+    return minutes ? counts.format(minutes) + t(" Min. ", " min ") + brief : brief;
+  }
+
+  async function loadDuration(params, current) {
+    const url = new URL(duration.dataset.trafficDuration);
+    url.search = params.toString();
+    try {
+      const response = await fetch(url, {cache: "no-cache"});
+      if (!response.ok) throw new Error("Duration statistics unavailable");
+      const data = await response.json();
+      const samples = data.reduce((total, row) => total + row.samples, 0);
+      if (samples && !pageNames) {
+        pageNames = fetch("/traffic-pages.json").then(response => response.json())
+          .then(pages => new Map(pages.map(page => [page.path, page.title]))).catch(() => new Map());
+      }
+      const names = samples ? await pageNames : new Map();
+      if (current !== sequence) return;
+      durationRows.replaceChildren();
+      if (!samples) {
+        durationStatus.textContent = t("Noch keine Verweildauer für diesen Zeitraum erfasst.",
+          "No viewing time has been recorded for this period yet.");
+        return;
+      }
+      const seconds = data.reduce((total, row) => total + row.seconds, 0);
+      durationStatus.textContent = t(
+        "Durchschnitt: " + formatDuration(seconds / samples) + " · " + counts.format(samples) + " gemessene Aufrufe",
+        "Average: " + formatDuration(seconds / samples) + " · " + counts.format(samples) + " measured views"
+      );
+      const rows = data.map(row => ({...row, average: row.seconds / row.samples}))
+        .sort((a, b) => b.average - a.average);
+      const maximum = rows[0].average;
+      for (const [index, row] of rows.entries()) {
+        const item = element("li");
+        item.style.setProperty("--chart-color", statsColors[index % statsColors.length]);
+        const label = row.page === "/" ? t("Startseite", "Home page") : (names.get(row.page) ?? row.page);
+        const value = element("strong", formatDuration(row.average), "traffic-duration-amount");
+        value.title = t(counts.format(row.samples) + " gemessene Aufrufe", counts.format(row.samples) + " measured views");
+        const track = element("span", "", "stats-chart-track");
+        track.style.setProperty("--chart-width", (100 * row.average / maximum) + "%");
+        track.setAttribute("aria-hidden", "true");
+        item.append(element("span", label), value, track);
+        durationRows.append(item);
+      }
+    } catch {
+      if (current !== sequence) return;
+      durationRows.replaceChildren();
+      durationStatus.textContent = t("Die Verweildauer ist gerade nicht erreichbar.", "Viewing time is temporarily unavailable.");
+    }
+  }
+
   let sequence = 0;
   async function load() {
     const current = ++sequence;
@@ -150,6 +210,7 @@
     const url = new URL(endpoint);
     if (from.value) url.searchParams.set("from", from.value);
     if (to.value) url.searchParams.set("to", to.value);
+    loadDuration(url.searchParams, current);
     try {
       const response = await fetch(url, {cache: "no-cache"});
       if (!response.ok) throw new Error("Statistics unavailable");
