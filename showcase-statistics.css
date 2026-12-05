@@ -105,6 +105,13 @@
 }
 .showcase-website-toggle[aria-expanded="true"]::before { content: "▾" / ""; }
 
+.showcase-details-toggle { padding-inline: .35rem; margin-inline-start: -.35rem; }
+.showcase-article-link {
+  display: inline-flex;
+  vertical-align: middle;
+  color: light-dark(#204e91, #a9cbff);
+}
+
 .showcase-statistics .showcase-details > td {
   padding: .85rem;
   background: light-dark(#f4f1fb, #302a41);

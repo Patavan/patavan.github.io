@@ -31,6 +31,16 @@
     return time;
   }
 
+  function articleURL(event) {
+    if (!event?.url) return null;
+    try {
+      const url = new URL(event.url);
+      return ["https:", "http:"].includes(url.protocol) ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
   async function load(url) {
     const response = await fetch(url, {cache: "no-cache"});
     if (!response.ok) throw new Error("Showcase statistics unavailable");
@@ -52,8 +62,9 @@
         if (!history.length) continue;
         const latest = history.at(-1);
         const publication = history.findLast(event => event.status === "published");
+        const article = history.findLast(event => event.status === "published" && articleURL(event));
         const submission = history.findLast(event => event.status === "submitted");
-        result.apps.push({id, latest, submission, publication});
+        result.apps.push({id, latest, submission, publication, article});
         if (publication) result.published++;
         else if (latest.status === "submitted" || latest.status === "accepted") result[latest.status]++;
       }
@@ -84,14 +95,28 @@
       const heading = document.createElement("th");
       heading.scope = "row";
       const toggle = element("button");
-      toggle.append(showcaseChannelLabel(row));
+      const label = showcaseChannelLabel(row);
+      const article = row.apps.reduce((newest, app) =>
+        app.article && (!newest || app.article.date > newest.date) ? app.article : newest, null);
+      const target = articleURL(article);
+      if (target) {
+        const nameLink = element("a");
+        nameLink.href = target;
+        nameLink.className = "showcase-article-link";
+        nameLink.append(label);
+        heading.append(toggle, nameLink);
+        toggle.setAttribute("aria-label", english ? `Show apps for ${row.name}` : `Apps für ${row.name} anzeigen`);
+        toggle.classList.add("showcase-details-toggle");
+      } else {
+        toggle.append(label);
+        heading.append(toggle);
+      }
       toggle.type = "button";
-      toggle.className = "showcase-website-toggle";
+      toggle.classList.add("showcase-website-toggle");
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-controls", "showcase-details-" + row.id);
-      heading.append(toggle);
       item.append(heading);
-      for (const kind of ["published", "submitted", "accepted"]) {
+      for (const kind of ["submitted", "accepted", "published"]) {
         const count = element("span", format.format(row[kind]));
         count.className = "showcase-stat-number";
         count.dataset.kind = kind;
@@ -147,9 +172,10 @@
         record.insertCell().append(status);
         const publication = dateCell(app.publication?.date);
         const publicationCell = record.insertCell();
-        if (app.publication?.url?.startsWith("https://")) {
+        const href = articleURL(app.publication);
+        if (href) {
           const article = element("a");
-          article.href = app.publication.url;
+          article.href = href;
           article.append(publication);
           publicationCell.append(article);
         } else {
