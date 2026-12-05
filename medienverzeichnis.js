@@ -200,14 +200,14 @@ function renderEntry(entry, title = entry.name) {
 }
 
 async function start() {
-  const response = await fetch("/medien-katalog.json?v=regional-dasding-radio8");
+  const response = await fetch("/medien-katalog.json?v=regional-radio-276");
   if (!response.ok) throw new Error("Catalogue unavailable");
   const [catalogue, destinations, rssEntries] = await Promise.all([
     response.json(),
-    fetch("/medien-anbieterziele.json?v=regional-dasding-radio8")
+    fetch("/medien-anbieterziele.json?v=regional-radio-276")
       .then(result => result.ok ? result.json() : {})
       .catch(() => ({})),
-    section === "rss" ? fetch("/rss-verzeichnis.json?v=regional-dasding-radio8").then(result => {
+    section === "rss" ? fetch("/rss-verzeichnis.json?v=regional-radio-276").then(result => {
       if (!result.ok) throw new Error("RSS directory unavailable");
       return result.json();
     }) : Promise.resolve(null),
