@@ -132,7 +132,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-sources > ul + h3 { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); }
 .group-sources { --accent: #427666; --tint: light-dark(#e4f2eb, #283c34); }
 #quellen [data-weather-sources] { --tint: light-dark(#e1f1e9, #273e34); }
-#quellen .telly-source { --accent: light-dark(#53796c, #a2c6bc); --tint: light-dark(#e6f0ed, #2b3d39); }
 #eigene-wetterstation { --accent: light-dark(#7263a1, #baace9); --tint: light-dark(#eee8fa, #393150); }
 .hero-template-logo {
   width: clamp(6rem, 17vw, 11rem);
@@ -333,7 +332,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 #quellen [data-weather-sources] { --tint: light-dark(#d5ebdf, #285040); }
 #quellen [data-weather-sources] li:nth-child(even) { --tint: light-dark(#e4f2dc, #34482d); }
-#quellen .telly-source { --tint: light-dark(#dcefe9, #2c4b43); }
 #karten {
   --accent: light-dark(#436aa8, #a4c4fc);
   --tint: light-dark(#dce8ff, #2f426b);
@@ -554,6 +552,15 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 #statistik a[href*="/statistik-veroeffentlichungen"] {
   --tile-icon-color: light-dark(#a23872, #f8a6d7);
 }
+
+#app-datenquellen {
+  --accent: light-dark(#236474, #8bd1e7);
+  --tint: light-dark(#dceff5, #263d57);
+  background: linear-gradient(120deg, light-dark(#b8dce2, #1d4152), light-dark(#dce8fa, #2b3456));
+}
+#app-datenquellen li:nth-child(even) {
+  --tint: light-dark(#e4edfa, #303f60);
+}
 </style>
 <link rel="stylesheet" href="/home-tile-icons.css?v=2">
 <script src="/publikationskanaele.js?v=channels-abc" defer></script>
@@ -596,6 +603,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <a href="#publikationskanaele">Apps vorstellen</a>
       <a href="#medien">Medien</a>
       <a href="#quellen">Quellen</a>
+      <a href="#app-datenquellen">Datenquellen unserer Apps</a>
       <a href="#karten">Karten &amp; Geografie</a>
       <a href="#paragliding">Paragliding</a>
       <a href="#medienverzeichnis">Medienverzeichnis</a>
@@ -737,11 +745,13 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="https://www.slf.ch/">SLF IMIS</a></li>
     <li><a href="https://www.smhi.se/">SMHI</a></li>
   </ul>
-  <h3>Telly</h3>
-  <ul>
-    <li><a class="telly-source" href="/tellyfolio-sender.html"><img src="/tellyfolio-source-icon.png" alt="" width="22" height="22">TellyFolio – Programmquellen</a></li>
-    <li><a class="telly-source" href="/telly-daten.html"><img src="/tellybeam-source-icon.png" alt="" width="22" height="22">TellyBeam – Senderquellen</a></li>
-</ul>
+  </section>
+  <section class="link-group group-app-sources" id="app-datenquellen" tabindex="-1" aria-labelledby="app-data-sources-heading">
+    <h2 id="app-data-sources-heading">Datenquellen unserer Apps</h2>
+    <ul>
+      <li><a class="telly-source" href="/tellyfolio-sender.html"><img src="/tellyfolio-source-icon.png" alt="" width="22" height="22">TellyFolio – Programmquellen</a></li>
+      <li><a class="telly-source" href="/telly-daten.html"><img src="/tellybeam-source-icon.png" alt="" width="22" height="22">TellyBeam – Senderquellen</a></li>
+    </ul>
   </section>
   <section class="link-group group-knowledge" id="wikidata" tabindex="-1" aria-labelledby="knowledge-heading">
     <h2 id="knowledge-heading">Wissen &amp; Info</h2>

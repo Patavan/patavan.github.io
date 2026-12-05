@@ -1,5 +1,6 @@
 {
   "fr": {
+    "Data sources for our apps": "Sources de données de nos apps",
     "Traffic statistics": "Statistiques de fréquentation",
     "Unknown": "Inconnu",
     "Night": "Nuit",
@@ -97,6 +98,7 @@
     "Traffic statistics by country · MO Apps": "Statistiques de fréquentation par pays · MO Apps"
   },
   "es": {
+    "Data sources for our apps": "Fuentes de datos de nuestras apps",
     "Traffic statistics": "Estadísticas de visitas",
     "Unknown": "Desconocido",
     "Night": "Noche",
@@ -194,6 +196,7 @@
     "Traffic statistics by country · MO Apps": "Estadísticas de visitas por país · MO Apps"
   },
   "it": {
+    "Data sources for our apps": "Fonti dei dati delle nostre app",
     "Traffic statistics": "Statistiche delle visite",
     "Unknown": "Sconosciuto",
     "Night": "Notte",
@@ -291,6 +294,7 @@
     "Traffic statistics by country · MO Apps": "Statistiche delle visite per paese · MO Apps"
   },
   "pt": {
+    "Data sources for our apps": "Fontes de dados das nossas apps",
     "Traffic statistics": "Estatísticas de visitas",
     "Unknown": "Desconhecido",
     "Night": "Madrugada",
@@ -388,6 +392,7 @@
     "Traffic statistics by country · MO Apps": "Estatísticas de visitas por país · MO Apps"
   },
   "nl": {
+    "Data sources for our apps": "Gegevensbronnen voor onze apps",
     "Traffic statistics": "Bezoekstatistieken",
     "Unknown": "Onbekend",
     "Night": "Nacht",
@@ -485,6 +490,7 @@
     "Traffic statistics by country · MO Apps": "Bezoekstatistieken per land · MO Apps"
   },
   "no": {
+    "Data sources for our apps": "Datakilder for appene våre",
     "Traffic statistics": "Besøksstatistikk",
     "Unknown": "Ukjent",
     "Night": "Natt",
@@ -582,6 +588,7 @@
     "Traffic statistics by country · MO Apps": "Besøksstatistikk per land · MO Apps"
   },
   "el": {
+    "Data sources for our apps": "Πηγές δεδομένων για τις εφαρμογές μας",
     "Traffic statistics": "Στατιστικά επισκέψεων",
     "Unknown": "Άγνωστο",
     "Night": "Νύχτα",
@@ -679,6 +686,7 @@
     "Traffic statistics by country · MO Apps": "Στατιστικά επισκέψεων ανά χώρα · MO Apps"
   },
   "ru": {
+    "Data sources for our apps": "Источники данных для наших приложений",
     "Traffic statistics": "Статистика посещений",
     "Unknown": "Неизвестно",
     "Night": "Ночь",
@@ -776,6 +784,7 @@
     "Traffic statistics by country · MO Apps": "Статистика посещений по странам · MO Apps"
   },
   "zh-CN": {
+    "Data sources for our apps": "我们应用的数据来源",
     "Traffic statistics": "访问统计",
     "Unknown": "未知",
     "Night": "凌晨",
@@ -873,6 +882,7 @@
     "Traffic statistics by country · MO Apps": "按国家统计访问量 · MO Apps"
   },
   "ja": {
+    "Data sources for our apps": "アプリのデータソース",
     "Traffic statistics": "アクセス統計",
     "Unknown": "不明",
     "Night": "深夜",
@@ -970,6 +980,7 @@
     "Traffic statistics by country · MO Apps": "国別アクセス統計 · MO Apps"
   },
   "ar": {
+    "Data sources for our apps": "مصادر البيانات لتطبيقاتنا",
     "Traffic statistics": "إحصاءات الزيارات",
     "Unknown": "غير معروف",
     "Night": "الليل",
@@ -1067,6 +1078,7 @@
     "Traffic statistics by country · MO Apps": "إحصاءات الزيارات حسب البلد · MO Apps"
   },
   "he": {
+    "Data sources for our apps": "מקורות הנתונים של האפליקציות שלנו",
     "Traffic statistics": "נתוני ביקורים",
     "Unknown": "לא ידוע",
     "Night": "לילה",
