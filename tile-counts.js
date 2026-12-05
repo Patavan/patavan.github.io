@@ -2,6 +2,8 @@
 
 const tileNumber = new Intl.NumberFormat(document.documentElement.lang);
 const directoryBadges = new Map();
+const statisticsBadges = new Map();
+const weatherBadges = new Map();
 
 for (const tile of document.querySelectorAll(".link-group li > a[href], .hero-apps[href]")) {
   const url = new URL(tile.href);
@@ -12,7 +14,11 @@ for (const tile of document.querySelectorAll(".link-group li > a[href], .hero-ap
   badge.className = "tile-count";
   tile.classList.add("has-tile-count");
   tile.append(badge);
-  if (area) directoryBadges.set(area, badge);
+  if (tile.closest("[data-weather-sources]")) {
+    weatherBadges.set(tile.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-"), badge);
+    badge.textContent = "1";
+  } else if (tile.closest("#statistik")) statisticsBadges.set(url.pathname.replace(/(?:\.en)?\.html$/, ""), badge);
+  else if (area) directoryBadges.set(area, badge);
   else if (tile.classList.contains("telly-source")) loadTellyCount(url, badge).catch(console.error);
   else badge.textContent = "1";
 }
@@ -25,8 +31,13 @@ async function loadTellyCount(url, badge) {
   if (rows.length) badge.textContent = tileNumber.format(rows.length);
 }
 
+function setStatistic(path, count) {
+  const badge = statisticsBadges.get(path);
+  if (badge) badge.textContent = tileNumber.format(count);
+}
+
 async function loadTileCounts() {
-  const catalogue = await fetch("/medien-katalog.json?v=source-import");
+  const catalogue = await fetch("/medien-katalog.json", { cache: "no-cache" });
   if (!catalogue.ok) return;
   const { entries } = await catalogue.json();
   const totals = new Map();
@@ -38,16 +49,43 @@ async function loadTileCounts() {
   for (const [area, badge] of directoryBadges) {
     if (area !== "rss") badge.textContent = tileNumber.format(totals.get(area) ?? 0);
   }
+  return [...totals.values()].reduce((sum, count) => sum + count, 0);
 }
 
 async function loadFeedCount() {
-  const response = await fetch("/rss-verzeichnis.json?v=news-tech-feeds");
+  const response = await fetch("/rss-verzeichnis.json", { cache: "no-cache" });
   if (!response.ok) return;
   const publishers = await response.json();
   const total = publishers.reduce((sum, publisher) => sum +
     Object.values(publisher.rssSections ?? {}).flat().length, 0);
-  directoryBadges.get("rss").textContent = tileNumber.format(total);
+  const badge = directoryBadges.get("rss");
+  if (badge) badge.textContent = tileNumber.format(total);
+  return total;
 }
 
-if (directoryBadges.size) loadTileCounts().catch(console.error);
-if (directoryBadges.has("rss")) loadFeedCount().catch(console.error);
+if (directoryBadges.size || statisticsBadges.size) {
+  Promise.all([loadTileCounts(), loadFeedCount()]).then(([catalog, feeds]) => {
+    if (Number.isFinite(catalog) && Number.isFinite(feeds)) setStatistic("/statistik", catalog + feeds);
+  }).catch(console.error);
+}
+
+if (statisticsBadges.size) {
+  fetch("/app-katalog.json", { cache: "no-cache" }).then(r => r.json())
+    .then(({ apps }) => setStatistic("/statistik-apps", apps.length)).catch(console.error);
+  fetch("/vpn-server.html", { cache: "no-cache" }).then(r => r.text())
+    .then(html => setStatistic("/statistik-vpn", new DOMParser().parseFromString(html, "text/html").querySelectorAll(".vpn-plan").length))
+    .catch(console.error);
+  Promise.all([
+    fetch("/wetter-stationen.json", { cache: "no-cache" }).then(r => r.json()),
+    fetch("https://raw.githubusercontent.com/Patavan/patavan.github.io/weather-stations/dwd-stationen.json", {
+      signal: AbortSignal.timeout(3500),
+    }).then(r => r.ok ? r.json() : null).catch(() => null),
+  ]).then(([catalog, dwd]) => {
+    if (dwd?.stations?.length && dwd.date >= (catalog.dwd?.date || "")) catalog.dwd = dwd;
+    setStatistic("/statistik-wetter", Object.values(catalog).reduce((sum, provider) => sum + provider.stations.length, 0));
+    for (const [slug, badge] of weatherBadges) {
+      const count = catalog[slug]?.stations.length;
+      if (count) badge.textContent = tileNumber.format(count);
+    }
+  }).catch(console.error);
+}
