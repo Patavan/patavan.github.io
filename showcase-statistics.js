@@ -78,17 +78,33 @@
     const body = panel.querySelector("tbody");
     for (const row of rows) {
       const item = body.insertRow();
+      item.className = "showcase-website-row";
       const heading = document.createElement("th");
       heading.scope = "row";
-      const toggle = element("button", row.name);
+      const toggle = element("button");
+      if (row.icon) {
+        const image = element("img");
+        image.src = row.icon;
+        image.alt = "";
+        image.width = 20;
+        image.height = 20;
+        image.addEventListener("error", () => image.remove(), {once: true});
+        toggle.append(image);
+      }
+      toggle.append(element("span", row.name));
       toggle.type = "button";
       toggle.className = "showcase-website-toggle";
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-controls", "showcase-details-" + row.id);
       heading.append(toggle);
       item.append(heading);
-      item.insertCell().textContent = format.format(row.published);
-      item.insertCell().textContent = format.format(row.pending);
+      for (const kind of ["published", "pending"]) {
+        const count = element("span", format.format(row[kind]));
+        count.className = "showcase-stat-number";
+        count.dataset.kind = kind;
+        count.toggleAttribute("data-empty", row[kind] === 0);
+        item.insertCell().append(count);
+      }
 
       const detailRow = body.insertRow();
       detailRow.id = "showcase-details-" + row.id;

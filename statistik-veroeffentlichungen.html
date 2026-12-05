@@ -5,52 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App-Veröffentlichungen · MO Apps</title>
 <link rel="stylesheet" href="/site-header.css?v=nav-colors">
-<style>
-:root { color-scheme: light dark; }
-body { font: 1rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
-h1, h2 { line-height: 1.25; }
-h2 { margin-top: 1.65rem; }
- .stats-totals { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; }
-.stats-totals div { padding:.85rem; border:1px solid light-dark(#c6d5bd,#56674d); border-radius:.7rem; background:light-dark(#edf4e8,#2c3b2b); }
-.stats-totals dd { margin:0; font-size:1.75rem; font-weight:700; font-variant-numeric:tabular-nums; }
-.stats-bars { margin:0; padding:0; list-style:none; display:grid; gap:.75rem; }
-.stats-bars li div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem .75rem; }
-.stats-bars li span { margin-inline-start:auto; font-variant-numeric:tabular-nums; }
-.stats-totals .vpn-statistic-count { font-size: 1rem; }
-.showcase-statistics { scroll-margin-block-start: 1rem; }
-.showcase-statistics table { inline-size: 100%; border-collapse: collapse; }
-.showcase-statistics th, .showcase-statistics td { padding: .5rem; text-align: start; border-block-end: 1px solid light-dark(#cbd4e4, #414b65); }
-.showcase-statistics :is(th, td):not(:first-child) { text-align: end; }
-.showcase-statistics tbody tr:nth-child(even) { background: light-dark(#edf2f9, #273448); }
-.showcase-website-toggle {
-  border: 0;
-  background: transparent;
-  padding: .2rem 0;
-  color: light-dark(#204e91, #a9cbff);
-  font: inherit;
-  font-weight: 700;
-  text-align: start;
-  text-decoration: underline;
-  cursor: pointer;
-}
-.showcase-website-toggle::before { content: "▸ " / ""; }
-.showcase-website-toggle[aria-expanded="true"]::before { content: "▾ " / ""; }
-.showcase-statistics .showcase-details > td {
-  padding: .75rem;
-  background: light-dark(#f5f8fc, #202c41);
-}
-.showcase-statistics .showcase-apps-table { margin-block-start: .55rem; font-size: .88rem; }
-.showcase-statistics .showcase-apps-table :is(th, td) { text-align: start; overflow-wrap: anywhere; }
-.showcase-app-status { display: inline-block; padding: .12rem .35rem; border-radius: .4rem; background: light-dark(#deebfc,#283d5f); }
-.showcase-app-status[data-state="accepted"] { background: light-dark(#fff0cc,#483b20); }
-.showcase-app-status[data-state="published"] { background: light-dark(#dcefe1,#254838); }
-.showcase-app-status[data-state="declined"] { background: light-dark(#fae7ee,#552e43); }
-</style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=last-edited" defer></script>
 <script src="/statistics-charts.js?v=percent-2" defer></script>
 <link rel="stylesheet" href="/statistics-charts.css?v=app-list">
-<script src="/showcase-statistics.js?v=website-details" defer></script>
+<link rel="stylesheet" href="/showcase-statistics.css">
+<script src="/showcase-statistics.js?v=publication-design" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -69,10 +29,12 @@ h2 { margin-top: 1.65rem; }
 </dl>
 <p role="status">Statistik wird geladen …</p>
 <div data-showcase-chart data-comparison-title="App-Veröffentlichungen"><h2 hidden>App-Veröffentlichungen</h2></div>
+<div class="showcase-ranking">
 <table>
   <thead><tr><th scope="col">Website</th><th scope="col">Veröffentlicht</th><th scope="col">Eingereicht oder angenommen</th></tr></thead>
   <tbody></tbody>
 </table>
+</div>
 </section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/#statistik" data-stats-back>← Zurück</a><a href="/">← Zur Startseite</a></nav>

@@ -1,0 +1,123 @@
+#publications-title {
+  color: light-dark(#382549, #faedff);
+  background: linear-gradient(120deg, light-dark(#eeddf4, #423053), light-dark(#f9e9d8, #493739));
+}
+
+.showcase-statistics {
+  --line: light-dark(#d5dce9, #495771);
+  --paper: light-dark(#fff, #202536);
+  --row: light-dark(#f4f6fb, #283145);
+  --published: light-dark(#1d624e, #b5ebd6);
+  --published-tint: light-dark(#e2f4eb, #264138);
+  --pending: light-dark(#5c3b85, #e1ccff);
+  --pending-tint: light-dark(#eee5fa, #403255);
+}
+
+.showcase-statistics .stats-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .8rem;
+  margin-block: 1.15rem .8rem;
+}
+.showcase-statistics .stats-totals > div {
+  padding: .8rem 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-inline-start: .25rem solid currentColor;
+  border-radius: .8rem;
+  color: var(--published);
+  background: linear-gradient(125deg, var(--published-tint), var(--paper));
+}
+.showcase-statistics .stats-totals > div + div {
+  color: var(--pending);
+  background: linear-gradient(125deg, var(--pending-tint), var(--paper));
+}
+.showcase-statistics .stats-totals dt { font-weight: 650; }
+.showcase-statistics .stats-totals dd {
+  margin: .2rem 0 0;
+  font-size: clamp(1.7rem, 3.5vw, 2.45rem);
+  line-height: 1.15;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.showcase-statistics > [role="status"]:not([hidden]) {
+  margin-block: .8rem 1rem;
+  font-size: .92rem;
+}
+
+.showcase-ranking {
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  overflow: clip;
+}
+.showcase-statistics table { inline-size: 100%; border-collapse: collapse; }
+.showcase-statistics :is(th, td) {
+  padding: .62rem clamp(.35rem, 1.5vw, .9rem);
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+}
+.showcase-statistics thead { background: light-dark(#e6ecfa, #354363); }
+.showcase-ranking > table > :is(thead, tbody) > tr > :is(th, td):not(:first-child) { text-align: end; }
+.showcase-website-row:nth-child(even of .showcase-website-row),
+.showcase-apps-table tbody tr:nth-child(even) { background: var(--row); }
+.showcase-website-row:has([aria-expanded="true"]) { background: var(--pending-tint); }
+.showcase-stat-number {
+  display: inline-block;
+  min-inline-size: 2rem;
+  padding: .08rem .4rem;
+  border-radius: 2rem;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--published);
+  background: var(--published-tint);
+}
+.showcase-stat-number[data-kind="pending"] { color: var(--pending); background: var(--pending-tint); }
+.showcase-stat-number[data-empty] { color: inherit; background: transparent; font-weight: 500; }
+
+.showcase-website-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-block-size: 2rem;
+  padding: .15rem 0;
+  border: 0;
+  background: transparent;
+  color: light-dark(#204e91, #a9cbff);
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+.showcase-website-toggle:hover { text-decoration: underline; }
+.showcase-website-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.showcase-website-toggle::before {
+  content: "▸" / "";
+  inline-size: .7rem;
+  flex: none;
+  color: var(--pending);
+}
+.showcase-website-toggle[aria-expanded="true"]::before { content: "▾" / ""; }
+.showcase-website-toggle img { flex: none; inline-size: 1.25rem; block-size: 1.25rem; object-fit: contain; }
+.showcase-statistics .showcase-details > td {
+  padding: .85rem;
+  background: light-dark(#f4f1fb, #302a41);
+}
+.showcase-apps-table { margin-block-start: .65rem; font-size: .88rem; background: var(--paper); }
+.showcase-app-status {
+  display: inline-block;
+  padding: .12rem .45rem;
+  border-radius: 1rem;
+  font-weight: 650;
+  background: light-dark(#deebfc,#283d5f);
+}
+.showcase-app-status[data-state="accepted"] { background: light-dark(#fff0cc,#483b20); }
+.showcase-app-status[data-state="published"] { color: var(--published); background: var(--published-tint); }
+.showcase-app-status[data-state="declined"] { background: light-dark(#fae7ee,#552e43); }
+
+@media (max-width: 34rem) {
+  .showcase-ranking > table > thead { font-size: .8rem; }
+  .showcase-website-toggle { gap: .28rem; }
+  .showcase-website-toggle img { inline-size: 1rem; block-size: 1rem; }
+  .showcase-apps-table { font-size: .78rem; }
+  .showcase-statistics .showcase-details > td { padding: .45rem; }
+}
