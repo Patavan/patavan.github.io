@@ -200,11 +200,11 @@ function renderEntry(entry, title = entry.name) {
 }
 
 async function start() {
-  const response = await fetch("/medien-katalog.json?v=regional-energy-radio");
+  const response = await fetch("/medien-katalog.json?v=radio-programme-links");
   if (!response.ok) throw new Error("Catalogue unavailable");
   const [catalogue, destinations, rssEntries] = await Promise.all([
     response.json(),
-    fetch("/medien-anbieterziele.json?v=regional-energy-radio")
+    fetch("/medien-anbieterziele.json?v=radio-programme-links")
       .then(result => result.ok ? result.json() : {})
       .catch(() => ({})),
     section === "rss" ? fetch("/rss-verzeichnis.json?v=news-tech-feeds").then(result => {
