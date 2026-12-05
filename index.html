@@ -121,7 +121,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-sources > ul + h3 { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); }
 .group-sources { --accent: #427666; --tint: light-dark(#e4f2eb, #283c34); }
 #quellen [data-weather-sources] { --tint: light-dark(#e1f1e9, #273e34); }
-#quellen #wikidata { --accent: light-dark(#587447, #b0cc93); --tint: light-dark(#ecf2e3, #35422e); }
 #quellen .telly-source { --accent: light-dark(#53796c, #a2c6bc); --tint: light-dark(#e6f0ed, #2b3d39); }
 #eigene-wetterstation { --accent: light-dark(#7263a1, #baace9); --tint: light-dark(#eee8fa, #393150); }
 .hero-template-logo {
@@ -326,7 +325,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 #quellen [data-weather-sources] { --tint: light-dark(#d5ebdf, #285040); }
 #quellen [data-weather-sources] li:nth-child(even) { --tint: light-dark(#e4f2dc, #34482d); }
-#quellen #wikidata { --tint: light-dark(#e7efcc, #3c4929); }
 #quellen .telly-source { --tint: light-dark(#dcefe9, #2c4b43); }
 #karten {
   --accent: light-dark(#436aa8, #a4c4fc);
@@ -341,6 +339,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     color-mix(in srgb, var(--tint) 78%, var(--accent) 22%),
     color-mix(in srgb, var(--tint) 82%, light-dark(white, #181c29)));
 }
+.group-knowledge { --accent: light-dark(#9a4d73, #e4a6cb); --tint: light-dark(#f7e4f0, #4a2d41); }
 </style>
 <script src="/site-footer.js?v=homepage-nav" defer></script>
 <script src="/tile-counts.js?v=webcam-totals" defer></script>
@@ -499,17 +498,19 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="https://www.slf.ch/">SLF IMIS</a></li>
     <li><a href="https://www.smhi.se/">SMHI</a></li>
   </ul>
-  <div id="wikidata"><h3>Wissen &amp; Info</h3>
-  <ul><li><a href="https://www.wikidata.org/wiki/Wikidata:Main_Page">Wikidata</a></li></ul></div>
   <h3>Quellen</h3>
   <ul>
     <li><a class="telly-source" href="/tellyfolio-sender.html"><img src="/tellyfolio-source-icon.png" alt="" width="22" height="22">TellyFolio – Programmquellen</a></li>
     <li><a class="telly-source" href="/telly-daten.html"><img src="/tellybeam-source-icon.png" alt="" width="22" height="22">TellyBeam – Senderquellen</a></li>
 </ul>
   </section>
+  <section class="link-group group-knowledge" id="wikidata" tabindex="-1" aria-labelledby="knowledge-heading">
+    <h2 id="knowledge-heading">Wissen &amp; Info</h2>
+    <ul><li><a href="https://www.wikidata.org/wiki/Wikidata:Main_Page">Wikidata</a></li></ul>
+  </section>
   <section class="link-group group-sources" id="eigene-wetterstation" tabindex="-1">
-    <h2>Eigene Wetterstation</h2>
-    <ul><li><a href="/wetterquelle.html?anbieter=eigene-wetterstation">Eigene Wetterstation</a></li></ul>
+    <h2>Eigene Systeme</h2>
+    <ul><li><a href="/wetterquelle.html?anbieter=eigene-wetterstation">Eigene Wetterstation</a></li><li><a href="/eigene-webcam.html"><span aria-hidden="true">📷</span>Eigene Webcam</a></li></ul>
   </section>
   <section class="link-group group-maps" id="karten" tabindex="-1" aria-labelledby="maps-heading">
     <h2 id="maps-heading">Karten &amp; Geografie</h2>
@@ -610,7 +611,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <li><a class="has-tile-count" href="/statistik-wetter.html"><span class="development-icon" aria-hidden="true">☀</span>Wetter<span class="tile-count">2.997</span></a></li>
       <li><a class="has-tile-count" href="/statistik-vpn.html"><span class="development-icon" aria-hidden="true">▣</span>VPN<span class="tile-count">50</span></a></li>
       <li><a class="has-tile-count" href="/statistik-flugplaetze.html"><span aria-hidden="true">🪂</span>Start- und Landeplätze<span class="tile-count">10.255</span></a></li>
-      <li><a class="has-tile-count" href="/statistik-webcams.html"><span aria-hidden="true">📷</span>Webcams<span class="tile-count">3</span></a></li>
+      <li><a class="has-tile-count" href="/statistik-webcams.html"><span aria-hidden="true">📷</span>Webcams<span class="tile-count">7</span></a></li>
     </ul>
   </section>
 </main>
