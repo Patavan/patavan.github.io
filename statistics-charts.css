@@ -118,3 +118,11 @@ a.stats-value:is(:hover, :focus-visible) .stats-value-count { text-decoration: u
   color: light-dark(#185742, #dcf7ed);
   background: light-dark(#e2f4eb, #234e40);
 }
+.station-controls { display:grid; grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); gap:.75rem; }
+[data-station-browser] .station-controls :is(input, select) { display:block; min-inline-size:0; inline-size:100%; min-block-size:2.55rem; margin:.3rem 0 0; box-sizing:border-box; padding:.45rem .65rem; border:1px solid #aebed9; border-radius:.55rem; font:inherit; }
+[data-station-browser] .station-link-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.45rem; max-inline-size:none; padding:0; list-style:none; }
+[data-station-browser] .station-link-list li { display:block; }
+.station-link-list a { display:block; padding:.55rem .7rem; border-radius:.55rem; background:light-dark(#eef4fa,#26364f); overflow-wrap:anywhere; }
+.station-more { padding:.55rem .85rem; border:1px solid #aebed9; border-radius:.55rem; font:inherit; cursor:pointer; }
+@media (max-width:560px) { .station-controls { grid-template-columns:1fr; } }
+[data-weather-detail] > .station-link-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.45rem; max-inline-size:none; padding:0; list-style:none; }

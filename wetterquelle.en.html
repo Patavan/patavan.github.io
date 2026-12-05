@@ -21,8 +21,8 @@ h2 { margin-top: 1.65rem; }
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
 <script src="/statistics-charts.js?v=1" defer></script>
-<script src="/inventory-statistics.js?v=holfuy-international" defer></script>
-<link rel="stylesheet" href="/statistics-charts.css?v=percent-2">
+<script src="/inventory-statistics.js?v=gittiwedia-archive" defer></script>
+<link rel="stylesheet" href="/statistics-charts.css?v=gittiwedia-archive">
 <script src="/weather-source-language.js" defer></script>
 </head>
 <body>
@@ -38,15 +38,12 @@ h2 { margin-top: 1.65rem; }
 <section data-inventory="weather" data-weather-detail data-source="/index.en.html" hidden>
   <h2>Weather stations</h2>
   <p data-weather-station-count>No verified station total recorded.</p>
-  <ul>
-    <li><a data-weather-provider>Open provider</a></li>
-    <li data-weather-help hidden><a href="https://holfuy.com/en/support/find-holfuy-station-id">Find a Holfuy station</a></li>
-  </ul>
   <section data-station-browser hidden>
-    <h3>Station locations</h3>
-    <label>Search by name, region or station ID<input type="search"></label>
+
+    <div class="station-controls"><label>Search by name or station ID<input type="search"></label><label>Country or region<select><option value="">All</option></select></label></div>
     <p data-station-results role="status"></p>
-    <ul></ul>
+    <ul class="station-link-list"></ul>
+    <button type="button" class="station-more">Show more stations</button>
   </section>
 </section>
 </main>
