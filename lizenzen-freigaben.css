@@ -50,3 +50,16 @@
 .licence-sources { margin-block-start: 1.4rem; }
 .licence-sources h2 { flex-basis: 100%; margin: 0; }
 .licence-sources a { font-weight: 650; }
+
+.licence-filter { margin-block: .75rem 1rem; }
+.licence-filter label { display: block; font-weight: 650; }
+.licence-filter input {
+  box-sizing: border-box;
+  width: min(100%, 28rem);
+  margin-block-start: .35rem;
+  padding: .6rem .8rem;
+  border: 1px solid light-dark(#a992c5, #9d7cba);
+  border-radius: .6rem;
+  font: inherit;
+}
+.licence-record + .licence-record { margin-block-start: .75rem; }

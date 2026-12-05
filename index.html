@@ -27,6 +27,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-store { --accent: #18877d; --tint: light-dark(#dff3ef, #203e3b); }
 .group-help { --accent: #a36722; --tint: light-dark(#fff0db, #483720); }
 .group-legal { --accent: #7751aa; --tint: light-dark(#f1e7fc, #3d2c50); }
+.group-licences { --accent: light-dark(#744ca1, #d8b8ff); --tint: light-dark(#e8f4ef, #31424a); }
 .group-reviews { --accent: light-dark(#336d96, #9eccec); --tint: light-dark(#e1f1fc, #294158); }
 .group-ideas { --accent: #a94d6b; --tint: light-dark(#fde6ec, #492d39); }
 .group-music { --accent: #357b52; --tint: light-dark(#e5f4e8, #264233); }
@@ -471,7 +472,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 :is(.group-introduction a, .group-community a, .group-social a) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M2%2020v-2a7%205%200%200%201%2014%200v2zm15-15a3%203%200%200%201%200%206m2%203a5%205%200%200%201%203%204v2h-3%22%2F%3E%3C%2Fsvg%3E"); }
 :is(:where(.group-store) a) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%208h16l1%2013H3zm4%200V6a4%204%200%200%201%208%200v2%22%2F%3E%3C%2Fsvg%3E"); }
 :is(:where(.group-help) a) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M9%209a3%203%200%201%201%205%202l-2%202v1m0%203h.01%22%2F%3E%3C%2Fsvg%3E"); }
-:where(.group-legal) a { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%204%206v5c0%205%203%208%208%2011%205-3%208-6%208-11V6z%22%2F%3E%3Cpath%20d%3D%22m9%2012%202%202%204-4%22%2F%3E%3C%2Fsvg%3E"); }
+:where(.group-legal, .group-licences) a { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%204%206v5c0%205%203%208%208%2011%205-3%208-6%208-11V6z%22%2F%3E%3Cpath%20d%3D%22m9%2012%202%202%204-4%22%2F%3E%3C%2Fsvg%3E"); }
 .group-values a { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%204%206v5c0%205%203%208%208%2011%205-3%208-6%208-11V6z%22%2F%3E%3Cpath%20d%3D%22m9%2012%202%202%204-4%22%2F%3E%3C%2Fsvg%3E"); }
 .group-links a[href*="vpn-server"] { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%204%206v5c0%205%203%208%208%2011%205-3%208-6%208-11V6z%22%2F%3E%3Cpath%20d%3D%22m9%2012%202%202%204-4%22%2F%3E%3C%2Fsvg%3E"); }
 :is(.group-ideas a) { --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2018v-2a6%206%200%201%201%206%200v2zm0%203h6%22%2F%3E%3C%2Fsvg%3E"); }
@@ -561,6 +562,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 #app-datenquellen li:nth-child(even) {
   --tint: light-dark(#e4edfa, #303f60);
 }
+.group-licences ul { grid-template-columns: minmax(0, 1fr); }
 .link-group li a.licence-tile {
   background: linear-gradient(135deg, light-dark(#eee3ff, #3c2d52), light-dark(#dff4ef, #233e42));
   border-color: light-dark(#a992c5, #9d7cba);
@@ -692,14 +694,12 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="/markenrechte.html">Markenrechte</a></li>
     <li><a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
     <li><a href="/video-im-fahrzeug.html">Video im Fahrzeug – Sicherheit und Datenschutz</a></li>
-    <li><a class="licence-tile" href="/lizenzen-freigaben.html"><strong>Lizenzen &amp; Freigaben</strong><span>Sendungsbilder, Senderlogos und Programmtexte für TellyBeam und TellyFolio</span><span class="licence-tile-cta">Freigaben ansehen →</span></a></li>
   </ul>
   </section>
-  <section class="link-group group-reviews" id="bewertungen" tabindex="-1">
-  <h2>Bewertungen</h2>
+  <section class="link-group group-licences" id="lizenzen" tabindex="-1" aria-labelledby="licences-heading">
+  <h2 id="licences-heading">Lizenzen &amp; Freigaben</h2>
   <ul>
-    <li><a href="https://de.trustpilot.com/review/orend.org"><strong>Trustpilot</strong></a></li>
-    <li><a href="https://g.page/r/CXA73UIyn34TEBI/review"><strong>Google Bewertungen</strong></a></li>
+    <li><a class="licence-tile" href="/lizenzen-freigaben.html"><span>Sendungsbilder, Senderlogos und Programmtexte für TellyBeam und TellyFolio</span><span class="licence-tile-cta">Freigaben ansehen →</span></a></li>
   </ul>
   </section>
   <section class="link-group group-ideas" id="ideen" tabindex="-1">
@@ -850,6 +850,13 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <li><a href="https://orend.org/">OREND</a></li>
       <li><a href="https://www.spielplatzexperten.de/">Spielplatzexperten</a></li>
     </ul>
+  </section>
+  <section class="link-group group-reviews" id="bewertungen" tabindex="-1">
+  <h2>Bewertungen</h2>
+  <ul>
+    <li><a href="https://de.trustpilot.com/review/orend.org"><strong>Trustpilot</strong></a></li>
+    <li><a href="https://g.page/r/CXA73UIyn34TEBI/review"><strong>Google Bewertungen</strong></a></li>
+  </ul>
   </section>
   <section class="link-group group-development" id="app-entwicklung" tabindex="-1" aria-labelledby="entwicklung-heading">
     <h2 id="entwicklung-heading">Padawan-Entwicklung</h2>

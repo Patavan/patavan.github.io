@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=last-edited" defer></script>
 <link rel="stylesheet" href="/lizenzen-freigaben.css">
+<script src="/lizenzen-freigaben.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -15,7 +16,7 @@
   <a class="partner-logo" href="/aufsmaulwurf.en.html"><img src="/aufsmaulwurf-logo.png" alt="AufsMaulWurf – Sound and beats" width="50" height="72"></a>
   <a href="/index.en.html" aria-label="MO Apps home"><img src="/mo-apps-logo.png" alt="MO Apps" width="72" height="72"></a>
 </header>
-<nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html#rechtliches">← Back</a><a href="/index.en.html">Home</a></nav>
+<nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html#lizenzen">← Back</a><a href="/index.en.html">Home</a></nav>
 <main class="licence-overview">
 <h1>Licences &amp; permissions</h1>
 <p>Permissions for programme images, channel logos and programme descriptions in TellyBeam, TellyFolio and their App Store screenshots.</p>
@@ -25,7 +26,12 @@
 </dl>
 <section aria-labelledby="licence-broadcasters">
 <h2 id="licence-broadcasters">Permissions by broadcaster</h2>
-<article class="licence-record">
+<div class="licence-filter" hidden>
+  <label for="licence-search">Search by broadcaster, app or material</label>
+  <input id="licence-search" type="search">
+  <p role="status" hidden>No matching permissions.</p>
+</div>
+<article class="licence-record" data-licence-state="example">
   <header><h3>Sample broadcaster (fictional)</h3><span>Example only</span></header>
   <p>This example illustrates how a permission can be recorded. It grants no usage rights.</p>
   <dl>
@@ -42,7 +48,7 @@
   <a href="/tellyfolio-sender.en.html">TellyFolio programme sources</a>
 </nav>
 </main>
-<nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html#rechtliches">← Back</a><a href="/index.en.html">Home</a></nav>
+<nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html#lizenzen">← Back</a><a href="/index.en.html">Home</a></nav>
 <footer class="site-footer">
   <span>© 2025–<span data-copyright-year>2026</span> MO Apps · Designed and Developed by Michael Orend · Version 1.2.10 · Build 141</span>
   <div class="site-footer-actions">
