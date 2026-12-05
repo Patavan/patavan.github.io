@@ -114,7 +114,8 @@
           cell(list, "li", `${row.day} · ${countryName(row.country)} · ${number.format(row.count)}`);
         }
       }
-      cell(tr, "td", views ? number.format(count) : "–");
+      const amount = cell(tr, "td", "");
+      cell(amount, "span", views ? number.format(count) : "–").className = "traffic-count";
       tbody.append(tr);
     }
     const pageCount = number.format(matches.length);

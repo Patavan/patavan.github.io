@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/information.css">
 <link rel="stylesheet" href="/statistics-charts.css">
 <script src="/statistics-charts.js?v=traffic-pie" defer></script>
-<script src="/site-footer.js?v=traffic-sort-1" defer></script>
+<script src="/site-footer.js?v=traffic-table-1" defer></script>
 
 
 
@@ -18,10 +18,42 @@ body { font:1rem/1.6 system-ui,sans-serif; }
 .traffic-filters { display:flex; flex-wrap:wrap; gap:.7rem; margin-block:1rem; padding:.8rem; border-radius:.65rem; background:light-dark(#edf4fc,#263a54); }
 .traffic-filters label { flex:1 1 8rem; display:grid; gap:.25rem; }
 .traffic-filters input, .traffic-filters select { min-width:0; font:inherit; }
-.traffic-table { overflow-x:auto; }
+.traffic-table { overflow:hidden; }
 .traffic-table table { width:100%; border-collapse:collapse; }
-.traffic-table th, .traffic-table td { padding:.45rem; border-bottom:1px solid light-dark(#cbd4e4,#414b65); text-align:start; }
-.traffic-table td:last-child, .traffic-table th:last-child { text-align:end; font-variant-numeric:tabular-nums; }
+.traffic-table th, .traffic-table td {
+  padding:.7rem clamp(.65rem, 2vw, 1rem);
+  border-block-end:1px solid light-dark(#d5dfea,#414b65);
+  text-align:start;
+}
+.traffic-table th { font-size:.9rem; }
+.traffic-table td { vertical-align:top; }
+.traffic-table td:first-child { overflow-wrap:anywhere; }
+.traffic-table td:last-child, .traffic-table th:last-child { text-align:end; }
+.traffic-table tbody tr:last-child td { border-block-end:0; }
+.traffic-table td > a { font-weight:650; text-underline-offset:.18em; }
+.traffic-count {
+  display:inline-block;
+  min-inline-size:2.4em;
+  padding:.08rem .55rem;
+  border-radius:999px;
+  background:light-dark(#e2ebf9,#344966);
+  color:light-dark(#263f67,#e5efff);
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  text-align:center;
+}
+[data-traffic-start] .traffic-count {
+  background:light-dark(#c8e3db,#365b50);
+  color:light-dark(#1d4d40,#ddf5eb);
+}
+.traffic-table details { margin-block-start:.25rem; font-size:.875rem; }
+.traffic-table summary { cursor:pointer; }
+.traffic-table details ul {
+  margin:.4rem 0 0;
+  padding:.35rem .65rem;
+  border-inline-start:2px solid light-dark(#a9bfdc,#607597);
+  list-style:none;
+}
 .traffic-charts .stats-visuals {
   grid-template-columns: minmax(0, 1fr);
   background: light-dark(#eef4fa, #263a54);
