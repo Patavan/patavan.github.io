@@ -1,0 +1,42 @@
+.site-edited-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-block-start: .85rem;
+}
+.site-edited-row > .site-edited-badge { margin-left: auto; }
+.site-edited-row + .site-footer { margin-block-start: .85rem; }
+.site-edited-badge {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  padding: .25rem .65rem;
+  border: 1px solid light-dark(#b4c3e6, #677ba8);
+  border-radius: .65rem;
+  background: light-dark(#e4ecff, #253451);
+  color: light-dark(#384967, #dce8f8);
+  font-size: .82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  direction: ltr;
+}
+.site-edited-tile {
+  position: relative;
+}
+.site-edited-term { margin: 0; }
+.site-edited-tile > .tile-edited, .site-edited-term > .tile-edited {
+  position: absolute;
+  left: .38rem;
+  right: auto;
+  inset-block-end: .16rem;
+  color: light-dark(#52617a, #c0c9df);
+  font-size: .68rem;
+  line-height: 1;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  direction: ltr;
+}
+.site-edited-tile > .tile-count { right: .38rem; left: auto; }

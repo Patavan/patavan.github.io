@@ -154,4 +154,7 @@ if (document.querySelector("main")) {
   const traffic = document.createElement("script");
   traffic.src = "/site-traffic.js?v=traffic-duration-4";
   document.head.append(traffic);
+  const edited = document.createElement("script");
+  edited.src = "/site-last-edited.js?v=1";
+  document.head.append(edited);
 }
