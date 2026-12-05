@@ -1,0 +1,142 @@
+"use strict";
+
+(async () => {
+  const title = document.querySelector("#app-profile-title");
+  const status = document.querySelector("#app-profile-status");
+  const content = document.querySelector("#app-profile-content");
+  const params = new URLSearchParams(location.search);
+  const id = params.get("app");
+  const english = document.documentElement.lang.startsWith("en");
+  const language = english ? "en" : "de";
+  const t = (de, en) => english ? en : de;
+  const unknown = t("Noch nicht bestätigt", "Not yet confirmed");
+  const currency = new Intl.NumberFormat(language, {style: "currency", currency: "EUR"});
+  const dateFormat = new Intl.DateTimeFormat(language, {dateStyle: "long", timeZone: "UTC"});
+  const countries = new Intl.DisplayNames(language, {type: "region"});
+  const listFormat = new Intl.ListFormat(language);
+  const formatDate = date => dateFormat.format(new Date(date + "T00:00:00Z"));
+
+  if (id) {
+    for (const link of document.querySelectorAll(".language-options a[lang]")) {
+      const target = new URL(link.href);
+      target.searchParams.set("app", id);
+      link.href = target.href;
+    }
+  }
+
+  function element(tag, value = "", className) {
+    const node = document.createElement(tag);
+    if (value) node.textContent = value;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function section(heading) {
+    const node = element("section", "", "app-profile-section");
+    node.append(element("h2", heading));
+    content.append(node);
+    return node;
+  }
+
+  function fields(entries) {
+    const list = element("dl", "", "app-profile-grid");
+    for (const [label, value] of entries) {
+      const field = element("div");
+      field.append(element("dt", label), element("dd", value));
+      list.append(field);
+    }
+    return list;
+  }
+
+  function link(label, url, className) {
+    const node = element("a", label, className);
+    node.href = url;
+    return node;
+  }
+
+  function item(date, caption) {
+    const node = element("li");
+    const time = element("time", formatDate(date));
+    time.dateTime = date;
+    node.append(time, " · ", caption);
+    return node;
+  }
+
+  try {
+    const load = async path => {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error("App catalog unavailable");
+      return response.json();
+    };
+    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=1")]);
+    const app = catalog.apps.find(record => record.id === id);
+    const profile = Object.hasOwn(data.apps, id) ? data.apps[id] : null;
+    if (!app || !profile) {
+      status.textContent = t("Diese App wurde nicht gefunden.", "This app could not be found.");
+      return;
+    }
+
+    title.textContent = app.name;
+    document.title = app.name + " · MO Apps";
+    content.append(element("p", profile.description[language]));
+
+    const details = section(t("Entwicklung und Veröffentlichung", "Development and release"));
+    details.append(fields([
+      [t("Entwickelt von", "Developed by"), profile.developer],
+      [t("Plattformen im App-Katalog", "Platforms in the app catalog"), listFormat.format(app.platforms)],
+      [t("iOS-Mindestversion laut Apple", "Minimum iOS version listed by Apple"), profile.minimumOS],
+      [t("Erstveröffentlichung", "First release"), formatDate(profile.release)],
+      [t("Aktuelle Store-Version", "Current store version"), profile.version],
+      [t("Build-Datum", "Build date"), profile.buildDate ? formatDate(profile.buildDate) : unknown],
+      [t("Bestätigte App-Store-Länder", "Verified App Store markets"), listFormat.format(profile.markets.map(code => countries.of(code)))],
+    ]));
+    const store = element("p");
+    store.append(link(t("Im Apple App Store öffnen", "Open in the Apple App Store"), app.storeURL, "app-profile-store"));
+    details.append(store);
+    if (profile.relatedStore) {
+      const related = element("p");
+      related.append(link(t("Weitere Ausgabe im Apple App Store öffnen", "Open the other edition in the Apple App Store"), profile.relatedStore));
+      details.append(related);
+    }
+
+    const pricing = section(t("Preise und Freischaltung", "Prices and unlocking"));
+    pricing.append(fields([
+      [t("Downloadpreis im deutschen App Store", "Download price in the German App Store"),
+        profile.downloadPrice === 0 ? t("Kostenlos", "Free") : currency.format(profile.downloadPrice)],
+      ...profile.offers.map(offer => [offer.name[language], currency.format(offer.eur)]),
+    ]));
+    if (!profile.offers.length) {
+      pricing.append(element("p", t("In-App-Käufe, Testdauer und Freischaltbedingungen sind hier noch nicht bestätigt.",
+        "In-app purchases, trial length and unlocking terms have not been verified here.")));
+    }
+
+    const advertising = section(t("Werbung", "Advertising"));
+    advertising.append(fields([
+      [t("Einbau und Platzierung", "Integration and placement"), profile.advertising.description[language] || unknown],
+      [t("Werbeanbieter", "Ad provider"), profile.advertising.provider[language] || unknown],
+      [t("Live-Auslieferung", "Live ad delivery"), profile.advertising.adFree
+        ? t("Entfällt laut Store-Angabe", "Not applicable according to the store")
+        : t("Auf einem Gerät noch nicht geprüft", "Not yet tested on a device")],
+    ]));
+
+    const history = section(t("App-Historie", "App history"));
+    const timeline = element("ul", "", "app-profile-history");
+    if (profile.latestUpdate !== profile.release) {
+      const change = profile.latestChanges[language];
+      timeline.append(item(profile.latestUpdate, t("Version ", "Version ") + profile.version + (change ? " · " + change : "")));
+    }
+    timeline.append(item(profile.release, t("Erstveröffentlichung im Apple App Store", "First release in the Apple App Store") +
+      (profile.latestUpdate === profile.release ? " · " + profile.version : "")));
+    history.append(timeline);
+    const historyLink = element("p");
+    historyLink.append(link(t("Alle MO-Apps-Updates im Newsfeed", "All MO Apps updates in the newsfeed"),
+      english ? "/newsfeed.en.html" : "/newsfeed.html"));
+    history.append(historyLink);
+
+    content.append(element("p", t("Store-Angaben geprüft am ", "Store details checked on ") + formatDate(data.verifiedOn) + "."));
+    status.textContent = "";
+  } catch (error) {
+    console.error(error);
+    status.textContent = t("Die App-Details konnten nicht geladen werden.", "The app profile could not be loaded.");
+  }
+})();
