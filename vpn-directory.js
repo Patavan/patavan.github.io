@@ -26,6 +26,9 @@ function filterPlans() {
     if (count && (query || cost)) country.open = true;
     total += count;
   }
+  const formatted = new Intl.NumberFormat(document.documentElement.lang).format(total);
+  document.querySelector(".vpn-results").textContent =
+    formatted + (document.documentElement.lang.startsWith("en") ? " plans" : " Tarife");
   empty.hidden = total !== 0;
 }
 
@@ -33,6 +36,7 @@ form.hidden = false;
 form.addEventListener("input", filterPlans);
 form.addEventListener("change", filterPlans);
 form.addEventListener("submit", (event) => event.preventDefault());
+filterPlans();
 
 const vpnParams = new URLSearchParams(location.search);
 const requestedCountry = countries.find(country => country.dataset.vpnCountry === vpnParams.get("land"));

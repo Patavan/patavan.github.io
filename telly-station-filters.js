@@ -65,6 +65,9 @@ function refresh() {
     if (filtering && countryMatches) country.open = true;
     matches += countryMatches;
   }
+  const formatted = new Intl.NumberFormat(document.documentElement.lang).format(matches);
+  document.querySelector(".station-results").textContent =
+    formatted + (document.documentElement.lang.startsWith("en") ? " results" : " Treffer");
   empty.hidden = matches !== 0;
 }
 
