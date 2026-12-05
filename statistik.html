@@ -17,9 +17,20 @@ h2 { margin-top: 1.65rem; }
 .stats-bars li div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem .75rem; }
 .stats-bars li span { margin-inline-start:auto; font-variant-numeric:tabular-nums; }
 .stats-totals .vpn-statistic-count { font-size: 1rem; }
+
+.stats-bar-track { margin-block-start:.25rem; block-size:.5rem; border-radius:1rem; background:light-dark(#edf0f5,#394354); overflow:hidden; }
+.stats-bar-fill { display:block; block-size:100%; border-radius:inherit; background:var(--bar-color); }
+[data-media-area="web"] { --bar-color:#31a99e; }
+[data-media-area="dab"] { --bar-color:#6988d8; }
+[data-media-area="library"] { --bar-color:#9370ce; }
+[data-media-area="tv"] { --bar-color:#8498eb; }
+[data-media-area="radio"] { --bar-color:#db6ba8; }
+[data-media-area="news"] { --bar-color:#70a92e; }
+[data-media-area="rss"] { --bar-color:#e49442; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
+<script src="/media-statistics.js?v=1" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -31,20 +42,21 @@ h2 { margin-top: 1.65rem; }
 <main>
 <h1>Statistik</h1>
 
+<section aria-labelledby="media-statistics" data-media-statistics>
 <h2 id="media-statistics">Medienverzeichnis</h2>
 <p>Datenstand 5. Dezember 2026.</p>
 <dl class="stats-totals">
-<div><dt>Aktueller Bestand</dt><dd>9.571</dd></div>
+<div><dt>Aktueller Bestand</dt><dd data-media-total>9.571</dd></div>
 </dl>
 <h3>Bestand je Bereich</h3>
 <ul class="stats-bars">
-<li><div><a href="/medienverzeichnis.html?bereich=web">Internetradio</a><span>7.041</span></div></li>
-<li><div><a href="/medienverzeichnis.html?bereich=dab">DAB+</a><span>632</span></div></li>
-<li><div><a href="/medienverzeichnis.html?bereich=library">Mediatheken</a><span>1.067</span></div></li>
-<li><div><a href="/medienverzeichnis.html?bereich=tv">TV-Programm</a><span>145</span></div></li>
-<li><div><a href="/medienverzeichnis.html?bereich=radio">Radioprogramm</a><span>184</span></div></li>
-<li><div><a href="/medienverzeichnis.html?bereich=news">Nachrichten</a><span>373</span></div></li>
-<li><div><a href="/medienverzeichnis.html?bereich=rss">RSS &amp; Feeds</a><span>129</span></div></li>
+<li data-media-area="web"><div><a href="/medienverzeichnis.html?bereich=web">Internetradio</a><span data-media-count>7.041</span></div><div class="stats-bar-track" aria-hidden="true"><i class="stats-bar-fill"></i></div></li>
+<li data-media-area="dab"><div><a href="/medienverzeichnis.html?bereich=dab">DAB+</a><span data-media-count>632</span></div><div class="stats-bar-track" aria-hidden="true"><i class="stats-bar-fill"></i></div></li>
+<li data-media-area="library"><div><a href="/medienverzeichnis.html?bereich=library">Mediatheken</a><span data-media-count>1.067</span></div><div class="stats-bar-track" aria-hidden="true"><i class="stats-bar-fill"></i></div></li>
+<li data-media-area="tv"><div><a href="/medienverzeichnis.html?bereich=tv">TV-Programm</a><span data-media-count>145</span></div><div class="stats-bar-track" aria-hidden="true"><i class="stats-bar-fill"></i></div></li>
+<li data-media-area="radio"><div><a href="/medienverzeichnis.html?bereich=radio">Radioprogramm</a><span data-media-count>184</span></div><div class="stats-bar-track" aria-hidden="true"><i class="stats-bar-fill"></i></div></li>
+<li data-media-area="news"><div><a href="/medienverzeichnis.html?bereich=news">Nachrichten</a><span data-media-count>373</span></div><div class="stats-bar-track" aria-hidden="true"><i class="stats-bar-fill"></i></div></li>
+<li data-media-area="rss"><div><a href="/medienverzeichnis.html?bereich=rss">RSS &amp; Feeds</a><span data-media-count>129</span></div><div class="stats-bar-track" aria-hidden="true"><i class="stats-bar-fill"></i></div></li>
 </ul>
 <p>Die Summe zählt Einträge je Bereich. Ein Angebot kann in mehreren Bereichen vorkommen.</p>
 </section>
