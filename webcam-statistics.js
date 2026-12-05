@@ -33,6 +33,9 @@ async function loadWebcamStatistics() {
     english ? "Share of webcam offers" : "Anteile der Webcam-Angebote");
   for (const country of countries) select.add(new Option(country.label, country.code));
 
+  const requestedCountry = new URLSearchParams(location.search).get("land");
+  if (grouped.has(requestedCountry)) select.value = requestedCountry;
+
   function render() {
     list.replaceChildren();
     const query = search.value.trim().toLocaleLowerCase(language);
@@ -69,7 +72,13 @@ async function loadWebcamStatistics() {
   }
 
   search.addEventListener("input", render);
-  select.addEventListener("change", render);
+  select.addEventListener("change", () => {
+    const url = new URL(location.href);
+    if (select.value) url.searchParams.set("land", select.value);
+    else url.searchParams.delete("land");
+    history.replaceState(history.state, "", url);
+    render();
+  });
   sort.addEventListener("change", render);
   render();
 }
