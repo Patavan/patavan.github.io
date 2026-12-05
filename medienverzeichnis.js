@@ -20,6 +20,7 @@ const fields = {
   access: t("Zugang", "Access"), format: "Format", account: t("Konto", "Account"),
   contents: t("Inhalte", "Content"), reception: t("Empfang und Multiplex", "Reception and multiplex"),
   type: t("Angebotsart", "Service type"), scope: t("Reichweite", "Coverage"),
+  subject: t("Thema", "Topic"),
   classification: t("Einordnung", "Classification"), topic: t("Rubriken", "Topics"),
 };
 const countries = {DE:t("Deutschland","Germany"), AT:t("Österreich","Austria"), CH:t("Schweiz","Switzerland"), DACH:t("DACH-Raum","DACH region"), EU:t("Europäische Union","European Union"), INT:t("International","International")};
@@ -67,6 +68,7 @@ function selectOptions(element, options) {
 }
 
 function values(entry, key) {
+  if (key === "subject") return (entry.topics || []).map(([de, en]) => t(de, en));
   if (key === "country") return entry.country ? [countries[entry.country] || entry.country] : [];
   return [...new Set(Object.values(entry.areas).flatMap(detail => detail.fields[key] || []))];
 }
@@ -144,6 +146,7 @@ function renderEntry(entry, title = entry.name) {
       : [t("Kein Prüfdatum dokumentiert", "No check date recorded")];
     showDetails(list, t("Letzte Prüfung", "Last check"), status);
     showDetails(list, t("Hochgeladen am", "Uploaded on"), [catalogueDate]);
+    showDetails(list, fields.subject, values(entry, "subject"));
     card.append(list);
     if (entry.rssSections) card.append(renderRssTopics(entry.rssSections));
     const destination = providerPages[entry.country + "|" + entry.name]?.[area];
@@ -232,20 +235,22 @@ async function start() {
     ...entry,
     areas: section ? { [section]: entry.areas[section] } : entry.areas,
   }));
+  for (const entry of entries) entry.topics = topicsFor(entry);
   function normalize(value) {
     return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replaceAll("ß", "ss");
   }
   const indexed = entries.map(entry => {
     const metadata = Object.values(entry.areas).flatMap(detail => Object.values(detail.fields).flat());
     const date = Object.values(entry.areas).map(detail => detail.checked || "").sort().at(-1);
-    const terms = normalize([entry.name, ...entry.aliases, ...values(entry, "country"), entry.publisher || "", ...metadata].join(" "));
+    const terms = normalize([entry.name, ...entry.aliases, ...values(entry, "country"), entry.publisher || "", ...entry.topics.flatMap(([de, en]) => [de, en]),
+      ...Object.values(entry.rssSections ?? {}).flat().map(topic => topic.name), ...metadata].join(" "));
     return {entry, date, terms};
   });
-  const availableFilters = section === "tv" ? ["type", ...filterKeys] : filterKeys;
+  const availableFilters = ["subject", ...(section === "tv" ? ["type"] : []), ...filterKeys];
   const facets = Object.fromEntries(availableFilters.map(key => [
     key, [...new Set(entries.flatMap(entry => values(entry, key)))].sort(collator.compare),
   ]));
-  const facetKeys = availableFilters.filter(key => facets[key].length > 1);
+  const facetKeys = availableFilters.filter(key => facets[key].length > (key === "subject" ? 0 : 1));
   const form = node("form", "", "md-controls md-search-controls");
   form.addEventListener("submit", event => event.preventDefault());
   const search = labeled(form, t("Suche", "Search"), node("input"));
