@@ -235,3 +235,73 @@
   font-size: .75rem;
   font-weight: 700;
 }
+
+.app-profile-platform-heading {
+  margin: .85rem 0 .45rem;
+  font-size: .9rem;
+  color: light-dark(#294665, #c0d7f0);
+}
+.app-profile-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 0 0 1.15rem;
+  padding: 0;
+  list-style: none;
+}
+.app-profile-platforms > li {
+  --device-color: light-dark(#234d8a, #c4deff);
+  --device-surface: light-dark(#e2edff, #2c4161);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .58rem;
+  min-block-size: 2.85rem;
+  padding: .45rem .95rem;
+  border: 1px solid color-mix(in srgb, var(--device-color) 45%, transparent);
+  border-radius: .65rem;
+  background: linear-gradient(140deg, var(--device-surface), light-dark(#fff, #202c41));
+  color: var(--device-color);
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+.app-profile-platforms > [data-platform="iPad"] {
+  --device-color: light-dark(#126461, #a5e5dc);
+  --device-surface: light-dark(#daf2ed, #244842);
+}
+.app-profile-platforms > [data-platform="Mac"] {
+  --device-color: light-dark(#603c8f, #dfc7fb);
+  --device-surface: light-dark(#eee3ff, #42345a);
+}
+.app-profile-platform-icon {
+  display: none;
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  border: .12rem solid currentColor;
+  border-radius: .2rem;
+}
+[data-platform="iPhone"] > .app-profile-platform-icon {
+  display: block;
+  inline-size: .77rem;
+  block-size: 1.2rem;
+}
+[data-platform="iPad"] > .app-profile-platform-icon {
+  display: block;
+  inline-size: 1.06rem;
+  block-size: 1.27rem;
+}
+[data-platform="Mac"] > .app-profile-platform-icon {
+  display: block;
+  inline-size: 1.28rem;
+  block-size: .86rem;
+  margin-block-end: .12rem;
+}
+[data-platform="Mac"] > .app-profile-platform-icon::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -.3rem;
+  inset-inline: -.2rem;
+  border-block-end: .12rem solid currentColor;
+  border-radius: .2rem;
+}

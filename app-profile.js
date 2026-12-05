@@ -101,11 +101,23 @@
     features.append(featureGrid);
 
     const details = section(t("Entwicklung und Veröffentlichung", "Development and release"), "release");
+    if (app.platforms.length) {
+      const platformHeading = element("h3", t("Verfügbar für", "Available for"), "app-profile-platform-heading");
+      const platforms = element("ul", "", "app-profile-platforms");
+      for (const platform of app.platforms) {
+        const badge = element("li");
+        const icon = element("span", "", "app-profile-platform-icon");
+        badge.dataset.platform = platform;
+        icon.setAttribute("aria-hidden", "true");
+        badge.append(icon, element("span", platform));
+        platforms.append(badge);
+      }
+      details.append(platformHeading, platforms);
+    }
     details.append(fields([
       [t("Entwickelt von", "Developed by"), profile.developer],
       [t("Projektseriennummer", "Project serial number"), profile.projectSerial || unknown,
         profile.projectSerial ? "confirmed" : "pending"],
-      [t("Plattformen im App-Katalog", "Platforms in the app catalog"), listFormat.format(app.platforms)],
       [t("iOS-Mindestversion laut Apple", "Minimum iOS version listed by Apple"), profile.minimumOS],
       [t("Erstveröffentlichung", "First release"), formatDate(profile.release)],
       [t("Aktuelle Store-Version", "Current store version"), profile.version],
