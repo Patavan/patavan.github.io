@@ -261,6 +261,11 @@ async function updateInventory() {
     card.querySelector("[data-vpn-plan-count]").textContent = number.format(plans.length);
     card.querySelector("[data-vpn-free]").textContent = number.format(free);
     card.querySelector("[data-vpn-paid]").textContent = number.format(plans.length - free);
+    const share = new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 1 });
+    const freeShare = card.querySelector("[data-vpn-free-share]");
+    const paidShare = card.querySelector("[data-vpn-paid-share]");
+    if (freeShare) freeShare.textContent = share.format(free / plans.length);
+    if (paidShare) paidShare.textContent = share.format((plans.length - free) / plans.length);
     card.querySelector(".vpn-country-split span").style.inlineSize = `${100 * free / plans.length}%`;
   }
   const total = countryRows.reduce((sum, row) => sum + row.count, 0);
