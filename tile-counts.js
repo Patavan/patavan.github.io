@@ -73,6 +73,12 @@ if (directoryBadges.size || statisticsBadges.size) {
 }
 
 if (statisticsBadges.size) {
+  const webcamPage = document.documentElement.lang.startsWith("en") ? "/webcams.en.html" : "/webcams.html";
+  fetch(webcamPage, { cache: "no-cache" }).then(async response => {
+    if (!response.ok) return;
+    const page = new DOMParser().parseFromString(await response.text(), "text/html");
+    setStatistic("/statistik-webcams", page.querySelectorAll("[data-webcam-country]").length);
+  }).catch(console.error);
   fetch("/app-katalog.json", { cache: "no-cache" }).then(r => r.json())
     .then(({ apps }) => setStatistic("/statistik-apps", apps.length)).catch(console.error);
   fetch("/vpn-server.html", { cache: "no-cache" }).then(r => r.text())

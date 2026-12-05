@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webcam statistics · MO Apps</title>
+<link rel="stylesheet" href="/site-header.css?v=desktop-footer-row-213efdb">
+
+<link rel="stylesheet" href="/information.css">
+<script src="/site-footer.js?v=language-text-review" defer></script>
+<link rel="stylesheet" href="/statistics-charts.css?v=percent-2">
+<script src="/statistics-charts.js?v=matching-colors" defer></script>
+<style>body { font: 1rem/1.6 system-ui, -apple-system, sans-serif; }</style>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const language = document.documentElement.lang;
+  const source = language.startsWith("en") ? "/webcams.en.html" : "/webcams.html";
+  const response = await fetch(source, { cache: "no-cache" });
+  if (!response.ok) return;
+  const page = new DOMParser().parseFromString(await response.text(), "text/html");
+  const names = new Intl.DisplayNames(language, { type: "region" });
+  const grouped = new Map();
+  for (const offer of page.querySelectorAll("[data-webcam-country]")) {
+    const country = offer.dataset.webcamCountry;
+    const row = grouped.get(country) ?? { label: names.of(country), href: source + "#" + offer.id, count: 0 };
+    row.count++;
+    grouped.set(country, row);
+  }
+  const rows = [...grouped.values()];
+  document.querySelector("#webcam-total").textContent = new Intl.NumberFormat(language).format(rows.reduce((sum, row) => sum + row.count, 0));
+  renderStatisticsCharts(document.querySelector("#webcam-statistics"), rows,
+    language.startsWith("en") ? "Share of webcam offers" : "Anteile der Webcam-Angebote");
+});
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a href="/index.en.html" aria-label="MO Apps home"><img src="/template-logo.png" alt="Template" width="72" height="72"></a>
+  <a class="partner-logo" href="/aufsmaulwurf.en.html"><img src="/aufsmaulwurf-logo.png" alt="AufsMaulWurf – Sound and beats" width="50" height="72"></a>
+  <a href="/index.en.html" aria-label="MO Apps home"><img src="/mo-apps-logo.png" alt="MO Apps" width="72" height="72"></a>
+</header>
+<nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html">← Back to home</a></nav>
+<main>
+<h1>Webcam statistics</h1>
+<section id="webcam-statistics">
+<h2>Offers by country</h2>
+<p><strong id="webcam-total">3</strong> Listed webcam offers</p>
+<p>An offer may include several cameras.</p>
+<p><a href="/webcams.en.html">Webcams</a></p>
+</section>
+</main>
+<nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>
+<footer class="site-footer">
+  <span>© 2025–<span data-copyright-year>2026</span> MO Apps · Designed and Developed by Michael Orend · Version 1.2.10 · Build 141</span>
+  <div class="site-footer-actions">
+    <a class="site-ideas" href="mailto:moapps-support@proton.me?subject=App%20idea"><strong>Submit an idea</strong></a>
+  <details class="site-language"><summary><span aria-hidden="true">🇬🇧</span> English</summary><div class="language-options"><div class="language-group"><p>Europe</p><a href="/statistik-webcams.html" lang="de"><span class="flag flag-de" aria-hidden="true"></span> Deutsch</a><a href="/statistik-webcams.en.html" lang="en"><span aria-hidden="true">🇬🇧</span> English</a><a href="/statistik-webcams.html?lang=de-BE" lang="de-BE">🇧🇪 Deutsch (Belgien)</a><a href="/statistik-webcams.en.html?lang=it" lang="it">🇮🇹 Italiano</a><a href="/statistik-webcams.en.html?lang=es" lang="es">🇪🇸 Español</a><a href="/statistik-webcams.en.html?lang=pt" lang="pt">🇵🇹 Português</a><a href="/statistik-webcams.en.html?lang=fr" lang="fr">🇫🇷 Français</a><a href="/statistik-webcams.en.html?lang=fr-BE" lang="fr-BE">🇧🇪 Français (Belgique)</a><a href="/statistik-webcams.en.html?lang=el" lang="el">🇬🇷 Ελληνικά</a><a href="/statistik-webcams.en.html?lang=nl" lang="nl">🇳🇱 Nederlands</a><a href="/statistik-webcams.en.html?lang=nl-BE" lang="nl-BE">🇧🇪 Nederlands (België)</a><a href="/statistik-webcams.en.html?lang=no" lang="no">🇳🇴 Norsk</a><a href="/statistik-webcams.en.html?lang=ru" lang="ru">🇷🇺 Русский</a></div><div class="language-group"><p>Asia</p><a href="/statistik-webcams.en.html?lang=zh-CN" lang="zh-CN">🇨🇳 简体中文</a><a href="/statistik-webcams.en.html?lang=ja" lang="ja">🇯🇵 日本語</a><a href="/statistik-webcams.en.html?lang=he" lang="he" dir="rtl">🇮🇱 עברית</a></div><div class="language-group"><p>Africa</p><a href="/statistik-webcams.en.html?lang=ar" lang="ar">العربية</a></div><div class="language-group"><p>North America</p><a href="/statistik-webcams.en.html?lang=en-US" lang="en-US">🇺🇸 English (US)</a></div></div></details>
+  <a class="site-feedback" aria-label="Feedback by email" href="mailto:moapps-support@proton.me?subject=Website%20feedback">Feedback</a>
+  </div>
+</footer>
+</body>
+</html>
