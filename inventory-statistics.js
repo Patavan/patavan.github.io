@@ -53,7 +53,7 @@ function renderWeatherStationList(stations, browser) {
   const list = browser.querySelector("ul");
   const normalize = value => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
   const indexed = [...stations].sort((a, b) => a.name.localeCompare(b.name, language))
-    .map(station => ({ ...station, search: normalize(`${station.name} ${station.region} ${station.id}`) }));
+    .map(station => ({ ...station, search: normalize(`${station.name} ${station.region} ${station.id ?? ""} ${station.postcode ?? ""}`) }));
 
   function showStations() {
     const query = normalize(search.value.trim());
@@ -63,11 +63,16 @@ function renderWeatherStationList(stations, browser) {
       : `${number.format(matches.length)} von ${number.format(stations.length)} Stationen`;
     list.replaceChildren(...matches.map(station => {
       const row = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = station.url || `https://www.openstreetmap.org/?mlat=${station.latitude}&mlon=${station.longitude}#map=12/${station.latitude}/${station.longitude}`;
+      const coordinates = Number.isFinite(station.latitude) && Number.isFinite(station.longitude);
+      const href = station.url || (coordinates
+        ? `https://www.openstreetmap.org/?mlat=${station.latitude}&mlon=${station.longitude}#map=12/${station.latitude}/${station.longitude}`
+        : "");
+      const link = document.createElement(href ? "a" : "strong");
+      if (href) link.href = href;
       link.textContent = station.name;
       const location = document.createElement("span");
-      location.textContent = `${station.region} · ${station.id}`;
+      const archived = station.archived ? (statsEnglish ? "Archived" : "Archivstand") : null;
+      location.textContent = [station.region, station.id, archived].filter(Boolean).join(" · ");
       row.append(link, location);
       return row;
     }));
@@ -159,8 +164,8 @@ async function updateInventory() {
           description.after(dataLink);
         } else {
           description.textContent = statsEnglish
-            ? `${stationCount} individually verified locations in this directory. The network total is unconfirmed.`
-            : `${stationCount} einzeln bestätigte Standorte in diesem Verzeichnis. Die Gesamtzahl des Netzes ist offen.`;
+            ? `${stationCount} locations in this directory, primarily from the German archive dated 28 August 2026. Archived locations and current availability may differ.`
+            : `${stationCount} Standorte im Verzeichnis, überwiegend aus der Deutschland-Liste vom 28. August 2026. Archivangaben können vom heutigen Stationsstand abweichen.`;
         }
         renderWeatherStationList(stationData.stations, inventory.querySelector("[data-station-browser]"));
       }
@@ -181,7 +186,7 @@ async function updateInventory() {
       if (row.slug === "dwd" && recorded) {
         note.textContent = statsEnglish ? `${number.format(recorded)} stations in the DWD dataset` : `${number.format(recorded)} Stationen im DWD-Datensatz`;
       } else if (recorded) {
-        note.textContent = statsEnglish ? `${number.format(recorded)} verified locations (partial list)` : `${number.format(recorded)} belegte Standorte (Teilliste)`;
+        note.textContent = statsEnglish ? `${number.format(recorded)} listed locations (including archive)` : `${number.format(recorded)} gelistete Standorte (inkl. Archiv)`;
       } else if (stationSource?.count) {
         note.textContent = statsEnglish ? `About ${number.format(stationSource.count)} stations, according to the provider` : `Rund ${number.format(stationSource.count)} Stationen laut Anbieter`;
       } else {
@@ -194,7 +199,7 @@ async function updateInventory() {
     const stationRows = rows.flatMap(row => {
       const count = stationInventory[row.slug]?.stations.length;
       if (!count) return [];
-      const qualifier = row.slug === "holfuy" ? (statsEnglish ? " (partial list)" : " (Teilliste)") : "";
+      const qualifier = row.slug === "holfuy" ? (statsEnglish ? " (including archive)" : " (inkl. Archiv)") : "";
       return [{ ...row, label: row.label + qualifier, count }];
     });
     renderStatisticsCharts(inventory, stationRows, statsEnglish
