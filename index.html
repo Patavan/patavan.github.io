@@ -339,6 +339,11 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .featured-directories { display:flex; flex-wrap:wrap; gap:.65rem; margin-block:1rem; }
 .featured-directories a { padding:.5rem .85rem; border:1px solid light-dark(#859ccc,#748abb); border-radius:.6rem; background:light-dark(#e0ebff,#2b4068); color:inherit; font-weight:650; }
 .featured-directories a + a { background:light-dark(#fff0d9,#493822); border-color:light-dark(#c99c62,#b99770); }
+ .link-group {
+  background: linear-gradient(120deg,
+    color-mix(in srgb, var(--tint) 78%, var(--accent) 22%),
+    color-mix(in srgb, var(--tint) 82%, light-dark(white, #181c29)));
+}
 </style>
 <script src="/site-footer.js?v=language-text-review" defer></script>
 <script src="/tile-counts.js?v=webcam-totals" defer></script>
