@@ -197,11 +197,11 @@ function renderEntry(entry, title = entry.name) {
 }
 
 async function start() {
-  const response = await fetch("/medien-katalog.json?v=20261204-3");
+  const response = await fetch("/medien-katalog.json?v=tv-dach-2");
   if (!response.ok) throw new Error("Catalogue unavailable");
   const [catalogue, destinations, rssEntries] = await Promise.all([
     response.json(),
-    fetch("/medien-anbieterziele.json?v=3")
+    fetch("/medien-anbieterziele.json?v=tv-dach-2")
       .then(result => result.ok ? result.json() : {})
       .catch(() => ({})),
     section === "rss" ? fetch("/rss-verzeichnis.json?v=2").then(result => {
@@ -241,10 +241,11 @@ async function start() {
     const terms = normalize([entry.name, ...entry.aliases, ...values(entry, "country"), entry.publisher || "", ...metadata].join(" "));
     return {entry, date, terms};
   });
-  const facets = Object.fromEntries(filterKeys.map(key => [
+  const availableFilters = section === "tv" ? ["type", ...filterKeys] : filterKeys;
+  const facets = Object.fromEntries(availableFilters.map(key => [
     key, [...new Set(entries.flatMap(entry => values(entry, key)))].sort(collator.compare),
   ]));
-  const facetKeys = filterKeys.filter(key => facets[key].length > 1);
+  const facetKeys = availableFilters.filter(key => facets[key].length > 1);
   const form = node("form", "", "md-controls md-search-controls");
   form.addEventListener("submit", event => event.preventDefault());
   const search = labeled(form, t("Suche", "Search"), node("input"));
@@ -255,7 +256,7 @@ async function start() {
   const sort = labeled(form, t("Sortieren", "Sort"), selectOptions(node("select"), [
     ["az","A–Z"], ["za","Z–A"], ...(indexed.some(item => item.date) ? [["checked",t("Letzte Prüfung","Last check")]] : []),
   ]));
-  const groupKeys = rssEntries ? [] : ["country","region","genre","provider"].filter(key => facetKeys.includes(key));
+  const groupKeys = rssEntries ? [] : ["country","region","genre","provider","type"].filter(key => facetKeys.includes(key));
   const grouping = labeled(form, t("Gruppieren", "Group by"), selectOptions(node("select"), [
     ["",t("Keine Gruppierung","No grouping")], ["initial",t("Anfangsbuchstabe","First letter")],
     ...groupKeys.map(key => [key, fields[key]]),
