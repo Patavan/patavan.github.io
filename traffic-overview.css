@@ -98,8 +98,28 @@
   gap:.6rem 1rem;
   margin-block-end:.65rem;
 }
-.traffic-map-controls label { display:grid; gap:.2rem; }
-.traffic-map-controls select { max-inline-size:100%; font:inherit; }
+.traffic-map-controls label {
+  display: grid;
+  flex: 0 1 19rem;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  gap: .25rem;
+}
+.traffic-map-controls select {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  font: inherit;
+}
+.traffic-map-controls > * {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 34rem) {
+  .traffic-map-controls { display: grid; grid-template-columns: minmax(0, 1fr); }
+}
 .traffic-map-controls [data-world-map-value] { margin:0; font-weight:650; }
 .traffic-map-canvas {
   overflow:hidden;
@@ -176,7 +196,7 @@
   .traffic-hour-columns[data-all-hours] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
-.traffic-map-controls [data-world-map-detail] { display: inline-flex; align-items: center; min-block-size: 2rem; }
+.traffic-map-controls [data-world-map-detail] { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
 .traffic-map-controls [data-world-map-detail][hidden] { display: none; }
 .traffic-country-kpis {
   display: grid;
