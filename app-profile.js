@@ -65,17 +65,26 @@
 
   function fields(entries) {
     const list = element("dl", "", "app-profile-grid");
-    for (const [label, value, state, layout] of entries) {
+    for (const [label, value, state, layout, showStatusChip = true] of entries) {
       const field = element("div", "", layout === "metric" ? "app-profile-metric" : "");
       const term = element("dt", label);
       field.append(term, element("dd", value));
       if (state) {
         field.dataset.state = state;
-        field.append(element("dd", stateLabels[state], "app-profile-status-chip"));
+        if (showStatusChip) field.append(element("dd", stateLabels[state], "app-profile-status-chip"));
       }
       list.append(field);
     }
     return list;
+  }
+
+  function autoUpdateField(value) {
+    const [label, state] = value === true
+      ? [t("Eingeschaltet", "Enabled"), "confirmed"]
+      : value === false
+        ? [t("Ausgeschaltet", "Disabled"), "excluded"]
+        : [t("Unbekannt", "Unknown"), "pending"];
+    return [t("Auto-Update", "Auto-update"), label, state, null, false];
   }
 
   function link(label, url, className) {
@@ -159,7 +168,10 @@
       title.textContent = entry.name;
       document.title = entry.name + " · MO Apps";
       const details = section(t("Plattformen", "Platforms"), "release");
-      details.append(fields([[t("Verfügbar für", "Available for"), listFormat.format(entry.platforms) || unknown]]));
+      details.append(fields([
+        [t("Verfügbar für", "Available for"), listFormat.format(entry.platforms) || unknown],
+        autoUpdateField(profile?.autoUpdate),
+      ]));
       const store = element("div", "", "app-profile-store-links");
       const storeLabel = entry.url.hostname === "play.google.com"
         ? t("In Google Play öffnen", "Open in Google Play")
@@ -204,6 +216,7 @@
         profile.projectSerial ? "confirmed" : "pending"],
       [t("iOS-Mindestversion laut Apple", "Minimum iOS version listed by Apple"), profile.minimumOS, null, "metric"],
       [t("Aktuelle Store-Version", "Current store version"), profile.version, null, "metric"],
+      autoUpdateField(profile.autoUpdate),
       ...(profile.projectBuild?.version === profile.version ? [[
         t("AppForge-Build für iPhone und iPad", "AppForge build for iPhone and iPad"),
         profile.projectBuild.number, null, "metric",
