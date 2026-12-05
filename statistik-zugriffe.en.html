@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="/site-header.css?v=desktop-footer-row-213efdb">
 
 <link rel="stylesheet" href="/information.css">
+<link rel="stylesheet" href="/statistics-charts.css">
+<script src="/statistics-charts.js?v=traffic-pie" defer></script>
 <script src="/site-footer.js?v=traffic-statistics" defer></script>
 
 
@@ -20,6 +22,14 @@ body { font:1rem/1.6 system-ui,sans-serif; }
 .traffic-table table { width:100%; border-collapse:collapse; }
 .traffic-table th, .traffic-table td { padding:.45rem; border-bottom:1px solid light-dark(#cbd4e4,#414b65); text-align:start; }
 .traffic-table td:last-child, .traffic-table th:last-child { text-align:end; font-variant-numeric:tabular-nums; }
+.traffic-charts .stats-visuals {
+  grid-template-columns: minmax(0, 1fr);
+  background: light-dark(#eef4fa, #263a54);
+}
+.traffic-charts .stats-pie { inline-size: min(100%, 16rem); }
+@media (min-width: 700px) {
+  .traffic-charts .stats-visuals { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -38,6 +48,7 @@ body { font:1rem/1.6 system-ui,sans-serif; }
   <label>To <input id="traffic-to" type="date"></label>
   <label>Country <select id="traffic-country"><option value="">All countries</option></select></label>
 </div>
+<section class="traffic-charts" data-comparison-title="Views and share by page" hidden><h2>Page views at a glance</h2></section>
 <div class="traffic-table"><table><thead><tr><th scope="col">Page</th><th scope="col">Views</th></tr></thead><tbody id="traffic-pages"></tbody></table></div>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>

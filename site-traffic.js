@@ -37,6 +37,7 @@
   const from = document.querySelector("#traffic-from");
   const to = document.querySelector("#traffic-to");
   const country = document.querySelector("#traffic-country");
+  const charts = report.querySelector(".traffic-charts");
   const tbody = document.querySelector("#traffic-pages");
   const views = service ? await fetch(new URL("summary", service), {cache: "no-cache"})
     .then(result => result.ok ? result.json() : null).catch(() => null) : null;
@@ -66,6 +67,19 @@
         const rows = filtered.get(page.path) ?? [];
         return {page, rows, count: rows.reduce((sum, row) => sum + row.count, 0)};
       }).sort((a, b) => b.count - a.count || titleSort.compare(a.page.title, b.page.title));
+    const visited = matches.filter(row => row.count > 0);
+    const total = visited.reduce((sum, row) => sum + row.count, 0);
+    if (charts && typeof renderStatisticsCharts === "function") {
+      const leadingPages = visited.slice(0, 8).map(({page, count}) => ({
+        label: page.title, count, href: page.path,
+      }));
+      const remainder = total - leadingPages.reduce((sum, row) => sum + row.count, 0);
+      if (remainder) {
+        leadingPages.push({label: english ? "Other pages" : "Weitere Seiten", count: remainder});
+      }
+      charts.hidden = !total;
+      renderStatisticsCharts(charts, leadingPages, english ? "Share of page views" : "Anteil an den Seitenaufrufen");
+    }
     tbody.replaceChildren();
     for (const {page, rows, count} of matches) {
       const tr = document.createElement("tr");
@@ -85,8 +99,8 @@
     }
     const pageCount = number.format(matches.length);
     if (views) {
-      const total = number.format(matches.reduce((sum, row) => sum + row.count, 0));
-      status.textContent = english ? `${pageCount} pages · ${total} views` : `${pageCount} Seiten · ${total} Aufrufe`;
+      const formattedTotal = number.format(total);
+      status.textContent = english ? `${pageCount} pages · ${formattedTotal} views` : `${pageCount} Seiten · ${formattedTotal} Aufrufe`;
     } else {
       status.textContent = english ? `${pageCount} pages · Counter not connected` : `${pageCount} Seiten · Zähler noch nicht verbunden`;
     }

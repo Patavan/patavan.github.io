@@ -46,7 +46,8 @@ function renderStatisticsCharts(section, rows, caption, hasBars = false) {
   const comparison = document.createElement("div");
   comparison.className = "stats-comparison";
   const heading = document.createElement("h3");
-  heading.textContent = statsEnglish ? "Count and share by group" : "Bestand und Anteil je Gruppe";
+  heading.textContent = section.dataset.comparisonTitle ||
+    (statsEnglish ? "Count and share by group" : "Bestand und Anteil je Gruppe");
   const bars = document.createElement("ul");
   bars.className = "stats-chart-legend stats-comparison-bars";
   comparison.append(heading, bars);
@@ -78,7 +79,8 @@ function renderStatisticsCharts(section, rows, caption, hasBars = false) {
     }
   });
 
-  pie.style.backgroundImage = `conic-gradient(${stops.join(", ")})`;
+  if (stops.length === 1) pie.style.backgroundColor = stops[0].split(" ")[0];
+  else pie.style.backgroundImage = `conic-gradient(${stops.join(", ")})`;
   panel.append(title, pie, legend);
   section.querySelector("h2").after(panel);
   if (!hasBars) {
