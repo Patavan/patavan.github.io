@@ -1,3 +1,16 @@
+:root {
+  --site-font: Calibri, Carlito, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* Keep the same typeface on pages with older local body font declarations. */
+body {
+  font-family: var(--site-font) !important;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
 .site-header {
   display: flex;
   align-items: center;

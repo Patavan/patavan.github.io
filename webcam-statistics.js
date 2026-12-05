@@ -22,7 +22,8 @@ async function loadWebcamStatistics() {
     const link = offer.querySelector("a[href][data-location]");
     if (!link) continue;
     const country = grouped.get(code) ?? { label: names.of(code), code, count: 0, href: "#webcam-" + code, offers: [] };
-    country.offers.push({ name: link.textContent.trim(), location: link.dataset.location, url: link.getAttribute("href") });
+    const name = link.firstChild.textContent.trim();
+    country.offers.push({ name, location: link.dataset.location, url: link.getAttribute("href") });
     country.count++;
     grouped.set(code, country);
   }
