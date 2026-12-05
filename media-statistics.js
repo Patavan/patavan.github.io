@@ -6,16 +6,17 @@ const mediaNumber = new Intl.NumberFormat(document.documentElement.lang);
 
 function renderMediaStatistics(counts) {
   const values = mediaRows.map(row => counts.get(row.dataset.mediaArea) ?? 0);
-  const max = Math.max(1, ...values);
+  const total = values.reduce((sum, value) => sum + value, 0);
 
   mediaRows.forEach((row, index) => {
     const value = values[index];
-    row.querySelector("[data-media-count]").textContent = mediaNumber.format(value);
-    row.querySelector(".stats-bar-fill").style.inlineSize = `${100 * value / max}%`;
+    const countCell = row.querySelector("[data-media-count]");
+    countCell.replaceChildren(total ? statisticValue(value, total, row.querySelector("a").href) : mediaNumber.format(value));
+    row.querySelector(".stats-bar-fill").style.inlineSize = `${total ? 100 * value / total : 0}%`;
   });
 
   mediaStatistics.querySelector("[data-media-total]").textContent =
-    mediaNumber.format(values.reduce((sum, value) => sum + value, 0));
+    mediaNumber.format(total);
   renderStatisticsCharts(mediaStatistics, mediaRows.map((row, index) => ({
     label: row.querySelector("a").textContent,
     href: row.querySelector("a").href,

@@ -4,8 +4,26 @@ const statsEnglish = document.documentElement.lang.startsWith("en");
 const statsFormat = new Intl.NumberFormat(document.documentElement.lang);
 const statsColors = ["#237a70", "#375eb2", "#8649a1", "#b25217", "#b33469", "#557520", "#8c5a14", "#276d94", "#6750a4"];
 
+const statsPercentFormat = new Intl.NumberFormat(document.documentElement.lang, {
+  style: "percent", maximumFractionDigits: 2,
+});
+
+function statisticValue(count, total, href) {
+  const ratio = count / total;
+  const percentage = statsPercentFormat.format(ratio);
+  const value = document.createElement(href ? "a" : "span");
+  if (href) value.href = href;
+  value.className = "stats-value";
+  value.textContent = `${statsFormat.format(count)} · ${percentage}`;
+  value.setAttribute("aria-label", statsEnglish
+    ? `${statsFormat.format(count)} of ${statsFormat.format(total)}, ${percentage}`
+    : `${statsFormat.format(count)} von ${statsFormat.format(total)}, ${percentage}`);
+  return value;
+}
+
 function renderStatisticsCharts(section, rows, caption, hasBars = false) {
   section.querySelector(".stats-visuals")?.remove();
+  section.querySelector(".stats-comparison")?.remove();
   rows = rows.filter(row => Number.isFinite(row.count) && row.count >= 0);
   const sum = rows.reduce((total, row) => total + row.count, 0);
   if (!sum) return;
@@ -13,13 +31,19 @@ function renderStatisticsCharts(section, rows, caption, hasBars = false) {
   const panel = document.createElement("figure");
   panel.className = "stats-visuals";
   const title = document.createElement("figcaption");
-  title.textContent = caption;
+  title.textContent = `${caption} · ${statsFormat.format(sum)} = 100 %`;
   const pie = document.createElement("div");
   pie.className = "stats-pie";
   pie.setAttribute("aria-hidden", "true");
   const legend = document.createElement("ul");
   legend.className = "stats-chart-legend";
-  const max = Math.max(...rows.map(row => row.count));
+  const comparison = document.createElement("div");
+  comparison.className = "stats-comparison";
+  const heading = document.createElement("h3");
+  heading.textContent = statsEnglish ? "Count and share by group" : "Bestand und Anteil je Gruppe";
+  const bars = document.createElement("ul");
+  bars.className = "stats-chart-legend stats-comparison-bars";
+  comparison.append(heading, bars);
   let start = 0;
   const stops = [];
 
@@ -34,22 +58,30 @@ function renderStatisticsCharts(section, rows, caption, hasBars = false) {
     const name = document.createElement(href ? "a" : "span");
     if (href) name.href = href;
     name.textContent = label;
-    const value = document.createElement("strong");
-    value.textContent = statsFormat.format(count);
-    item.append(name, value);
+    item.append(name, statisticValue(count, sum, href));
+    legend.append(item);
+
     if (!hasBars) {
+      const row = item.cloneNode(true);
       const meter = document.createElement("span");
       meter.className = "stats-chart-track";
       meter.setAttribute("aria-hidden", "true");
-      meter.style.setProperty("--chart-width", `${100 * count / max}%`);
-      item.append(meter);
+      meter.style.setProperty("--chart-width", `${100 * count / sum}%`);
+      row.append(meter);
+      bars.append(row);
     }
-    legend.append(item);
   });
 
   pie.style.backgroundImage = `conic-gradient(${stops.join(", ")})`;
   panel.append(title, pie, legend);
-  section.querySelector(".stats-totals, .vpn-statistics-grid, h2").after(panel);
+  section.querySelector("h2").after(panel);
+  if (!hasBars) {
+    const details = section.querySelector("[data-inventory-details], [data-weather-list]");
+    const headingBeforeDetails = details?.previousElementSibling;
+    if (headingBeforeDetails?.matches("h3")) headingBeforeDetails.before(comparison);
+    else if (details) details.before(comparison);
+    else section.append(comparison);
+  }
 }
 
 for (const back of document.querySelectorAll("[data-stats-back]")) {

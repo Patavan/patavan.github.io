@@ -59,7 +59,7 @@ async function updateInventory() {
       details.append(group);
       return { label: platform, count: available.length, href: `#${group.id}` };
     });
-    renderStatisticsCharts(inventory, rows, statsEnglish ? "Platform listings" : "Verfügbarkeiten je Plattform");
+    renderStatisticsCharts(inventory, rows, statsEnglish ? "Share of platform listings (apps can count more than once)" : "Anteile an Plattform-Zuordnungen (Apps können mehrfach zählen)");
     return;
   }
 
@@ -174,8 +174,8 @@ async function updateInventory() {
   inventory.querySelector("[data-vpn-total]").textContent = number.format(total);
   inventory.querySelector("[data-vpn-providers]").textContent = number.format(uniqueProviders.size);
   renderStatisticsCharts(inventory, countryRows, statsEnglish
-    ? `Plans across all countries · ${number.format(total)}`
-    : `Tarife über alle Länder · ${number.format(total)}`);
+    ? "Share of country plan listings"
+    : "Anteile an den Tarif-Einträgen aller Länder");
 }
 
 function openInventorySection() {
