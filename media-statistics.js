@@ -16,6 +16,12 @@ function renderMediaStatistics(counts) {
 
   mediaStatistics.querySelector("[data-media-total]").textContent =
     mediaNumber.format(values.reduce((sum, value) => sum + value, 0));
+  renderStatisticsCharts(mediaStatistics, mediaRows.map((row, index) => ({
+    label: row.querySelector("a").textContent,
+    href: row.querySelector("a").href,
+    count: values[index],
+  })), statsEnglish ? "Share of all media entries" : "Anteile am Medienbestand", true);
+
 }
 
 async function loadMediaStatistics() {
