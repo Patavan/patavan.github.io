@@ -173,8 +173,7 @@
         }
         list.append(row);
       }
-      const statisticsURL = new URL(english ? "/statistik-apps.en.html" : "/statistik-apps.html", location.origin);
-      statisticsURL.hash = "app-veroeffentlichungen";
+      const statisticsURL = new URL(english ? "/statistik-veroeffentlichungen.en.html" : "/statistik-veroeffentlichungen.html", location.origin);
       if (locale) statisticsURL.searchParams.set("lang", locale);
       const overview = element("p");
       overview.append(link(t("Statistik der App-Veröffentlichungen", "App showcase publication statistics"), statisticsURL));
