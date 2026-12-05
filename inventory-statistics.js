@@ -135,7 +135,15 @@ async function updateInventory() {
     const sources = [...directory.querySelectorAll("[data-weather-sources] > li > a")];
     if (!sources.length) return;
     const list = inventory.querySelector("[data-weather-list]");
-    const stationInventory = await fetchInventory("/wetter-stationen.json", "json").catch(() => ({}));
+    const [stationInventory, refreshedDwd] = await Promise.all([
+      fetchInventory("/wetter-stationen.json", "json").catch(() => ({})),
+      fetch("https://raw.githubusercontent.com/Patavan/patavan.github.io/weather-stations/dwd-stationen.json", {
+        signal: AbortSignal.timeout(3500),
+      }).then(response => response.ok ? response.json() : null).catch(() => null),
+    ]);
+    if (refreshedDwd?.stations?.length && refreshedDwd.date >= (stationInventory.dwd?.date || "")) {
+      stationInventory.dwd = refreshedDwd;
+    }
     const detailRoute = statsEnglish ? "/wetterquelle.en.html" : "/wetterquelle.html";
     const rows = sources.map(source => {
       const label = source.textContent.trim();
