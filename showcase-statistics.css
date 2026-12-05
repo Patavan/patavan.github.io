@@ -11,6 +11,8 @@
   --published-tint: light-dark(#e2f4eb, #264138);
   --pending: light-dark(#5c3b85, #e1ccff);
   --pending-tint: light-dark(#eee5fa, #403255);
+  --accepted: light-dark(#69470c, #ffe2a5);
+  --accepted-tint: light-dark(#fff0cc, #483b20);
 }
 
 .showcase-statistics .stats-totals {
@@ -27,9 +29,13 @@
   color: var(--published);
   background: linear-gradient(125deg, var(--published-tint), var(--paper));
 }
-.showcase-statistics .stats-totals > div + div {
+.showcase-statistics .stats-totals > div:has([data-showcase-submitted]) {
   color: var(--pending);
   background: linear-gradient(125deg, var(--pending-tint), var(--paper));
+}
+.showcase-statistics .stats-totals > div:has([data-showcase-accepted]) {
+  color: var(--accepted);
+  background: linear-gradient(125deg, var(--accepted-tint), var(--paper));
 }
 .showcase-statistics .stats-totals dt { font-weight: 650; }
 .showcase-statistics .stats-totals dd {
@@ -71,7 +77,8 @@
   color: var(--published);
   background: var(--published-tint);
 }
-.showcase-stat-number[data-kind="pending"] { color: var(--pending); background: var(--pending-tint); }
+.showcase-stat-number[data-kind="submitted"] { color: var(--pending); background: var(--pending-tint); }
+.showcase-stat-number[data-kind="accepted"] { color: var(--accepted); background: var(--accepted-tint); }
 .showcase-stat-number[data-empty] { color: inherit; background: transparent; font-weight: 500; }
 
 .showcase-website-toggle {
@@ -110,12 +117,12 @@
   font-weight: 650;
   background: light-dark(#deebfc,#283d5f);
 }
-.showcase-app-status[data-state="accepted"] { background: light-dark(#fff0cc,#483b20); }
+.showcase-app-status[data-state="accepted"] { color: var(--accepted); background: var(--accepted-tint); }
 .showcase-app-status[data-state="published"] { color: var(--published); background: var(--published-tint); }
 .showcase-app-status[data-state="declined"] { background: light-dark(#fae7ee,#552e43); }
 
 @media (max-width: 34rem) {
-  .showcase-ranking > table > thead { font-size: .8rem; }
+  .showcase-ranking > table > thead { font-size: .8rem; overflow-wrap: anywhere; }
   .showcase-website-toggle { gap: .28rem; }
   .showcase-website-toggle img { inline-size: 1rem; block-size: 1rem; }
   .showcase-apps-table { font-size: .78rem; }

@@ -42,7 +42,7 @@
       load("/publikationskanaele.json"),
       load("/app-profile-data.json"),
     ]);
-    const results = new Map(channels.map(channel => [channel.id, {...channel, published: 0, pending: 0, apps: []}]));
+    const results = new Map(channels.map(channel => [channel.id, {...channel, published: 0, submitted: 0, accepted: 0, apps: []}]));
     for (const [id, app] of Object.entries(profileData.showcases ?? {})) {
       for (const [channel, events] of Object.entries(app)) {
         const result = results.get(channel);
@@ -55,19 +55,20 @@
         const submission = history.findLast(event => event.status === "submitted");
         result.apps.push({id, latest, submission, publication});
         if (publication) result.published++;
-        else if (latest.status === "submitted" || latest.status === "accepted") result.pending++;
+        else if (latest.status === "submitted" || latest.status === "accepted") result[latest.status]++;
       }
     }
 
     const rows = [...results.values()].sort((a, b) =>
-      b.published - a.published || b.pending - a.pending || alphabet.compare(a.name, b.name));
+      b.published - a.published || b.accepted - a.accepted || b.submitted - a.submitted || alphabet.compare(a.name, b.name));
     const total = field => rows.reduce((sum, row) => sum + row[field], 0);
     const published = total("published");
     if (badge) badge.textContent = format.format(published);
     if (!panel) return;
 
     panel.querySelector("[data-showcase-published]").textContent = format.format(published);
-    panel.querySelector("[data-showcase-pending]").textContent = format.format(total("pending"));
+    panel.querySelector("[data-showcase-submitted]").textContent = format.format(total("submitted"));
+    panel.querySelector("[data-showcase-accepted]").textContent = format.format(total("accepted"));
     message.hidden = published > 0;
     message.textContent = english ? "No publications have been confirmed yet." : "Bisher ist keine Veröffentlichung bestätigt.";
     const catalog = await load("/app-katalog.json").catch(() => ({apps: []}));
@@ -98,7 +99,7 @@
       toggle.setAttribute("aria-controls", "showcase-details-" + row.id);
       heading.append(toggle);
       item.append(heading);
-      for (const kind of ["published", "pending"]) {
+      for (const kind of ["published", "submitted", "accepted"]) {
         const count = element("span", format.format(row[kind]));
         count.className = "showcase-stat-number";
         count.dataset.kind = kind;
@@ -111,7 +112,7 @@
       detailRow.className = "showcase-details";
       detailRow.hidden = true;
       const cell = detailRow.insertCell();
-      cell.colSpan = 3;
+      cell.colSpan = 4;
       toggle.addEventListener("click", () => {
         detailRow.hidden = !detailRow.hidden;
         toggle.setAttribute("aria-expanded", String(!detailRow.hidden));
