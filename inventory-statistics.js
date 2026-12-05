@@ -53,7 +53,7 @@ function renderWeatherStationList(stations, browser) {
   const list = browser.querySelector("ul");
   const normalize = value => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
   const indexed = [...stations].sort((a, b) => a.name.localeCompare(b.name, language))
-    .map(station => ({ ...station, search: normalize(`${station.name} ${station.region} ${station.id ?? ""} ${station.postcode ?? ""}`) }));
+    .map(station => ({ ...station, search: normalize(`${station.name} ${station.region} ${station.id ?? ""} ${station.postcode ?? ""} ${station.country ?? ""}`) }));
 
   function showStations() {
     const query = normalize(search.value.trim());
@@ -164,8 +164,8 @@ async function updateInventory() {
           description.after(dataLink);
         } else {
           description.textContent = statsEnglish
-            ? `${stationCount} locations in this directory, primarily from the German archive dated 28 August 2026. Archived locations and current availability may differ.`
-            : `${stationCount} Standorte im Verzeichnis, überwiegend aus der Deutschland-Liste vom 28. August 2026. Archivangaben können vom heutigen Stationsstand abweichen.`;
+            ? `${stationCount} locations in this directory, from the international Holfuy catalogue dated 28 August 2026. Archived locations and current availability may differ.`
+            : `${stationCount} Standorte im Verzeichnis, aus dem internationalen Holfuy-Katalog vom 28. August 2026. Archivangaben können vom heutigen Stationsstand abweichen.`;
         }
         renderWeatherStationList(stationData.stations, inventory.querySelector("[data-station-browser]"));
       }
