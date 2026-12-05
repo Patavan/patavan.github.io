@@ -149,3 +149,9 @@ document.addEventListener("DOMContentLoaded", () => {
     nav.prepend(back, document.createTextNode(" "), home);
   }
 });
+
+if (document.querySelector("main")) {
+  const traffic = document.createElement("script");
+  traffic.src = "/site-traffic.js";
+  document.head.append(traffic);
+}

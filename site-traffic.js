@@ -1,0 +1,95 @@
+"use strict";
+
+(async () => {
+  const language = document.documentElement.lang;
+  const english = language.startsWith("en");
+  const number = new Intl.NumberFormat(language);
+  const titleSort = new Intl.Collator(language);
+  const regions = new Intl.DisplayNames(language, { type: "region" });
+  const countryName = code => code === "ZZ" ? (english ? "Unknown" : "Unbekannt") : regions.of(code);
+  const report = document.querySelector("[data-traffic-report]");
+  const home = document.querySelector("[data-traffic-home]");
+  const status = document.querySelector("#traffic-status");
+  const configuration = await fetch("/traffic-service.json", {cache: "no-cache"}).then(response => response.json());
+  const base = configuration.base ? new URL(configuration.base, location.origin) : null;
+  const service = base && (base.protocol === "https:" || base.origin === location.origin) ? base : null;
+
+  if (service) {
+    const page = location.pathname === "/index.html" ? "/" : location.pathname;
+    const target = new URL("view", service);
+    target.searchParams.set("page", page);
+    await fetch(target, {method: "POST", keepalive: true}).catch(() => undefined);
+    if (home) {
+      const result = await fetch(new URL("home", service), {cache: "no-cache"})
+        .then(response => response.ok ? response.json() : null).catch(() => null);
+      if (Number.isFinite(result?.count)) home.textContent = number.format(result.count);
+    }
+  }
+  if (!report) return;
+
+  const response = await fetch("/traffic-pages.json");
+  if (!response.ok) return;
+  const pages = await response.json();
+  const search = document.querySelector("#traffic-search");
+  const from = document.querySelector("#traffic-from");
+  const to = document.querySelector("#traffic-to");
+  const country = document.querySelector("#traffic-country");
+  const tbody = document.querySelector("#traffic-pages");
+  const views = service ? await fetch(new URL("summary", service), {cache: "no-cache"})
+    .then(result => result.ok ? result.json() : null).catch(() => null) : null;
+  const countries = [...new Set((views ?? []).map(row => row.country))]
+    .sort((a, b) => titleSort.compare(countryName(a), countryName(b)));
+  for (const code of countries) country.add(new Option(countryName(code), code));
+  for (const control of [from, to, country]) control.disabled = !views;
+
+  function cell(parent, tag, text) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    parent.append(element);
+    return element;
+  }
+
+  function render() {
+    const query = search.value.toLocaleLowerCase(language).trim();
+    const filtered = new Map();
+    for (const row of views ?? []) {
+      if ((from.value && row.day < from.value) || (to.value && row.day > to.value) ||
+          (country.value && row.country !== country.value)) continue;
+      if (!filtered.has(row.page)) filtered.set(row.page, []);
+      filtered.get(row.page).push(row);
+    }
+    const matches = pages.filter(page => [page.title, page.path].join(" ").toLocaleLowerCase(language).includes(query))
+      .map(page => {
+        const rows = filtered.get(page.path) ?? [];
+        return {page, rows, count: rows.reduce((sum, row) => sum + row.count, 0)};
+      }).sort((a, b) => b.count - a.count || titleSort.compare(a.page.title, b.page.title));
+    tbody.replaceChildren();
+    for (const {page, rows, count} of matches) {
+      const tr = document.createElement("tr");
+      const title = cell(tr, "td", "");
+      const link = cell(title, "a", page.title);
+      link.href = page.path;
+      if (rows.length) {
+        const details = cell(title, "details", "");
+        cell(details, "summary", english ? "By date and country" : "Nach Datum und Land");
+        const list = cell(details, "ul", "");
+        for (const row of rows) {
+          cell(list, "li", `${row.day} · ${countryName(row.country)} · ${number.format(row.count)}`);
+        }
+      }
+      cell(tr, "td", views ? number.format(count) : "–");
+      tbody.append(tr);
+    }
+    const pageCount = number.format(matches.length);
+    if (views) {
+      const total = number.format(matches.reduce((sum, row) => sum + row.count, 0));
+      status.textContent = english ? `${pageCount} pages · ${total} views` : `${pageCount} Seiten · ${total} Aufrufe`;
+    } else {
+      status.textContent = english ? `${pageCount} pages · Counter not connected` : `${pageCount} Seiten · Zähler noch nicht verbunden`;
+    }
+  }
+
+  search.addEventListener("input", render);
+  for (const control of [from, to, country]) control.addEventListener("change", render);
+  render();
+})().catch(console.error);
