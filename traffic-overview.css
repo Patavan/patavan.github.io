@@ -175,3 +175,16 @@
 @media (max-width: 40rem) {
   .traffic-hour-columns[data-all-hours] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+
+.traffic-map-controls [data-world-map-detail] { display: inline-flex; align-items: center; min-block-size: 2rem; }
+.traffic-map-controls [data-world-map-detail][hidden] { display: none; }
+.traffic-country-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .75rem;
+  margin-block: 1rem;
+}
+.traffic-country-kpis dt { font-size: .9rem; }
+.traffic-country-kpis dd { margin: .25rem 0 0; font-size: 1.65rem; font-weight: 750; }
+[data-country-page-bars] .traffic-bars { max-inline-size: none; }
+.traffic-country-kpis > .traffic-overview-card:first-child { grid-column: auto; }

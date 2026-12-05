@@ -1,5 +1,18 @@
 "use strict";
 
+function trafficCountryUrl(country) {
+  const page = location.pathname.endsWith(".en.html") ? "/statistik-zugriffe-land.en.html" : "/statistik-zugriffe-land.html";
+  const url = new URL(page, location.origin);
+  url.searchParams.set("land", country);
+  for (const id of ["from", "to"]) {
+    const value = document.querySelector("#overview-" + id)?.value;
+    if (value) url.searchParams.set(id, value);
+  }
+  const language = new URLSearchParams(location.search).get("lang");
+  if (language) url.searchParams.set("lang", language);
+  return url.href;
+}
+
 const renderTrafficWorldMap = (() => {
   const panel = document.querySelector("[data-traffic-world-map]");
   if (!panel) return () => {};
@@ -15,6 +28,7 @@ const renderTrafficWorldMap = (() => {
   const select = panel.querySelector("[data-world-map-country]");
   const status = panel.querySelector("[data-world-map-status]");
   const stats = panel.querySelector("[data-world-map-value]");
+  const detail = panel.querySelector("[data-world-map-detail]");
   const shapes = new Map();
   let chart = null;
   let latest = 0;
@@ -74,9 +88,11 @@ const renderTrafficWorldMap = (() => {
     if (selection) for (const {target} of shapes.get(selection) ?? []) target.classList.remove("traffic-map-selected");
     selection = code;
     select.value = code;
+    detail.hidden = !code;
     if (code) {
       for (const {target} of shapes.get(code) ?? []) target.classList.add("traffic-map-selected");
       stats.textContent = describe(code);
+      detail.href = trafficCountryUrl(code);
     } else {
       stats.textContent = english ? "Select a country on the map or in the list." : "Wähle ein Land auf der Karte oder in der Liste.";
     }
@@ -106,7 +122,7 @@ const renderTrafficWorldMap = (() => {
       }
       chart.addEventListener("click", event => {
         const country = event.target.closest("[data-country]")?.dataset.country;
-        if (country) choose(country);
+        if (country) location.assign(trafficCountryUrl(country));
       });
       canvas.replaceChildren(chart);
       select.disabled = false;

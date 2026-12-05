@@ -16,6 +16,12 @@
   const content = section.querySelector("[data-overview-charts]");
   const countryBars = section.querySelector("#traffic-country-bars");
   const endpoint = section.dataset.trafficOverview;
+  const countryPage = section.hasAttribute("data-traffic-country");
+  const params = new URLSearchParams(location.search);
+  const countryCode = (params.get("land") || "").toUpperCase();
+  const validCountry = /^[A-Z]{2}$/.test(countryCode);
+  if (params.get("from")) from.value = params.get("from");
+  if (params.get("to")) to.value = params.get("to");
   const unknown = t("Unbekannt", "Unknown");
   const weekdays = t(["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
 
@@ -32,6 +38,11 @@
   const continentByCountry = new Map(Object.entries(groups).flatMap(([region, countries]) =>
     countries.split(" ").map(country => [country, region])));
   const regionName = code => code === "ZZ" ? unknown : regions.of(code);
+  if (countryPage && validCountry) {
+    const title = t("Zugriffsstatistik · ", "Traffic statistics · ") + regionName(countryCode);
+    document.querySelector("main h1").textContent = title;
+    document.title = title + " · MO Apps";
+  }
   const time = hour => String(hour).padStart(2, "0") + ":00";
   const endTime = hour => String(hour).padStart(2, "0") + ":59";
   const dayPeriods = [
@@ -77,7 +88,7 @@
       list.tabIndex = 0;
       list.setAttribute("aria-label", title);
     }
-    for (const [index, {label, count}] of rows.entries()) {
+    for (const [index, {label, count, href}] of rows.entries()) {
       const item = element("li");
       item.style.setProperty("--chart-color", statsColors[index % statsColors.length]);
       if (columns) {
@@ -94,7 +105,9 @@
         const track = element("span", "", "stats-chart-track");
         track.style.setProperty("--chart-width", (100 * count / total) + "%");
         track.setAttribute("aria-hidden", "true");
-        item.append(element("span", label), statisticValue(count, total), track);
+        const name = element(href ? "a" : "span", label);
+        if (href) name.href = href;
+        item.append(name, statisticValue(count, total), track);
       }
       list.append(item);
     }
@@ -151,8 +164,15 @@
     return card;
   }
 
-  function render(data) {
-    renderTrafficWorldMap(data.countries);
+  const byCount = (a, b) => b.count - a.count;
+  let pageNames;
+  function getPageNames() {
+    pageNames ??= fetch("/traffic-pages.json").then(response => response.json())
+      .then(pages => new Map(pages.map(page => [page.path, page.title]))).catch(() => new Map());
+    return pageNames;
+  }
+
+  function render(data, names) {
     const hourMap = new Map(data.hours.map(row => [Number(row.label), row.count]));
     const hours = Array.from({length: 24}, (_, hour) => ({label: time(hour), count: hourMap.get(hour) ?? 0}));
     const periods = dayPeriods.map(period => ({
@@ -161,41 +181,63 @@
     const byWeekday = new Map(group(data.dates, day => new Date(day + "T00:00:00Z").getUTCDay())
       .map(row => [row.label, row.count]));
     const week = [1, 2, 3, 4, 5, 6, 0].map(day => ({label: weekdays[day], count: byWeekday.get(day) ?? 0}));
-    const byCount = (a, b) => b.count - a.count;
-    const continents = group(data.countries, country => continentByCountry.get(country) ?? "ZZ")
-      .sort(byCount).map(row => ({...row, label: regionName(row.label)}));
-    const countries = [...data.countries].sort(byCount).map(row => ({...row, label: regionName(row.label)}));
     const sourceNames = {
       "apple-app": t("Apple-App", "Apple app"),
       "android-app": t("Android-App", "Android app"),
       unknown: t("Ohne App-Kennung", "No app label"),
-    };
-    const browserNames = {
-      single: t("Neu · an einem Tag beobachtet", "New · seen on one day"),
-      returning: t("Wiederkehrend · an mehreren Tagen", "Returning · seen on multiple days"),
     };
     content.replaceChildren(
       hourChart(hours),
       chart(t("Wochentage", "Days of the week"), week, {columns: true}),
       chart(t("Tageszeiten", "Times of day"), periods),
       chart(t("Aufrufe je Datum", "Views by date"), data.dates.map(row =>
-        ({...row, label: dates.format(new Date(row.label + "T00:00:00Z"))}))),
-      chart(t("Kontinente", "Continents"), continents),
-      chart(t("Neue und wiederkehrende Browser", "New and returning browsers"),
-        data.browsers.map(row => ({...row, label: browserNames[row.label]})), {
-          note: t("Freiwillig erfasste Browser im gewählten Zeitraum, höchstens für die letzten 30 Tage.",
-            "Opted-in browsers in the selected period, limited to the last 30 days."),
-        }),
-      chart(t("Einstieg über Apps", "App entry"),
-        data.sources.map(row => ({...row, label: sourceNames[row.label] ?? sourceNames.unknown})))
+        ({...row, label: dates.format(new Date(row.label + "T00:00:00Z"))})))
     );
-    countryBars.replaceChildren(chart(t("Aufrufe und Anteil je Land", "Views and share by country"), countries));
+
+    if (countryPage) {
+      const total = sum(data.dates);
+      section.querySelector("[data-country-views]").textContent = counts.format(total);
+      section.querySelector("[data-country-share]").textContent = percentages.format(data.allViews ? total / data.allViews : 0);
+      section.querySelector("[data-country-pages]").textContent = counts.format(data.pages.length);
+      const pages = [...data.pages].sort(byCount).map(({label: path, count}) => ({
+        label: path === "/" ? t("Startseite", "Home page") : (names.get(path) ?? path),
+        count, href: names.has(path) ? path : undefined,
+      }));
+      const pageShare = section.querySelector("[data-country-page-share]");
+      const leaders = pages.slice(0, 8);
+      const others = total - sum(leaders);
+      if (others) leaders.push({label: t("Weitere Seiten", "Other pages"), count: others});
+      pageShare.hidden = !total;
+      renderStatisticsCharts(pageShare, leaders, t("Anteil je Seite", "Share by page"), true);
+      section.querySelector("[data-country-page-bars]").replaceChildren(chart(t("Meistbesuchte Seiten", "Most viewed pages"), pages));
+    } else {
+      renderTrafficWorldMap(data.countries);
+      const continents = group(data.countries, country => continentByCountry.get(country) ?? "ZZ")
+        .sort(byCount).map(row => ({...row, label: regionName(row.label)}));
+      const countries = [...data.countries].sort(byCount).map(row => ({
+        ...row, label: regionName(row.label), href: trafficCountryUrl(row.label),
+      }));
+      const browserNames = {
+        single: t("Neu · an einem Tag beobachtet", "New · seen on one day"),
+        returning: t("Wiederkehrend · an mehreren Tagen", "Returning · seen on multiple days"),
+      };
+      content.append(
+        chart(t("Kontinente", "Continents"), continents),
+        chart(t("Neue und wiederkehrende Browser", "New and returning browsers"),
+          data.browsers.map(row => ({...row, label: browserNames[row.label]})), {
+            note: t("Freiwillig erfasste Browser im gewählten Zeitraum, höchstens für die letzten 30 Tage.",
+              "Opted-in browsers in the selected period, limited to the last 30 days."),
+          })
+      );
+      countryBars.replaceChildren(chart(t("Aufrufe und Anteil je Land", "Views and share by country"), countries));
+    }
+    content.append(chart(t("Einstieg über Apps", "App entry"),
+      data.sources.map(row => ({...row, label: sourceNames[row.label] ?? sourceNames.unknown}))));
   }
 
   const duration = section.querySelector("[data-traffic-duration]");
-  const durationStatus = duration.querySelector("[role=status]");
-  const durationRows = duration.querySelector("ul");
-  let pageNames;
+  const durationStatus = duration?.querySelector("[role=status]");
+  const durationRows = duration?.querySelector("ul");
 
   function formatDuration(seconds) {
     const rounded = Math.round(seconds);
@@ -213,11 +255,7 @@
       if (!response.ok) throw new Error("Duration statistics unavailable");
       const data = await response.json();
       const samples = data.reduce((total, row) => total + row.samples, 0);
-      if (samples && !pageNames) {
-        pageNames = fetch("/traffic-pages.json").then(response => response.json())
-          .then(pages => new Map(pages.map(page => [page.path, page.title]))).catch(() => new Map());
-      }
-      const names = samples ? await pageNames : new Map();
+      const names = samples ? await getPageNames() : new Map();
       if (current !== sequence) return;
       durationRows.replaceChildren();
       if (!samples) {
@@ -255,6 +293,10 @@
   let sequence = 0;
   async function load() {
     const current = ++sequence;
+    if (countryPage && !validCountry) {
+      status.textContent = t("Bitte wähle ein Land in der Weltkarte.", "Choose a country on the world map.");
+      return;
+    }
     if (from.value && to.value && from.value > to.value) {
       status.textContent = t("Das Startdatum liegt nach dem Enddatum.", "The start date is after the end date.");
       return;
@@ -262,13 +304,32 @@
     const url = new URL(endpoint);
     if (from.value) url.searchParams.set("from", from.value);
     if (to.value) url.searchParams.set("to", to.value);
-    loadDuration(url.searchParams, current);
+    const back = section.querySelector("[data-traffic-country-back]");
+    if (back) {
+      const map = new URL(back.href);
+      map.search = url.search;
+      const language = params.get("lang");
+      if (language) map.searchParams.set("lang", language);
+      back.href = map.href;
+      url.searchParams.set("land", countryCode);
+      for (const link of document.querySelectorAll('.site-language a[href*="statistik-zugriffe-land"]')) {
+        const target = new URL(link.href);
+        for (const key of ["land", "from", "to"]) {
+          const value = url.searchParams.get(key);
+          if (value) target.searchParams.set(key, value);
+          else target.searchParams.delete(key);
+        }
+        link.href = target.href;
+      }
+    }
+    if (duration) loadDuration(url.searchParams, current);
     try {
       const response = await fetch(url, {cache: "no-cache"});
       if (!response.ok) throw new Error("Statistics unavailable");
       const data = await response.json();
+      const names = countryPage && data.pages.length ? await getPageNames() : new Map();
       if (current !== sequence) return;
-      render(data);
+      render(data, names);
       status.textContent = t(
         counts.format(sum(data.dates)) + " Aufrufe im gewählten Zeitraum",
         counts.format(sum(data.dates)) + " views in the selected period"

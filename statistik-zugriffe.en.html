@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="/information.css">
 <link rel="stylesheet" href="/statistics-charts.css">
 <script src="/statistics-charts.js?v=traffic-pie" defer></script>
-<link rel="stylesheet" href="/traffic-overview.css?v=hours">
-<script src="/traffic-world-map.js?v=1" defer></script>
-<script src="/traffic-overview.js?v=hours" defer></script>
+<link rel="stylesheet" href="/traffic-overview.css?v=country-detail">
+<script src="/traffic-world-map.js?v=country-detail" defer></script>
+<script src="/traffic-overview.js?v=country-detail" defer></script>
 <script src="/site-footer.js?v=last-edited" defer></script>
 
 
@@ -123,7 +123,7 @@ body { font:1rem/1.6 system-ui,sans-serif; }
     <p role="status">Loading statistics…</p>
   </div>
   <div data-overview-charts class="traffic-overview-grid"></div>
-  <section class="traffic-overview-card traffic-duration" id="traffic-duration" data-traffic-duration="https://bodtke.org/statistik/zaehler-v4.php/dauer" aria-labelledby="traffic-duration-title">
+  <section class="traffic-overview-card traffic-duration" id="traffic-duration" data-traffic-duration="https://bodtke.org/statistik/zaehler-v5.php/dauer" aria-labelledby="traffic-duration-title">
     <h3 id="traffic-duration-title">Time spent on the page</h3>
     <p class="traffic-overview-note">Average measured time in the visible tab, with consent.</p>
     <p role="status">Loading viewing time…</p>
@@ -134,6 +134,7 @@ body { font:1rem/1.6 system-ui,sans-serif; }
     <div class="traffic-map-controls">
       <label>Country <select data-world-map-country disabled></select></label>
       <p data-world-map-value aria-live="polite"></p>
+      <a data-world-map-detail hidden>Open country statistics →</a>
     </div>
     <p data-world-map-status role="status">Loading map…</p>
     <div class="traffic-map-canvas" data-world-map-canvas></div>

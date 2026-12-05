@@ -366,5 +366,13 @@
   {
     "path": "/statistik-zugriffe.en.html",
     "title": "Traffic statistics"
+  },
+  {
+    "path": "/statistik-zugriffe-land.html",
+    "title": "Zugriffsstatistik nach Land"
+  },
+  {
+    "path": "/statistik-zugriffe-land.en.html",
+    "title": "Traffic statistics by country"
   }
 ]
