@@ -421,3 +421,17 @@
   }
   .app-profile-showcase-row > a { grid-column: 1 / -1; }
 }
+
+#app-profile-title:has(.app-profile-title-icon) {
+  display: flex;
+  align-items: center;
+  gap: clamp(.65rem, 2.5vw, 1.15rem);
+}
+.app-profile-title-icon {
+  flex: none;
+  inline-size: clamp(2.5rem, 8vw, 4rem);
+  block-size: clamp(2.5rem, 8vw, 4rem);
+  border-radius: 22%;
+  object-fit: contain;
+  box-shadow: 0 .15rem .5rem light-dark(#273d6f29, #0005);
+}

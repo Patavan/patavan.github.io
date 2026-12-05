@@ -48,6 +48,28 @@
     return node;
   }
 
+  function setProfileTitle(name, artwork) {
+    title.textContent = name;
+    document.title = name + " · MO Apps";
+    if (!artwork) return;
+    let url;
+    try {
+      url = new URL(artwork);
+    } catch {
+      return;
+    }
+    if (url.protocol !== "https:" ||
+        !(url.hostname.endsWith(".mzstatic.com") || url.hostname === "play-lh.googleusercontent.com")) return;
+
+    const image = element("img", "", "app-profile-title-icon");
+    image.src = url.href;
+    image.alt = "";
+    image.width = 64;
+    image.height = 64;
+    image.addEventListener("error", () => image.remove(), {once: true});
+    title.replaceChildren(image, element("span", name));
+  }
+
   const stateLabels = {
     confirmed: t("Bestätigt", "Confirmed"),
     pending: t("Offen", "Pending"),
@@ -189,8 +211,9 @@
       if (!response.ok) throw new Error("App catalog unavailable");
       return response.json();
     };
-    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=admob-review")]);
+    const [catalog, data] = await Promise.all([load("/app-katalog.json?v=app-icons"), load("/app-profile-data.json?v=admob-review")]);
     const app = catalog.apps.find(record => record.id === id);
+    const pageIcon = document.querySelector('meta[property="og:image"]')?.content;
     const profile = Object.hasOwn(data.apps, id) ? data.apps[id] : null;
     if (!app || !profile) {
       const {loadAppCatalog} = await import("./app-catalog.js");
@@ -202,8 +225,7 @@
         return;
       }
 
-      title.textContent = entry.name;
-      document.title = entry.name + " · MO Apps";
+      setProfileTitle(entry.name, app?.iconURL || pageIcon || entry.icon);
       const details = section(t("Plattformen", "Platforms"), "release");
       details.append(fields([
         [t("Verfügbar für", "Available for"), listFormat.format(entry.platforms) || unknown],
@@ -221,8 +243,7 @@
       return;
     }
 
-    title.textContent = app.name;
-    document.title = app.name + " · MO Apps";
+    setProfileTitle(app.name, app.iconURL || pageIcon);
     content.append(element("p", profile.description[language], "app-profile-intro"));
 
     const features = section(t("Was steckt in der App?", "What’s in the app?"), "features");
