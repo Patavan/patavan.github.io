@@ -48,8 +48,8 @@
 
   function fields(entries) {
     const list = element("dl", "", "app-profile-grid");
-    for (const [label, value, state] of entries) {
-      const field = element("div");
+    for (const [label, value, state, layout] of entries) {
+      const field = element("div", "", layout === "metric" ? "app-profile-metric" : "");
       const term = element("dt", label);
       field.append(term, element("dd", value));
       if (state) {
@@ -118,14 +118,14 @@
       [t("Entwickelt von", "Developed by"), profile.developer],
       [t("Projektseriennummer", "Project serial number"), profile.projectSerial || unknown,
         profile.projectSerial ? "confirmed" : "pending"],
-      [t("iOS-Mindestversion laut Apple", "Minimum iOS version listed by Apple"), profile.minimumOS],
-      [t("Erstveröffentlichung", "First release"), formatDate(profile.release)],
-      [t("Aktuelle Store-Version", "Current store version"), profile.version],
+      [t("iOS-Mindestversion laut Apple", "Minimum iOS version listed by Apple"), profile.minimumOS, null, "metric"],
+      [t("Erstveröffentlichung", "First release"), formatDate(profile.release), null, "metric"],
+      [t("Aktuelle Store-Version", "Current store version"), profile.version, null, "metric"],
       ...(profile.projectBuild?.version === profile.version ? [[
         t("AppForge-Build für iPhone und iPad", "AppForge build for iPhone and iPad"),
-        profile.projectBuild.number,
+        profile.projectBuild.number, null, "metric",
       ]] : []),
-      [t("Build-Datum", "Build date"), profile.buildDate ? formatDate(profile.buildDate) : unknown, profile.buildDate ? "confirmed" : "pending"],
+      [t("Build-Datum", "Build date"), profile.buildDate ? formatDate(profile.buildDate) : unknown, profile.buildDate ? "confirmed" : "pending", "metric"],
       [t("Bestätigte App-Store-Länder", "Verified App Store markets"), listFormat.format(profile.markets.map(code => countries.of(code)))],
     ]));
     const store = element("div", "", "app-profile-store-links");
@@ -139,8 +139,8 @@
     const pricing = section(t("Preise und Freischaltung", "Prices and unlocking"), "pricing");
     pricing.append(fields([
       [t("Downloadpreis im deutschen App Store", "Download price in the German App Store"),
-        profile.downloadPrice === 0 ? t("Kostenlos", "Free") : currency.format(profile.downloadPrice), "confirmed"],
-      ...profile.offers.map(offer => [offer.name[language], currency.format(offer.eur), "confirmed"]),
+        profile.downloadPrice === 0 ? t("Kostenlos", "Free") : currency.format(profile.downloadPrice), "confirmed", "metric"],
+      ...profile.offers.map(offer => [offer.name[language], currency.format(offer.eur), "confirmed", "metric"]),
     ]));
     if (!profile.offers.length) {
       const note = element("p", t("In-App-Käufe, Testdauer und Freischaltbedingungen sind hier noch nicht bestätigt.",
@@ -174,9 +174,9 @@
       "These dates come from the public Apple App Store. The upload to App Store Connect may have happened earlier."
     )));
     history.append(fields([
-      [t("Erstmals im App Store veröffentlicht", "First published in the App Store"), formatDate(profile.release), "confirmed"],
+      [t("Erstmals im App Store veröffentlicht", "First published in the App Store"), formatDate(profile.release), "confirmed", "metric"],
       [t("Upload-Datum zu App Store Connect", "Upload date to App Store Connect"),
-        profile.uploadDate ? formatDate(profile.uploadDate) : unknown, profile.uploadDate ? "confirmed" : "pending"],
+        profile.uploadDate ? formatDate(profile.uploadDate) : unknown, profile.uploadDate ? "confirmed" : "pending", "metric"],
     ]));
 
     const listHeading = element("h3", t("Versionen im Apple App Store", "Versions in the Apple App Store"));

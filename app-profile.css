@@ -140,13 +140,12 @@
 
 /* Price cards keep labels, amounts and verification aligned across each row. */
 .app-profile-section[data-theme="pricing"] .app-profile-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: .75rem;
 }
 .app-profile-section[data-theme="pricing"] [data-state="confirmed"] {
   --price-accent: light-dark(#38744f, #a4d8ac);
   --price-surface: light-dark(#f6fbf7, #253b31);
-  grid-template-rows: 1fr auto auto;
   gap: .5rem;
   padding: .85rem;
   border-color: color-mix(in srgb, var(--price-accent) 35%, transparent);
@@ -169,21 +168,9 @@
 .app-profile-section[data-theme="pricing"] dt { align-self: start; }
 .app-profile-section[data-theme="pricing"] dd:first-of-type {
   color: var(--price-accent);
-  font-size: clamp(1.35rem, 3vw, 1.8rem);
   font-weight: 750;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
-}
-.app-profile-section[data-theme="pricing"] .app-profile-status-chip {
-  margin: 0;
-  background: var(--status-bg);
-  color: var(--status-text);
-}
-@supports (grid-template-rows: subgrid) {
-  .app-profile-section[data-theme="pricing"] [data-state="confirmed"] {
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-  }
 }
 
 .app-profile > h1 {
@@ -304,4 +291,53 @@
   inset-inline: -.2rem;
   border-block-end: .12rem solid currentColor;
   border-radius: .2rem;
+}
+
+/* Each facts card keeps its label above content and reserves its bottom edge for status and key values. */
+.app-profile-grid > div {
+  align-content: stretch;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: .4rem;
+  min-block-size: 4.75rem;
+}
+.app-profile-grid dt {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+.app-profile-grid dd:first-of-type {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.app-profile-grid .app-profile-metric dd:first-of-type {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: end;
+  text-align: end;
+  font-weight: 700;
+}
+.app-profile-grid .app-profile-status-chip {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: end;
+  margin: 0;
+  white-space: nowrap;
+}
+.app-profile-grid .app-profile-metric:not([data-state]) dd:first-of-type {
+  grid-column: 1 / -1;
+}
+.app-profile-section[data-theme="pricing"] .app-profile-metric dd:first-of-type {
+  font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+}
+.app-profile-grid [data-state="confirmed"] > .app-profile-status-chip {
+  background: light-dark(#246044, #a4d5b6);
+  color: light-dark(#fff, #163526);
+}
+.app-profile-grid [data-state="pending"] > .app-profile-status-chip {
+  background: light-dark(#f4d676, #eac165);
+  color: #442d07;
+}
+.app-profile-grid :is([data-state="excluded"], [data-state="failed"]) > .app-profile-status-chip {
+  background: light-dark(#943e62, #efb4cc);
+  color: light-dark(#fff, #50243a);
 }
