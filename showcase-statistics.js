@@ -64,9 +64,9 @@
         const publication = history.findLast(event => event.status === "published");
         const article = history.findLast(event => event.status === "published" && articleURL(event));
         const submission = history.findLast(event => event.status === "submitted");
-        result.apps.push({id, latest, submission, publication, article});
-        if (publication) result.published++;
-        else result[latest.status]++;
+        const current = publication ?? latest;
+        result.apps.push({id, latest, submission, publication, article, current});
+        result[current.status]++;
       }
     }
 
@@ -196,6 +196,65 @@
     renderStatisticsCharts(chart, columns.map(kind => ({
       label: statusLabels[kind], count: total(kind), color: colors[kind],
     })), english ? "Total app showcases by status" : "App-Vorstellungen gesamt nach Status");
+
+    const statusDetails = element("div");
+    statusDetails.id = "showcase-status-details";
+    statusDetails.className = "showcase-status-details";
+    statusDetails.hidden = true;
+    chart.append(statusDetails);
+
+    const toggles = [];
+    chart.querySelectorAll(".stats-comparison-bars > li").forEach((bar, index) => {
+      const kind = columns[index];
+      const button = element("button");
+      button.type = "button";
+      button.className = "showcase-bar-toggle";
+      button.setAttribute("aria-controls", statusDetails.id);
+      button.setAttribute("aria-expanded", "false");
+      button.append(...bar.childNodes);
+      bar.append(button);
+      toggles.push(button);
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") === "false";
+        for (const toggle of toggles) {
+          toggle.setAttribute("aria-expanded", String(open && toggle === button));
+        }
+        statusDetails.hidden = !open;
+        if (!open) return;
+
+        statusDetails.replaceChildren(element("h3", `${statusLabels[kind]} · ${format.format(total(kind))}`));
+        if (!total(kind)) {
+          statusDetails.append(element("p", english ? "No apps with this status yet." : "Für diesen Status sind noch keine Apps erfasst."));
+          return;
+        }
+
+        const table = element("table");
+        table.className = "showcase-apps-table";
+        const header = table.createTHead().insertRow();
+        for (const label of english ? ["Website", "App", "Date"] : ["Website", "App", "Datum"]) {
+          const th = element("th", label);
+          th.scope = "col";
+          header.append(th);
+        }
+        const list = table.createTBody();
+        for (const row of rows) {
+          for (const app of row.apps) {
+            if (app.current.status !== kind) continue;
+            const record = list.insertRow();
+            const website = element("a");
+            website.href = kind === "published" ? articleURL(app.article) ?? row.url : row.url;
+            website.append(showcaseChannelLabel(row));
+            record.insertCell().append(website);
+            const name = names.get(app.id) ?? "App " + app.id;
+            const appLink = element("a", duplicateNames.has(name) ? name + " · " + app.id : name);
+            appLink.href = appProfileURL(app.id, english, "statistik");
+            record.insertCell().append(appLink);
+            record.insertCell().append(dateCell(app.current.date));
+          }
+        }
+        statusDetails.append(table);
+      });
+    });
   } catch {
     if (message) message.textContent = english ? "Statistics are temporarily unavailable." : "Die Statistik ist gerade nicht verfügbar.";
   }

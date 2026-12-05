@@ -142,3 +142,33 @@
   .showcase-apps-table { font-size: .78rem; }
   .showcase-statistics .showcase-details > td { padding: .45rem; }
 }
+
+.showcase-statistics .stats-comparison-bars .showcase-bar-toggle {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .23rem .65rem;
+  padding: .3rem .4rem;
+  border: 0;
+  border-radius: .45rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.showcase-bar-toggle > :first-child::before {
+  content: "▸";
+  margin-inline-end: .4em;
+}
+.showcase-bar-toggle[aria-expanded="true"] > :first-child::before { content: "▾"; }
+.showcase-statistics .showcase-bar-toggle:is(:hover, [aria-expanded="true"]) {
+  background: color-mix(in srgb, var(--chart-color) 12%, transparent);
+}
+.showcase-status-details {
+  margin-block: 1rem;
+  padding: .85rem;
+  border: 1px solid light-dark(#c5d1e6, #47576f);
+  border-radius: .75rem;
+  overflow-x: auto;
+}
