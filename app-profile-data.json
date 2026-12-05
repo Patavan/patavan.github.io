@@ -32,7 +32,8 @@
       "latestChanges": {
         "de": "",
         "en": ""
-      }
+      },
+      "projectSerial": "2026-0002 / IP"
     },
     "6838931323": {
       "description": {
@@ -85,7 +86,8 @@
       "latestChanges": {
         "de": "Update-Hinweise und Versionsanzeige ergänzt.",
         "en": "Added update notices and version information."
-      }
+      },
+      "projectSerial": "2026-0006 / IP"
     },
     "6837663229": {
       "description": {
@@ -127,7 +129,8 @@
       "latestChanges": {
         "de": "Apple-Kurzbefehle für Handschrift und PDF-Export.",
         "en": "Added Apple Shortcuts for handwriting and PDF export."
-      }
+      },
+      "projectSerial": "2026-0011 / IMP"
     },
     "6838466351": {
       "description": {
@@ -169,7 +172,8 @@
       "latestChanges": {
         "de": "Lite-Edition, Einmalkauf und Spruchrangliste.",
         "en": "Added a Lite edition, a one-time purchase and quote rankings."
-      }
+      },
+      "projectSerial": "2026-0020 / IMP"
     },
     "6832593111": {
       "description": {
@@ -203,7 +207,8 @@
       "latestChanges": {
         "de": "Kauf- und Abo-Hilfe in der App ergänzt.",
         "en": "Added in-app purchase and subscription help."
-      }
+      },
+      "projectSerial": "2026-0036 / IMP"
     },
     "6757447441": {
       "description": {
@@ -237,6 +242,11 @@
       "latestChanges": {
         "de": "Support und Datenschutz zentral verlinkt.",
         "en": "Centralized support and privacy links."
+      },
+      "projectSerial": "2026-0030 / IMP",
+      "projectBuild": {
+        "version": "3.0.3",
+        "number": "33"
       }
     },
     "6757167781": {
@@ -271,6 +281,11 @@
       "latestChanges": {
         "de": "Supportkontakt und Datenschutz aktualisiert.",
         "en": "Updated support and privacy information."
+      },
+      "projectSerial": "2026-0019 / IP",
+      "projectBuild": {
+        "version": "2.1.2",
+        "number": "29"
       }
     },
     "6756714261": {
@@ -305,6 +320,11 @@
       "latestChanges": {
         "de": "Support- und Datenschutzlinks aktualisiert.",
         "en": "Updated support and privacy links."
+      },
+      "projectSerial": "2026-0032 / IP",
+      "projectBuild": {
+        "version": "2.6",
+        "number": "17"
       }
     },
     "6757130543": {
@@ -340,7 +360,12 @@
         "de": "Werbedatenschutz und Supportlinks aktualisiert.",
         "en": "Updated advertising privacy information and support links."
       },
-      "relatedStore": "https://apps.apple.com/de/app/reaction-tap-duel/id6756740747"
+      "relatedStore": "https://apps.apple.com/de/app/reaction-tap-duel/id6756740747",
+      "projectSerial": "2026-0025 / IP",
+      "projectBuild": {
+        "version": "2.2",
+        "number": "12"
+      }
     },
     "6756825494": {
       "description": {
@@ -396,7 +421,8 @@
       "latestChanges": {
         "de": "RSS-Liveticker und überarbeitete Einstellungen.",
         "en": "Added an RSS live ticker and revised settings."
-      }
+      },
+      "projectSerial": "2026-0018 / IP"
     }
   }
 }

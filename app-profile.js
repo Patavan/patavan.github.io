@@ -81,7 +81,7 @@
       if (!response.ok) throw new Error("App catalog unavailable");
       return response.json();
     };
-    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=1")]);
+    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=2")]);
     const app = catalog.apps.find(record => record.id === id);
     const profile = Object.hasOwn(data.apps, id) ? data.apps[id] : null;
     if (!app || !profile) {
@@ -96,10 +96,16 @@
     const details = section(t("Entwicklung und Veröffentlichung", "Development and release"), "release");
     details.append(fields([
       [t("Entwickelt von", "Developed by"), profile.developer],
+      [t("Projektseriennummer", "Project serial number"), profile.projectSerial || unknown,
+        profile.projectSerial ? "confirmed" : "pending"],
       [t("Plattformen im App-Katalog", "Platforms in the app catalog"), listFormat.format(app.platforms)],
       [t("iOS-Mindestversion laut Apple", "Minimum iOS version listed by Apple"), profile.minimumOS],
       [t("Erstveröffentlichung", "First release"), formatDate(profile.release)],
       [t("Aktuelle Store-Version", "Current store version"), profile.version],
+      ...(profile.projectBuild?.version === profile.version ? [[
+        t("AppForge-Build für iPhone und iPad", "AppForge build for iPhone and iPad"),
+        profile.projectBuild.number,
+      ]] : []),
       [t("Build-Datum", "Build date"), profile.buildDate ? formatDate(profile.buildDate) : unknown, profile.buildDate ? "confirmed" : "pending"],
       [t("Bestätigte App-Store-Länder", "Verified App Store markets"), listFormat.format(profile.markets.map(code => countries.of(code)))],
     ]));
