@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/information.css">
 <link rel="stylesheet" href="/statistics-charts.css">
 <script src="/statistics-charts.js?v=traffic-pie" defer></script>
-<script src="/site-footer.js?v=traffic-table-1" defer></script>
+<script src="/site-footer.js?v=traffic-details-2" defer></script>
 
 
 
@@ -90,6 +90,9 @@ body { font:1rem/1.6 system-ui,sans-serif; }
 @media (min-width: 700px) {
   .traffic-charts .stats-visuals { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
 }
+.traffic-preferences { margin-block-start:1.75rem; padding:1rem; border-radius:.75rem; background:light-dark(#edf4fc,#263a54); }
+.traffic-preferences h2 { margin-block-start:0; }
+.traffic-preferences p:empty { display:none; }
 </style>
 </head>
 <body>
@@ -111,6 +114,14 @@ body { font:1rem/1.6 system-ui,sans-serif; }
 </div>
 <section class="traffic-charts" data-comparison-title="Aufrufe und Anteil je Seite" hidden><h2>Seitenaufrufe im Überblick</h2></section>
 <div class="traffic-table"><table><thead><tr><th scope="col">Seite</th><th scope="col">Aufrufe</th></tr></thead><tbody id="traffic-pages"></tbody></table></div>
+<section class="traffic-preferences">
+<h2>Optionale Browserstatistik</h2>
+<label><input id="traffic-browser-choice" type="checkbox" disabled> Wiederkehrende Besuche mitzählen</label>
+<p>Eine zufällige Browser-Kennung gilt 30 Tage. Die Auswertung zählt Browser, die an mehreren Tagen wiederkommen. Wenn du die Einstellung ausschaltest, werden die gespeicherten Besuchstage dieser Kennung gelöscht.</p>
+<p>Der Zugriffszähler fasst Seitenaufrufe nach Stunde und ungefährem Herkunftsland zusammen. Das Land wird auf dem Server ermittelt, in der Zählerdatenbank steht nur der Ländercode.</p>
+<p id="traffic-browser-status" role="status"></p>
+<a href="https://bodtke.org/statistik/zaehler-v2.php/bericht">Geschützte Auswertung öffnen</a>
+</section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/">← Zur Startseite</a></nav>
 <footer class="site-footer">

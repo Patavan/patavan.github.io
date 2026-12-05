@@ -14,13 +14,85 @@
   const base = configuration.base ? new URL(configuration.base, location.origin) : null;
   const service = base && (base.protocol === "https:" || base.origin === location.origin) ? base : null;
 
+  const browserKey = "mo-statistics-browser";
+  const optedInFor = 30 * 24 * 60 * 60 * 1000;
+  let browserChoice;
+  try {
+    browserChoice = JSON.parse(localStorage.getItem(browserKey) || "null");
+  } catch {
+    browserChoice = null;
+  }
+
+  async function revokeBrowser(token) {
+    if (!service || !token) return false;
+    try {
+      const result = await fetch(new URL("widerruf", service), {
+        method: "POST", body: new URLSearchParams({browser: token}), keepalive: true,
+      });
+      return result.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  if (browserChoice?.token && (browserChoice.revoked || browserChoice.until <= Date.now())) {
+    browserChoice.revoked = true;
+    if (await revokeBrowser(browserChoice.token)) {
+      try { localStorage.removeItem(browserKey); } catch { /* Optional storage may be unavailable. */ }
+      browserChoice = null;
+    }
+  }
+  const eligible = () => browserChoice && !browserChoice.revoked && browserChoice.until > Date.now();
+  const preference = report?.querySelector("#traffic-browser-choice");
+  const preferenceStatus = report?.querySelector("#traffic-browser-status");
+  if (preference && preferenceStatus) {
+    function showPreference() {
+      preference.checked = Boolean(eligible());
+      preferenceStatus.textContent = browserChoice?.revoked
+        ? (english ? "Removal will be retried." : "Die Löschung wird erneut versucht.")
+        : "";
+    }
+    preference.disabled = !service;
+    showPreference();
+    preference.addEventListener("change", async () => {
+      preference.disabled = true;
+      try {
+        if (preference.checked) {
+          if (browserChoice?.revoked && !await revokeBrowser(browserChoice.token)) {
+            showPreference();
+            return;
+          }
+          const bytes = crypto.getRandomValues(new Uint8Array(16));
+          const token = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+          browserChoice = {token, until: Date.now() + optedInFor};
+          localStorage.setItem(browserKey, JSON.stringify(browserChoice));
+        } else if (browserChoice?.token) {
+          browserChoice = {...browserChoice, revoked: true};
+          localStorage.setItem(browserKey, JSON.stringify(browserChoice));
+          if (await revokeBrowser(browserChoice.token)) {
+            localStorage.removeItem(browserKey);
+            browserChoice = null;
+          }
+        }
+        showPreference();
+      } catch {
+        browserChoice = null;
+        showPreference();
+        preferenceStatus.textContent = english ? "Storage is unavailable." : "Browserspeicher nicht verfügbar.";
+      } finally {
+        preference.disabled = false;
+      }
+    });
+  }
+
   if (service) {
     const page = location.pathname === "/index.html" ? "/" : location.pathname;
     const target = new URL("view", service);
     target.searchParams.set("page", page);
     const source = new URLSearchParams(location.search).get("quelle");
     if (source === "apple-app" || source === "android-app") target.searchParams.set("source", source);
-    await fetch(target, {method: "POST", keepalive: true}).catch(() => undefined);
+    const body = eligible() ? new URLSearchParams({browser: browserChoice.token}) : undefined;
+    await fetch(target, {method: "POST", body, keepalive: true}).catch(() => undefined);
     if (home) {
       const result = await fetch(new URL("home", service), {cache: "no-cache"})
         .then(response => response.ok ? response.json() : null).catch(() => null);

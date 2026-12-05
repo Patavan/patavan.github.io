@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/information.css">
 <link rel="stylesheet" href="/statistics-charts.css">
 <script src="/statistics-charts.js?v=traffic-pie" defer></script>
-<script src="/site-footer.js?v=traffic-table-1" defer></script>
+<script src="/site-footer.js?v=traffic-details-2" defer></script>
 
 
 
@@ -90,6 +90,9 @@ body { font:1rem/1.6 system-ui,sans-serif; }
 @media (min-width: 700px) {
   .traffic-charts .stats-visuals { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
 }
+.traffic-preferences { margin-block-start:1.75rem; padding:1rem; border-radius:.75rem; background:light-dark(#edf4fc,#263a54); }
+.traffic-preferences h2 { margin-block-start:0; }
+.traffic-preferences p:empty { display:none; }
 </style>
 </head>
 <body>
@@ -111,6 +114,14 @@ body { font:1rem/1.6 system-ui,sans-serif; }
 </div>
 <section class="traffic-charts" data-comparison-title="Views and share by page" hidden><h2>Page views at a glance</h2></section>
 <div class="traffic-table"><table><thead><tr><th scope="col">Page</th><th scope="col">Views</th></tr></thead><tbody id="traffic-pages"></tbody></table></div>
+<section class="traffic-preferences">
+<h2>Optional browser statistics</h2>
+<label><input id="traffic-browser-choice" type="checkbox" disabled> Help measure repeat visits</label>
+<p>A random browser identifier is used for 30 days. The report counts browsers that return on different days. Turn this setting off to request deletion of its stored visit days.</p>
+<p>The access counter records page totals by hour and approximate country. The country is determined on the server, and the counter database stores only the country code.</p>
+<p id="traffic-browser-status" role="status"></p>
+<a href="https://bodtke.org/statistik/zaehler-v2.php/bericht">Open protected report</a>
+</section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <footer class="site-footer">
