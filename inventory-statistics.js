@@ -62,11 +62,11 @@ function renderWeatherStationList(stations, browser) {
   const indexed = [...stations].sort((a, b) => a.name.localeCompare(b.name, language, { numeric: true }))
     .map(station => ({
       ...station,
-      filter: station.country || station.region,
-      search: normalize(`${station.name} ${station.region ?? ""} ${station.id ?? ""} ${station.country ?? ""}`),
+      filter: /^[A-Z]{2}$/.test(station.country) ? station.country : "ZZ",
+      search: normalize(`${station.name} ${station.region ?? ""} ${station.id ?? ""} ${station.country ?? ""} ${/^[A-Z]{2}$/.test(station.country) ? regionNames.of(station.country) : ""} ${station.provider ?? ""}`),
     }));
   const regions = [...new Set(indexed.map(station => station.filter).filter(Boolean))]
-    .map(code => [code, /^[A-Z]{2}$/.test(code) ? regionNames.of(code) : code])
+    .map(code => [code, code === "ZZ" ? (statsEnglish ? "Unknown country" : "Land unbekannt") : regionNames.of(code)])
     .sort((a, b) => a[1].localeCompare(b[1], language));
   for (const [code, label] of regions) filter.add(new Option(label, code));
   let limit = 100;
@@ -84,7 +84,14 @@ function renderWeatherStationList(stations, browser) {
       const link = document.createElement(station.url ? "a" : "span");
       if (station.url) link.href = station.url;
       link.textContent = station.name;
-      row.append(link);
+      const meta = document.createElement("small");
+      meta.textContent = [
+        station.filter !== "ZZ" && regionNames.of(station.filter),
+        station.region && station.region !== regionNames.of(station.filter) && station.region,
+        station.provider,
+        station.id,
+      ].filter(Boolean).join(" · ");
+      row.append(link, meta);
       return row;
     }));
     more.hidden = shown === matches.length;
@@ -134,7 +141,6 @@ async function updateInventory() {
   if (inventory.dataset.inventory === "weather") {
     const sources = [...directory.querySelectorAll("[data-weather-sources] > li > a")];
     if (!sources.length) return;
-    const list = inventory.querySelector("[data-weather-list]");
     const [stationInventory, refreshedDwd] = await Promise.all([
       fetchInventory("/wetter-stationen.json", "json").catch(() => ({})),
       fetch("https://raw.githubusercontent.com/Patavan/patavan.github.io/weather-stations/dwd-stationen.json", {
@@ -164,7 +170,16 @@ async function updateInventory() {
       });
     }
     const total = inventory.querySelector("[data-total]");
-    if (total) total.textContent = number.format(rows.length);
+    const stationRows = rows.flatMap(row => {
+      const count = stationInventory[row.slug]?.stations.length;
+      return count ? [{ ...row, count }] : [];
+    });
+    if (total) {
+      total.textContent = number.format(stationRows.reduce((sum, row) => sum + row.count, 0));
+      inventory.querySelector("[data-weather-provider-total]").textContent = number.format(rows.length);
+      inventory.querySelector("[data-weather-provider-stations]").textContent = number.format(stationRows.length);
+      inventory.querySelector("[data-weather-provider-other]").textContent = number.format(rows.length - stationRows.length);
+    }
 
     if (inventory.hasAttribute("data-weather-detail")) {
       const slug = new URLSearchParams(location.search).get("anbieter");
@@ -175,7 +190,12 @@ async function updateInventory() {
         const body = inventory.querySelector("[data-weather-station-count]");
         body.hidden = true;
         const links = document.createElement("ul");
-        links.className = "station-link-list";
+        links.className = "station-link-list station-provider-list";
+        const browser = inventory.querySelector("[data-station-browser]");
+        const stations = stationRows.flatMap(row => stationInventory[row.slug].stations.map(station => ({
+          ...station, country: station.country || (row.slug === "dwd" ? "DE" : undefined), provider: row.label,
+        })));
+        renderWeatherStationList(stations, browser);
         for (const row of rows.filter(row => stationInventory[row.slug]?.stations.length)) {
           const item = document.createElement("li");
           const link = document.createElement("a");
@@ -185,6 +205,18 @@ async function updateInventory() {
           links.append(item);
         }
         inventory.append(links);
+        inventory.hidden = false;
+        inventory.previousElementSibling.hidden = true;
+        return;
+      }
+      if (slug === "eigene-wetterstation") {
+        const heading = document.querySelector("h1");
+        heading.textContent = statsEnglish ? "Own weather station" : "Eigene Wetterstation";
+        document.title = `${heading.textContent} · MO Apps`;
+        inventory.querySelector("h2").hidden = true;
+        inventory.querySelector("[data-weather-station-count]").textContent = statsEnglish
+          ? "No own weather station has been entered yet."
+          : "Hier ist noch keine eigene Wetterstation eingetragen.";
         inventory.hidden = false;
         inventory.previousElementSibling.hidden = true;
         return;
@@ -200,37 +232,27 @@ async function updateInventory() {
         const date = new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" })
           .format(new Date(stationData.archiveDate || stationData.date));
         description.textContent = statsEnglish
-          ? `${stationCount} station links · Catalogue as of ${date}`
-          : `${stationCount} Stationslinks · Katalogstand ${date}`;
+          ? `${stationCount} stations · Data as of ${date}`
+          : `${stationCount} Stationen · Datenstand ${date}`;
         if (stationData.attribution) {
           const credit = document.createElement("small");
-          credit.textContent = `${stationData.attribution} · ${stationData.licence}`;
+          credit.textContent = [stationData.attribution, stationData.licence].filter(Boolean).join(" · ");
+          if (stationData.source) {
+            const sourceLink = document.createElement("a");
+            sourceLink.href = stationData.source;
+            sourceLink.textContent = credit.textContent;
+            credit.replaceChildren(sourceLink);
+          }
           description.after(credit);
         }
-        renderWeatherStationList(stationData.stations, inventory.querySelector("[data-station-browser]"));
+        const stations = slug === "dwd" ? stationData.stations.map(station => ({ country: "DE", ...station })) : stationData.stations;
+        renderWeatherStationList(stations, inventory.querySelector("[data-station-browser]"));
       }
       inventory.hidden = false;
       inventory.previousElementSibling.hidden = true;
       return;
     }
 
-    const otherProviders = rows.filter(row => !stationInventory[row.slug]?.stations.length);
-    list.replaceChildren(...otherProviders.map(row => {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.textContent = row.label;
-      link.href = row.href;
-      item.append(link);
-      return item;
-    }));
-    list.hidden = !otherProviders.length;
-    inventory.querySelector("[data-other-weather]").hidden = !otherProviders.length;
-    const stationRows = rows.flatMap(row => {
-      const count = stationInventory[row.slug]?.stations.length;
-      if (!count) return [];
-      const qualifier = stationInventory[row.slug].archiveDate ? (statsEnglish ? " (catalogue)" : " (Katalog)") : "";
-      return [{ ...row, label: row.label + qualifier, count }];
-    });
     renderStatisticsCharts(inventory, stationRows, statsEnglish
       ? "Share of station locations listed here"
       : "Anteile der hier gelisteten Messstationen");

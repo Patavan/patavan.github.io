@@ -213,3 +213,29 @@ a.stats-value:is(:hover, :focus-visible) .stats-value-count { text-decoration: u
 }
 [data-inventory="apps"] [data-device="iPad"] { background: light-dark(#e3f3ed, #244c41); }
 [data-inventory="apps"] [data-device="Mac"] { background: light-dark(#f1e8fa, #48385f); }
+
+[data-station-browser] .station-controls {
+  padding: .8rem;
+  border-radius: .75rem;
+  background: light-dark(#eaf4fb, #263b52);
+}
+[data-station-browser] .station-link-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .55rem;
+}
+[data-station-browser] .station-link-list li {
+  padding: .65rem .8rem;
+  border: 1px solid light-dark(#cbdbea, #465d78);
+  border-radius: .6rem;
+  background: light-dark(#f4f8fc, #243347);
+}
+[data-station-browser] .station-link-list a {
+  padding: 0;
+  background: none;
+  font-weight: 650;
+}
+[data-station-browser] .station-link-list small {
+  display: block;
+  margin-block-start: .2rem;
+  overflow-wrap: anywhere;
+}
