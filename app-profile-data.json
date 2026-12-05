@@ -1,4 +1,35 @@
 {
+  "admobReview": {
+    "6756714261": {
+      "servingActive": true,
+      "impressionsConfirmed": true
+    },
+    "6756740747": {
+      "servingActive": true,
+      "impressionsConfirmed": true
+    },
+    "6757130543": {
+      "servingActive": true,
+      "impressionsConfirmed": true
+    },
+    "6757167781": {
+      "servingActive": true
+    },
+    "6757447441": {
+      "servingActive": true
+    },
+    "6832593111": {
+      "servingActive": true
+    },
+    "6837663229": {
+      "servingActive": true,
+      "impressionsConfirmed": true
+    },
+    "6838931323": {
+      "servingActive": true,
+      "impressionsConfirmed": true
+    }
+  },
   "verifiedOn": "2026-12-05",
   "showcases": {
     "6838522927": {
@@ -15,12 +46,6 @@
         }
       ],
       "macstories": [
-        {
-          "status": "submitted",
-          "date": "2026-12-05"
-        }
-      ],
-      "mac-and-i": [
         {
           "status": "submitted",
           "date": "2026-12-05"
@@ -45,12 +70,6 @@
           "status": "submitted",
           "date": "2026-12-05"
         }
-      ],
-      "mac-and-i": [
-        {
-          "status": "submitted",
-          "date": "2026-12-05"
-        }
       ]
     },
     "6837663229": {
@@ -67,12 +86,6 @@
         }
       ],
       "macstories": [
-        {
-          "status": "submitted",
-          "date": "2026-12-05"
-        }
-      ],
-      "mac-and-i": [
         {
           "status": "submitted",
           "date": "2026-12-05"
@@ -97,12 +110,6 @@
           "status": "submitted",
           "date": "2026-12-05"
         }
-      ],
-      "mac-and-i": [
-        {
-          "status": "submitted",
-          "date": "2026-12-05"
-        }
       ]
     },
     "6757167781": {
@@ -119,12 +126,6 @@
         }
       ],
       "macstories": [
-        {
-          "status": "submitted",
-          "date": "2026-12-05"
-        }
-      ],
-      "mac-and-i": [
         {
           "status": "submitted",
           "date": "2026-12-05"
@@ -149,12 +150,6 @@
           "status": "submitted",
           "date": "2026-12-05"
         }
-      ],
-      "mac-and-i": [
-        {
-          "status": "submitted",
-          "date": "2026-12-05"
-        }
       ]
     },
     "6807682140": {
@@ -171,12 +166,6 @@
         }
       ],
       "macstories": [
-        {
-          "status": "submitted",
-          "date": "2026-12-05"
-        }
-      ],
-      "mac-and-i": [
         {
           "status": "submitted",
           "date": "2026-12-05"
@@ -201,12 +190,6 @@
           "status": "submitted",
           "date": "2026-12-05"
         }
-      ],
-      "mac-and-i": [
-        {
-          "status": "submitted",
-          "date": "2026-12-05"
-        }
       ]
     },
     "6756740747": {
@@ -223,12 +206,6 @@
         }
       ],
       "macstories": [
-        {
-          "status": "submitted",
-          "date": "2026-12-05"
-        }
-      ],
-      "mac-and-i": [
         {
           "status": "submitted",
           "date": "2026-12-05"
@@ -253,12 +230,6 @@
           "status": "submitted",
           "date": "2026-12-05"
         }
-      ],
-      "mac-and-i": [
-        {
-          "status": "submitted",
-          "date": "2026-12-05"
-        }
       ]
     },
     "6756714261": {
@@ -279,12 +250,6 @@
           "status": "submitted",
           "date": "2026-12-05"
         }
-      ],
-      "mac-and-i": [
-        {
-          "status": "submitted",
-          "date": "2026-12-05"
-        }
       ]
     },
     "6832593111": {
@@ -301,12 +266,6 @@
         }
       ],
       "macstories": [
-        {
-          "status": "submitted",
-          "date": "2026-12-05"
-        }
-      ],
-      "mac-and-i": [
         {
           "status": "submitted",
           "date": "2026-12-05"

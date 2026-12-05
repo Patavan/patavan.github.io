@@ -99,6 +99,39 @@
     return time;
   }
 
+  function renderAdvertising(ads, review) {
+    const advertising = section(t("Werbung", "Advertising"), "advertising");
+    const provider = ads.provider?.[language] || (review?.servingActive ? "Google AdMob" : "");
+    const placement = ads.description?.[language];
+    const liveState = ads.adFree ? "excluded" : (review?.impressionsConfirmed ? "confirmed" : ads.deliveryState || "pending");
+    const deviceState = ads.adFree ? "excluded" : ads.deviceTestState || "pending";
+    const delivery = {
+      excluded: t("Entfällt laut Store-Angabe", "Not applicable according to the store"),
+      confirmed: t("Anzeigenimpressionen in AdMob bestätigt", "Ad impressions confirmed in AdMob"),
+      failed: t("Fehler bei der Auslieferung bestätigt", "Ad delivery issue confirmed"),
+      pending: t("Echte Anzeigeneinblendungen noch nicht bestätigt", "Live ad impressions not yet confirmed"),
+    };
+    const deviceTest = {
+      excluded: t("Entfällt laut Store-Angabe", "Not applicable according to the store"),
+      confirmed: t("Platzierung und Freigabe auf einem Gerät geprüft", "Placement and consent checked on a device"),
+      failed: t("Bei der Geräteprüfung fehlgeschlagen", "Failed during device testing"),
+      pending: t("Auf einem Gerät noch nicht geprüft", "Not yet tested on a device"),
+    };
+    advertising.append(fields([
+      [t("Einbau und Platzierung", "Integration and placement"), placement || unknown,
+        ads.adFree ? "excluded" : ads.placementVerified ? "confirmed" : "pending"],
+      [t("Werbeanbieter", "Ad provider"), provider || unknown,
+        ads.adFree ? "excluded" : provider ? "confirmed" : "pending"],
+      [t("AdMob-Freigabe", "AdMob approval"),
+        ads.adFree ? t("Entfällt", "Not applicable") : review?.servingActive
+          ? t("Überprüft · Anzeigenbereitstellung aktiv", "Reviewed · Ad serving active")
+          : t("Noch nicht bestätigt", "Not yet confirmed"),
+        ads.adFree ? "excluded" : review?.servingActive ? "confirmed" : "pending"],
+      [t("Gerätetest", "Device test"), deviceTest[deviceState], deviceState],
+      [t("Live-Auslieferung", "Live ad delivery"), delivery[liveState], liveState],
+    ]));
+  }
+
   async function renderShowcases(records, load) {
     const panel = section(t("App-Vorstellungen", "App showcases"), "showcases");
     try {
@@ -152,7 +185,7 @@
       if (!response.ok) throw new Error("App catalog unavailable");
       return response.json();
     };
-    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=ad-delivery-status")]);
+    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=admob-review")]);
     const app = catalog.apps.find(record => record.id === id);
     const profile = Object.hasOwn(data.apps, id) ? data.apps[id] : null;
     if (!app || !profile) {
@@ -178,6 +211,7 @@
         : t("Im Apple App Store öffnen", "Open in the Apple App Store");
       store.append(link(storeLabel, entry.url, "app-profile-store"));
       content.append(details, store);
+      renderAdvertising({}, data.admobReview?.[id]);
       await renderShowcases(data.showcases?.[id], load);
       status.textContent = "";
       return;
@@ -244,32 +278,7 @@
       pricing.append(note);
     }
 
-    const advertising = section(t("Werbung", "Advertising"), "advertising");
-    const ads = profile.advertising;
-    const provider = ads.provider[language];
-    const placement = ads.description[language];
-    const liveState = ads.adFree ? "excluded" : ads.deliveryState || "pending";
-    const deviceState = ads.adFree ? "excluded" : ads.deviceTestState || "pending";
-    const delivery = {
-      excluded: t("Entfällt laut Store-Angabe", "Not applicable according to the store"),
-      confirmed: t("Anzeigenimpressionen in AdMob bestätigt", "Ad impressions confirmed in AdMob"),
-      failed: t("Fehler bei der Auslieferung bestätigt", "Ad delivery issue confirmed"),
-      pending: t("Echte Anzeigeneinblendungen noch nicht bestätigt", "Live ad impressions not yet confirmed"),
-    };
-    const deviceTest = {
-      excluded: t("Entfällt laut Store-Angabe", "Not applicable according to the store"),
-      confirmed: t("Platzierung und Freigabe auf einem Gerät geprüft", "Placement and consent checked on a device"),
-      failed: t("Bei der Geräteprüfung fehlgeschlagen", "Failed during device testing"),
-      pending: t("Auf einem Gerät noch nicht geprüft", "Not yet tested on a device"),
-    };
-    advertising.append(fields([
-      [t("Einbau und Platzierung", "Integration and placement"), placement || unknown,
-        ads.adFree ? "excluded" : ads.placementVerified ? "confirmed" : "pending"],
-      [t("Werbeanbieter", "Ad provider"), provider || unknown,
-        ads.adFree ? "excluded" : provider ? "confirmed" : "pending"],
-      [t("Gerätetest", "Device test"), deviceTest[deviceState], deviceState],
-      [t("Live-Auslieferung", "Live ad delivery"), delivery[liveState], liveState],
-    ]));
+    renderAdvertising(profile.advertising, data.admobReview?.[id]);
 
     const history = section(t("Versionen im Apple App Store", "Versions in the Apple App Store"), "history");
     const timeline = element("ul", "", "app-profile-history");
