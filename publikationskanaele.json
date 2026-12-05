@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Apple App Store",
+    "description": {
+      "de": "App-Veröffentlichungen und Updates von Michael Orend",
+      "en": "App releases and updates by Michael Orend"
+    },
+    "url": "https://apps.apple.com/de/developer/michael-orend/id1862457810"
+  },
+  {
+    "name": "MO Apps Newsfeed",
+    "description": {
+      "de": "Neuigkeiten, Veröffentlichungen und Änderungen",
+      "en": "News, releases and changes"
+    },
+    "url": "/newsfeed.html",
+    "urlEn": "/newsfeed.en.html"
+  },
+  {
+    "name": "GitHub",
+    "description": {
+      "de": "Öffentliches Projekt der MO-Apps-Website",
+      "en": "Public project for the MO Apps website"
+    },
+    "url": "https://github.com/Patavan/patavan.github.io"
+  }
+]

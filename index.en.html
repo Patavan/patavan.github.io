@@ -530,8 +530,18 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-development a[href*="/funktionsumfang"] {
   --tile-icon-color: light-dark(#237543, #83df9e);
 }
+.group-publishing-channels {
+  --accent: light-dark(#7a3656, #eea8c9);
+  --tint: light-dark(#f8e9da, #483044);
+  background: linear-gradient(120deg, light-dark(#ecc8de, #472842), light-dark(#faecd5, #493623));
+}
+.group-publishing-channels a {
+  --tile-icon-color: light-dark(#973c69, #ffadd3);
+  --action-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2016V3m-4%204%204-4%204%204M4%2013v7h16v-7%22%2F%3E%3Cpath%20d%3D%22M4%208h1m14%200h1%22%2F%3E%3C%2Fsvg%3E");
+}
 </style>
 <link rel="stylesheet" href="/home-tile-icons.css?v=2">
+<script src="/publikationskanaele.js" defer></script>
 <script src="/tile-counts.js?v=statistics-timestamps" defer></script>
 <script src="/site-footer.js?v=localized-1" defer></script>
 </head>
@@ -566,6 +576,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <a href="#haltung">Our values</a>
       <a href="#musikpartner">Music partner</a>
       <a href="#werbepartner">Advertising</a>
+      <a href="#publikationskanaele">Publishing channels</a>
       <a href="#medien">Media</a>
       <a href="#quellen">Sources</a>
       <a href="#karten">Maps &amp; geography</a>
@@ -681,6 +692,12 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   <ul>
     <li><a href="/werbung.en.html">Advertising in MO Apps</a></li>
   </ul>
+  </section>
+  <section class="link-group group-publishing-channels" id="publikationskanaele" tabindex="-1">
+    <h2>Publishing channels</h2>
+    <ul>
+      <li><a class="has-tile-count" href="/publikationskanaele.en.html">Where we publish<span class="tile-count" data-publishing-count>–</span></a></li>
+    </ul>
   </section>
   <section class="link-group group-gallery" id="medien" tabindex="-1">
   <h2>Media</h2>
