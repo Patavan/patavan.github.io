@@ -137,3 +137,51 @@
   border: 1px solid var(--status-border);
   border-radius: .55rem;
 }
+
+/* Price cards keep labels, amounts and verification aligned across each row. */
+.app-profile-section[data-theme="pricing"] .app-profile-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .75rem;
+}
+.app-profile-section[data-theme="pricing"] [data-state="confirmed"] {
+  --price-accent: light-dark(#38744f, #a4d8ac);
+  --price-surface: light-dark(#f6fbf7, #253b31);
+  grid-template-rows: 1fr auto auto;
+  gap: .5rem;
+  padding: .85rem;
+  border-color: color-mix(in srgb, var(--price-accent) 35%, transparent);
+  border-block-start: .2rem solid var(--price-accent);
+  background: linear-gradient(155deg, var(--price-surface), light-dark(#fff, #202c33));
+  color: inherit;
+}
+.app-profile-section[data-theme="pricing"] [data-state="confirmed"]:nth-child(4n + 2) {
+  --price-accent: light-dark(#286d81, #8fd6e5);
+  --price-surface: light-dark(#eff9fb, #233b45);
+}
+.app-profile-section[data-theme="pricing"] [data-state="confirmed"]:nth-child(4n + 3) {
+  --price-accent: light-dark(#5c4696, #c8b3f4);
+  --price-surface: light-dark(#f6f2fd, #362e49);
+}
+.app-profile-section[data-theme="pricing"] [data-state="confirmed"]:nth-child(4n + 4) {
+  --price-accent: light-dark(#8a551d, #ebc28a);
+  --price-surface: light-dark(#fff6e8, #44362d);
+}
+.app-profile-section[data-theme="pricing"] dt { align-self: start; }
+.app-profile-section[data-theme="pricing"] dd:first-of-type {
+  color: var(--price-accent);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.app-profile-section[data-theme="pricing"] .app-profile-status-chip {
+  margin: 0;
+  background: var(--status-bg);
+  color: var(--status-text);
+}
+@supports (grid-template-rows: subgrid) {
+  .app-profile-section[data-theme="pricing"] [data-state="confirmed"] {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
