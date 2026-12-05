@@ -132,3 +132,6 @@
 .traffic-map-legend li:nth-child(4)::before { background:var(--map-3); }
 .traffic-map-legend li:nth-child(5)::before { background:var(--map-4); }
 .traffic-world-map [role=status]:empty { display:none; }
+
+#traffic-country-bars .traffic-bars { max-inline-size: none; }
+#traffic-country-bars .stats-chart-track { block-size: .65rem; }

@@ -14,6 +14,7 @@
   const to = section.querySelector("#overview-to");
   const status = section.querySelector("[role=status]");
   const content = section.querySelector("[data-overview-charts]");
+  const countryBars = section.querySelector("#traffic-country-bars");
   const endpoint = section.dataset.trafficOverview;
   const unknown = t("Unbekannt", "Unknown");
   const weekdays = t(["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
@@ -127,7 +128,6 @@
       chart(t("Tageszeiten", "Times of day"), periods),
       chart(t("Aufrufe je Datum", "Views by date"), data.dates.map(row =>
         ({...row, label: dates.format(new Date(row.label + "T00:00:00Z"))}))),
-      chart(t("Länder", "Countries"), countries),
       chart(t("Kontinente", "Continents"), continents),
       chart(t("Neue und wiederkehrende Browser", "New and returning browsers"),
         data.browsers.map(row => ({...row, label: browserNames[row.label]})), {
@@ -137,6 +137,7 @@
       chart(t("Einstieg über Apps", "App entry"),
         data.sources.map(row => ({...row, label: sourceNames[row.label] ?? sourceNames.unknown})))
     );
+    countryBars.replaceChildren(chart(t("Aufrufe und Anteil je Land", "Views and share by country"), countries));
   }
 
   let sequence = 0;
