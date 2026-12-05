@@ -41,7 +41,7 @@ async function loadTileCounts() {
 }
 
 async function loadFeedCount() {
-  const response = await fetch("/rss-verzeichnis.json?v=2");
+  const response = await fetch("/rss-verzeichnis.json?v=official-feeds");
   if (!response.ok) return;
   const publishers = await response.json();
   const total = publishers.reduce((sum, publisher) => sum +
