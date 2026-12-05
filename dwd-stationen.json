@@ -1,0 +1,3534 @@
+{
+  "date": "2026-12-04",
+  "checkedAt": "2026-12-05T14:48:33+00:00",
+  "stations": [
+    {
+      "id": "00044",
+      "name": "Großenkneten",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gro%C3%9Fenkneten+Niedersachsen"
+    },
+    {
+      "id": "00073",
+      "name": "Aldersbach-Kramersepp",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Aldersbach-Kramersepp+Bayern"
+    },
+    {
+      "id": "00078",
+      "name": "Alfhausen",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Alfhausen+Niedersachsen"
+    },
+    {
+      "id": "00091",
+      "name": "Alsfeld-Eifa",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Alsfeld-Eifa+Hessen"
+    },
+    {
+      "id": "00096",
+      "name": "Neuruppin-Alt Ruppin",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Neuruppin-Alt+Ruppin+Brandenburg"
+    },
+    {
+      "id": "00102",
+      "name": "Leuchtturm Alte Weser",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Leuchtturm+Alte+Weser+Niedersachsen"
+    },
+    {
+      "id": "00125",
+      "name": "Altenstadt",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Altenstadt+Bayern"
+    },
+    {
+      "id": "00131",
+      "name": "Geringswalde-Altgeringswalde",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Geringswalde-Altgeringswalde+Sachsen"
+    },
+    {
+      "id": "00142",
+      "name": "Altomünster-Pipinsried",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Altom%C3%BCnster-Pipinsried+Bayern"
+    },
+    {
+      "id": "00150",
+      "name": "Alzey",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Alzey+Rheinland-Pfalz"
+    },
+    {
+      "id": "00151",
+      "name": "Amberg-Unterammersricht",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Amberg-Unterammersricht+Bayern"
+    },
+    {
+      "id": "00154",
+      "name": "Amerang-Pfaffing",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Amerang-Pfaffing+Bayern"
+    },
+    {
+      "id": "00161",
+      "name": "Andernach",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Andernach+Rheinland-Pfalz"
+    },
+    {
+      "id": "00164",
+      "name": "Angermünde",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Angerm%C3%BCnde+Brandenburg"
+    },
+    {
+      "id": "00167",
+      "name": "Anklam",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Anklam+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "00183",
+      "name": "Arkona",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Arkona+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "00191",
+      "name": "Arnstein-Müdesheim",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Arnstein-M%C3%BCdesheim+Bayern"
+    },
+    {
+      "id": "00198",
+      "name": "Artern",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Artern+Th%C3%BCringen"
+    },
+    {
+      "id": "00217",
+      "name": "Attenkam",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Attenkam+Bayern"
+    },
+    {
+      "id": "00222",
+      "name": "Aue",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Aue+Sachsen"
+    },
+    {
+      "id": "00232",
+      "name": "Augsburg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Augsburg+Bayern"
+    },
+    {
+      "id": "00257",
+      "name": "Baden-Baden-Geroldsau",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Baden-Baden-Geroldsau+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "00259",
+      "name": "Müllheim",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=M%C3%BCllheim+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "00282",
+      "name": "Bamberg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bamberg+Bayern"
+    },
+    {
+      "id": "00294",
+      "name": "Barsinghausen-Hohenbostel",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Barsinghausen-Hohenbostel+Niedersachsen"
+    },
+    {
+      "id": "00298",
+      "name": "Barth",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Barth+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "00303",
+      "name": "Baruth",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Baruth+Brandenburg"
+    },
+    {
+      "id": "00314",
+      "name": "Kubschütz, Kr. Bautzen",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kubsch%C3%BCtz%2C+Kr.+Bautzen+Sachsen"
+    },
+    {
+      "id": "00320",
+      "name": "Heinersreuth-Vollhof",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Heinersreuth-Vollhof+Bayern"
+    },
+    {
+      "id": "00330",
+      "name": "Oberzent-Beerfelden",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Oberzent-Beerfelden+Hessen"
+    },
+    {
+      "id": "00342",
+      "name": "Belm",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Belm+Niedersachsen"
+    },
+    {
+      "id": "00368",
+      "name": "Bergen",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bergen+Niedersachsen"
+    },
+    {
+      "id": "00377",
+      "name": "Bergzabern, Bad",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bergzabern%2C+Bad+Rheinland-Pfalz"
+    },
+    {
+      "id": "00379",
+      "name": "Berka, Bad (Flugplatz)",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Berka%2C+Bad+%28Flugplatz%29+Th%C3%BCringen"
+    },
+    {
+      "id": "00390",
+      "name": "Berleburg, Bad-Stünzel",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Berleburg%2C+Bad-St%C3%BCnzel+Nordrhein-Westfalen"
+    },
+    {
+      "id": "00400",
+      "name": "Berlin-Buch",
+      "region": "Berlin",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Berlin-Buch+Berlin"
+    },
+    {
+      "id": "00403",
+      "name": "Berlin-Dahlem (FU)",
+      "region": "Berlin",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Berlin-Dahlem+%28FU%29+Berlin"
+    },
+    {
+      "id": "00420",
+      "name": "Berlin-Marzahn",
+      "region": "Berlin",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Berlin-Marzahn+Berlin"
+    },
+    {
+      "id": "00427",
+      "name": "Berlin Brandenburg",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Berlin+Brandenburg+Brandenburg"
+    },
+    {
+      "id": "00433",
+      "name": "Berlin-Tempelhof",
+      "region": "Berlin",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Berlin-Tempelhof+Berlin"
+    },
+    {
+      "id": "00445",
+      "name": "Bernburg/Saale (Nord)",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bernburg%2FSaale+%28Nord%29+Sachsen-Anhalt"
+    },
+    {
+      "id": "00460",
+      "name": "Berus",
+      "region": "Saarland",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Berus+Saarland"
+    },
+    {
+      "id": "00535",
+      "name": "Blankenrath",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Blankenrath+Rheinland-Pfalz"
+    },
+    {
+      "id": "00555",
+      "name": "Bochum",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bochum+Nordrhein-Westfalen"
+    },
+    {
+      "id": "00591",
+      "name": "Boizenburg",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Boizenburg+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "00596",
+      "name": "Boltenhagen",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Boltenhagen+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "00603",
+      "name": "Königswinter-Heiderhof",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=K%C3%B6nigswinter-Heiderhof+Nordrhein-Westfalen"
+    },
+    {
+      "id": "00617",
+      "name": "Borken in Westfalen",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Borken+in+Westfalen+Nordrhein-Westfalen"
+    },
+    {
+      "id": "00656",
+      "name": "Braunlage",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Braunlage+Niedersachsen"
+    },
+    {
+      "id": "00662",
+      "name": "Braunschweig",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Braunschweig+Niedersachsen"
+    },
+    {
+      "id": "00691",
+      "name": "Bremen",
+      "region": "Bremen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bremen+Bremen"
+    },
+    {
+      "id": "00701",
+      "name": "Bremerhaven",
+      "region": "Bremen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bremerhaven+Bremen"
+    },
+    {
+      "id": "00704",
+      "name": "Bremervörde",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bremerv%C3%B6rde+Niedersachsen"
+    },
+    {
+      "id": "00722",
+      "name": "Brocken",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Brocken+Sachsen-Anhalt"
+    },
+    {
+      "id": "00755",
+      "name": "Buchen, Kr. Neckar-Odenwald",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Buchen%2C+Kr.+Neckar-Odenwald+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "00757",
+      "name": "Buchenbach",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Buchenbach+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "00760",
+      "name": "Rosengarten-Klecken",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Rosengarten-Klecken+Niedersachsen"
+    },
+    {
+      "id": "00766",
+      "name": "Büchel-Alflen",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=B%C3%BCchel-Alflen+Rheinland-Pfalz"
+    },
+    {
+      "id": "00769",
+      "name": "Bückeburg",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=B%C3%BCckeburg+Niedersachsen"
+    },
+    {
+      "id": "00817",
+      "name": "Burgwald-Bottendorf",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Burgwald-Bottendorf+Hessen"
+    },
+    {
+      "id": "00840",
+      "name": "Carlsfeld",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Carlsfeld+Sachsen"
+    },
+    {
+      "id": "00850",
+      "name": "Celle",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Celle+Niedersachsen"
+    },
+    {
+      "id": "00853",
+      "name": "Chemnitz",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Chemnitz+Sachsen"
+    },
+    {
+      "id": "00856",
+      "name": "Chieming",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Chieming+Bayern"
+    },
+    {
+      "id": "00860",
+      "name": "Algermissen-Groß Lobke",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Algermissen-Gro%C3%9F+Lobke+Niedersachsen"
+    },
+    {
+      "id": "00867",
+      "name": "Lautertal-Oberlauter",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lautertal-Oberlauter+Bayern"
+    },
+    {
+      "id": "00880",
+      "name": "Cottbus",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Cottbus+Brandenburg"
+    },
+    {
+      "id": "00891",
+      "name": "Cuxhaven",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Cuxhaven+Niedersachsen"
+    },
+    {
+      "id": "00896",
+      "name": "Dachwig",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Dachwig+Th%C3%BCringen"
+    },
+    {
+      "id": "00917",
+      "name": "Darmstadt",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Darmstadt+Hessen"
+    },
+    {
+      "id": "00953",
+      "name": "Deuselbach",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Deuselbach+Rheinland-Pfalz"
+    },
+    {
+      "id": "00954",
+      "name": "UFS Deutsche Bucht",
+      "region": "Hamburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=UFS+Deutsche+Bucht+Hamburg"
+    },
+    {
+      "id": "00963",
+      "name": "Diepholz",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Diepholz+Niedersachsen"
+    },
+    {
+      "id": "00983",
+      "name": "Dillingen/Donau-Fristingen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Dillingen%2FDonau-Fristingen+Bayern"
+    },
+    {
+      "id": "00991",
+      "name": "Dippoldiswalde-Reinberg",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Dippoldiswalde-Reinberg+Sachsen"
+    },
+    {
+      "id": "01001",
+      "name": "Doberlug-Kirchhain",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Doberlug-Kirchhain+Brandenburg"
+    },
+    {
+      "id": "01048",
+      "name": "Dresden-Klotzsche",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Dresden-Klotzsche+Sachsen"
+    },
+    {
+      "id": "01050",
+      "name": "Dresden-Hosterwitz",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Dresden-Hosterwitz+Sachsen"
+    },
+    {
+      "id": "01052",
+      "name": "Möckern-Drewitz",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=M%C3%B6ckern-Drewitz+Sachsen-Anhalt"
+    },
+    {
+      "id": "01072",
+      "name": "Dürkheim, Bad",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=D%C3%BCrkheim%2C+Bad+Rheinland-Pfalz"
+    },
+    {
+      "id": "01078",
+      "name": "Düsseldorf",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=D%C3%BCsseldorf+Nordrhein-Westfalen"
+    },
+    {
+      "id": "01103",
+      "name": "Ebersberg-Halbing",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ebersberg-Halbing+Bayern"
+    },
+    {
+      "id": "01107",
+      "name": "Ebrach",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ebrach+Bayern"
+    },
+    {
+      "id": "01161",
+      "name": "Eichstätt-Landershofen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Eichst%C3%A4tt-Landershofen+Bayern"
+    },
+    {
+      "id": "01197",
+      "name": "Ellwangen-Rindelbach",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ellwangen-Rindelbach+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "01200",
+      "name": "Elpersbüttel",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Elpersb%C3%BCttel+Schleswig-Holstein"
+    },
+    {
+      "id": "01207",
+      "name": "Elster, Bad-Sohl",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Elster%2C+Bad-Sohl+Sachsen"
+    },
+    {
+      "id": "01214",
+      "name": "Elzach-Fisnacht",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Elzach-Fisnacht+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "01224",
+      "name": "Emmendingen-Mundingen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Emmendingen-Mundingen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "01228",
+      "name": "UFS TW Ems",
+      "region": "Hamburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=UFS+TW+Ems+Hamburg"
+    },
+    {
+      "id": "01246",
+      "name": "Ennigerloh-Ostenfelde",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ennigerloh-Ostenfelde+Nordrhein-Westfalen"
+    },
+    {
+      "id": "01255",
+      "name": "Eppingen-Elsenz",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Eppingen-Elsenz+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "01262",
+      "name": "München-Flughafen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=M%C3%BCnchen-Flughafen+Bayern"
+    },
+    {
+      "id": "01266",
+      "name": "Erfde",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Erfde+Schleswig-Holstein"
+    },
+    {
+      "id": "01270",
+      "name": "Erfurt-Weimar",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Erfurt-Weimar+Th%C3%BCringen"
+    },
+    {
+      "id": "01279",
+      "name": "Möhrendorf-Kleinseebach",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=M%C3%B6hrendorf-Kleinseebach+Bayern"
+    },
+    {
+      "id": "01297",
+      "name": "Eschwege",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Eschwege+Hessen"
+    },
+    {
+      "id": "01300",
+      "name": "Eslohe",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Eslohe+Nordrhein-Westfalen"
+    },
+    {
+      "id": "01303",
+      "name": "Essen-Bredeney",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Essen-Bredeney+Nordrhein-Westfalen"
+    },
+    {
+      "id": "01327",
+      "name": "Weilerswist-Lommersum",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Weilerswist-Lommersum+Nordrhein-Westfalen"
+    },
+    {
+      "id": "01332",
+      "name": "Falkenberg,Kr.Rottal-Inn",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Falkenberg%2CKr.Rottal-Inn+Bayern"
+    },
+    {
+      "id": "01339",
+      "name": "Faßberg",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Fa%C3%9Fberg+Niedersachsen"
+    },
+    {
+      "id": "01346",
+      "name": "Feldberg/Schwarzwald",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Feldberg%2FSchwarzwald+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "01357",
+      "name": "Fichtelberg/Oberfranken-Hüttstadl",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Fichtelberg%2FOberfranken-H%C3%BCttstadl+Bayern"
+    },
+    {
+      "id": "01358",
+      "name": "Fichtelberg",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Fichtelberg+Sachsen"
+    },
+    {
+      "id": "01411",
+      "name": "Birx/Rhön",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Birx%2FRh%C3%B6n+Th%C3%BCringen"
+    },
+    {
+      "id": "01420",
+      "name": "Frankfurt/Main",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Frankfurt%2FMain+Hessen"
+    },
+    {
+      "id": "01424",
+      "name": "Frankfurt/Main-Westend",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Frankfurt%2FMain-Westend+Hessen"
+    },
+    {
+      "id": "01443",
+      "name": "Freiburg",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Freiburg+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "01451",
+      "name": "Freiburg/Elbe",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Freiburg%2FElbe+Niedersachsen"
+    },
+    {
+      "id": "01468",
+      "name": "Freudenstadt",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Freudenstadt+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "01503",
+      "name": "Friesoythe-Altenoythe",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Friesoythe-Altenoythe+Niedersachsen"
+    },
+    {
+      "id": "01504",
+      "name": "Fritzlar/Eder",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Fritzlar%2FEder+Hessen"
+    },
+    {
+      "id": "01526",
+      "name": "Fulda-Horas",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Fulda-Horas+Hessen"
+    },
+    {
+      "id": "01544",
+      "name": "Gardelegen",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gardelegen+Sachsen-Anhalt"
+    },
+    {
+      "id": "01550",
+      "name": "Garmisch-Partenkirchen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Garmisch-Partenkirchen+Bayern"
+    },
+    {
+      "id": "01572",
+      "name": "Geilenkirchen-Neutevern",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Geilenkirchen-Neutevern+Nordrhein-Westfalen"
+    },
+    {
+      "id": "01580",
+      "name": "Geisenheim",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Geisenheim+Hessen"
+    },
+    {
+      "id": "01584",
+      "name": "Geisingen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Geisingen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "01587",
+      "name": "Gelbelsee",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gelbelsee+Bayern"
+    },
+    {
+      "id": "01590",
+      "name": "Geldern-Walbeck",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Geldern-Walbeck+Nordrhein-Westfalen"
+    },
+    {
+      "id": "01602",
+      "name": "Ohlsbach",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ohlsbach+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "01605",
+      "name": "Genthin",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Genthin+Sachsen-Anhalt"
+    },
+    {
+      "id": "01612",
+      "name": "Gera-Leumnitz",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gera-Leumnitz+Th%C3%BCringen"
+    },
+    {
+      "id": "01639",
+      "name": "Gießen/Wettenberg",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gie%C3%9Fen%2FWettenberg+Hessen"
+    },
+    {
+      "id": "01645",
+      "name": "Gilserberg-Moischeid",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gilserberg-Moischeid+Hessen"
+    },
+    {
+      "id": "01666",
+      "name": "Glücksburg-Meierwik",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gl%C3%BCcksburg-Meierwik+Schleswig-Holstein"
+    },
+    {
+      "id": "01684",
+      "name": "Görlitz",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=G%C3%B6rlitz+Sachsen"
+    },
+    {
+      "id": "01691",
+      "name": "Göttingen",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=G%C3%B6ttingen+Niedersachsen"
+    },
+    {
+      "id": "01694",
+      "name": "Goldberg",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Goldberg+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "01721",
+      "name": "Gräfenberg-Kasberg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gr%C3%A4fenberg-Kasberg+Bayern"
+    },
+    {
+      "id": "01735",
+      "name": "Grainet-Rehberg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Grainet-Rehberg+Bayern"
+    },
+    {
+      "id": "01736",
+      "name": "Grambek",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Grambek+Schleswig-Holstein"
+    },
+    {
+      "id": "01757",
+      "name": "Greifswald",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Greifswald+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "01759",
+      "name": "Greifswalder Oie",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Greifswalder+Oie+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "01766",
+      "name": "Münster/Osnabrück",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=M%C3%BCnster%2FOsnabr%C3%BCck+Nordrhein-Westfalen"
+    },
+    {
+      "id": "01792",
+      "name": "Groß Berßen",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gro%C3%9F+Ber%C3%9Fen+Niedersachsen"
+    },
+    {
+      "id": "01803",
+      "name": "Sanitz-Groß Lüsewitz",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Sanitz-Gro%C3%9F+L%C3%BCsewitz+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "01832",
+      "name": "Großer Arber",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gro%C3%9Fer+Arber+Bayern"
+    },
+    {
+      "id": "01863",
+      "name": "Gründau-Breitenborn",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gr%C3%BCndau-Breitenborn+Hessen"
+    },
+    {
+      "id": "01869",
+      "name": "Grünow",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gr%C3%BCnow+Brandenburg"
+    },
+    {
+      "id": "01886",
+      "name": "Günzburg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=G%C3%BCnzburg+Bayern"
+    },
+    {
+      "id": "01964",
+      "name": "Olsdorf",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Olsdorf+Rheinland-Pfalz"
+    },
+    {
+      "id": "01975",
+      "name": "Hamburg-Fuhlsbüttel",
+      "region": "Hamburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hamburg-Fuhlsb%C3%BCttel+Hamburg"
+    },
+    {
+      "id": "01981",
+      "name": "Hamburg-Neuwiedenthal",
+      "region": "Hamburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hamburg-Neuwiedenthal+Hamburg"
+    },
+    {
+      "id": "02014",
+      "name": "Hannover",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hannover+Niedersachsen"
+    },
+    {
+      "id": "02023",
+      "name": "Harburg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Harburg+Bayern"
+    },
+    {
+      "id": "02039",
+      "name": "Harzburg, Bad",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Harzburg%2C+Bad+Niedersachsen"
+    },
+    {
+      "id": "02044",
+      "name": "Harzgerode",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Harzgerode+Sachsen-Anhalt"
+    },
+    {
+      "id": "02074",
+      "name": "Hechingen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hechingen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "02110",
+      "name": "Heinsberg-Schleiden",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Heinsberg-Schleiden+Nordrhein-Westfalen"
+    },
+    {
+      "id": "02115",
+      "name": "Helgoland",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Helgoland+Schleswig-Holstein"
+    },
+    {
+      "id": "02171",
+      "name": "Hersfeld, Bad",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hersfeld%2C+Bad+Hessen"
+    },
+    {
+      "id": "02174",
+      "name": "Herzberg",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Herzberg+Niedersachsen"
+    },
+    {
+      "id": "02201",
+      "name": "Hiddensee-Vitte",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hiddensee-Vitte+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "02211",
+      "name": "Hilgenroth",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hilgenroth+Rheinland-Pfalz"
+    },
+    {
+      "id": "02252",
+      "name": "Bertsdorf-Hörnitz",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bertsdorf-H%C3%B6rnitz+Sachsen"
+    },
+    {
+      "id": "02261",
+      "name": "Hof",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hof+Bayern"
+    },
+    {
+      "id": "02290",
+      "name": "Hohenpeißenberg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hohenpei%C3%9Fenberg+Bayern"
+    },
+    {
+      "id": "02303",
+      "name": "Hohn",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hohn+Schleswig-Holstein"
+    },
+    {
+      "id": "02306",
+      "name": "Hohwacht",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hohwacht+Schleswig-Holstein"
+    },
+    {
+      "id": "02315",
+      "name": "Holzdorf-Bernsdorf",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Holzdorf-Bernsdorf+Brandenburg"
+    },
+    {
+      "id": "02319",
+      "name": "Holzkirchen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Holzkirchen+Bayern"
+    },
+    {
+      "id": "02323",
+      "name": "Bevern, Kr. Holzminden",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bevern%2C+Kr.+Holzminden+Niedersachsen"
+    },
+    {
+      "id": "02362",
+      "name": "Hümmerich",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=H%C3%BCmmerich+Rheinland-Pfalz"
+    },
+    {
+      "id": "02385",
+      "name": "Idar-Oberstein",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Idar-Oberstein+Rheinland-Pfalz"
+    },
+    {
+      "id": "02410",
+      "name": "Ingolstadt-Manching",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ingolstadt-Manching+Bayern"
+    },
+    {
+      "id": "02429",
+      "name": "Itzehoe",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Itzehoe+Schleswig-Holstein"
+    },
+    {
+      "id": "02437",
+      "name": "Schleswig-Jagel",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schleswig-Jagel+Schleswig-Holstein"
+    },
+    {
+      "id": "02444",
+      "name": "Jena (Sternwarte)",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Jena+%28Sternwarte%29+Th%C3%BCringen"
+    },
+    {
+      "id": "02480",
+      "name": "Kahl/Main",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kahl%2FMain+Bayern"
+    },
+    {
+      "id": "02483",
+      "name": "Kahler Asten",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kahler+Asten+Nordrhein-Westfalen"
+    },
+    {
+      "id": "02485",
+      "name": "Kaisersbach-Cronhütte",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kaisersbach-Cronh%C3%BCtte+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "02486",
+      "name": "Kaiserslautern",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kaiserslautern+Rheinland-Pfalz"
+    },
+    {
+      "id": "02497",
+      "name": "Kall-Sistig",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kall-Sistig+Nordrhein-Westfalen"
+    },
+    {
+      "id": "02559",
+      "name": "Kempten",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kempten+Bayern"
+    },
+    {
+      "id": "02564",
+      "name": "Kiel-Holtenau",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kiel-Holtenau+Schleswig-Holstein"
+    },
+    {
+      "id": "02575",
+      "name": "Kirchberg/Jagst-Herboldshausen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kirchberg%2FJagst-Herboldshausen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "02578",
+      "name": "Kirchdorf/Poel",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kirchdorf%2FPoel+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "02597",
+      "name": "Kissingen, Bad",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kissingen%2C+Bad+Bayern"
+    },
+    {
+      "id": "02600",
+      "name": "Kitzingen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kitzingen+Bayern"
+    },
+    {
+      "id": "02601",
+      "name": "Kleiner Feldberg/Taunus",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kleiner+Feldberg%2FTaunus+Hessen"
+    },
+    {
+      "id": "02618",
+      "name": "Kleiner Inselsberg",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kleiner+Inselsberg+Th%C3%BCringen"
+    },
+    {
+      "id": "02627",
+      "name": "Schipkau-Klettwitz",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schipkau-Klettwitz+Brandenburg"
+    },
+    {
+      "id": "02629",
+      "name": "Kleve",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kleve+Nordrhein-Westfalen"
+    },
+    {
+      "id": "02638",
+      "name": "Klippeneck",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Klippeneck+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "02641",
+      "name": "Klitzschen bei Torgau",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Klitzschen+bei+Torgau+Sachsen"
+    },
+    {
+      "id": "02667",
+      "name": "Köln/Bonn",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=K%C3%B6ln%2FBonn+Nordrhein-Westfalen"
+    },
+    {
+      "id": "02680",
+      "name": "Königshofen, Bad",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=K%C3%B6nigshofen%2C+Bad+Bayern"
+    },
+    {
+      "id": "02700",
+      "name": "Kösching",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=K%C3%B6sching+Bayern"
+    },
+    {
+      "id": "02704",
+      "name": "Köthen (Anhalt)",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=K%C3%B6then+%28Anhalt%29+Sachsen-Anhalt"
+    },
+    {
+      "id": "02708",
+      "name": "Kohlgrub, Bad (Rosshof)",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kohlgrub%2C+Bad+%28Rosshof%29+Bayern"
+    },
+    {
+      "id": "02712",
+      "name": "Konstanz",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Konstanz+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "02750",
+      "name": "Kronach",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kronach+Bayern"
+    },
+    {
+      "id": "02773",
+      "name": "Kümmersbruck",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=K%C3%BCmmersbruck+Bayern"
+    },
+    {
+      "id": "02794",
+      "name": "Kyritz",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kyritz+Brandenburg"
+    },
+    {
+      "id": "02796",
+      "name": "Laage-Kronskamp",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Laage-Kronskamp+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "02812",
+      "name": "Lahr",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lahr+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "02814",
+      "name": "Merklingen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Merklingen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "02856",
+      "name": "Niedergörsdorf-Langenlipsdorf",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Niederg%C3%B6rsdorf-Langenlipsdorf+Brandenburg"
+    },
+    {
+      "id": "02878",
+      "name": "Lauchstädt, Bad",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lauchst%C3%A4dt%2C+Bad+Sachsen-Anhalt"
+    },
+    {
+      "id": "02886",
+      "name": "Laupheim",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Laupheim+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "02905",
+      "name": "Lechfeld",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lechfeld+Bayern"
+    },
+    {
+      "id": "02907",
+      "name": "Leck",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Leck+Schleswig-Holstein"
+    },
+    {
+      "id": "02925",
+      "name": "Leinefelde",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Leinefelde+Th%C3%BCringen"
+    },
+    {
+      "id": "02928",
+      "name": "Leipzig-Holzhausen",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Leipzig-Holzhausen+Sachsen"
+    },
+    {
+      "id": "02932",
+      "name": "Leipzig/Halle",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Leipzig%2FHalle+Sachsen"
+    },
+    {
+      "id": "02947",
+      "name": "Lennestadt-Theten",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lennestadt-Theten+Nordrhein-Westfalen"
+    },
+    {
+      "id": "02951",
+      "name": "Lenzen/Elbe",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lenzen%2FElbe+Brandenburg"
+    },
+    {
+      "id": "02953",
+      "name": "Lenzkirch-Ruhbühl",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lenzkirch-Ruhb%C3%BChl+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "02961",
+      "name": "Leuchtturm Kiel",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Leuchtturm+Kiel+Schleswig-Holstein"
+    },
+    {
+      "id": "02968",
+      "name": "Köln-Stammheim",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=K%C3%B6ln-Stammheim+Nordrhein-Westfalen"
+    },
+    {
+      "id": "02985",
+      "name": "Lichtenhain-Mittelndorf",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lichtenhain-Mittelndorf+Sachsen"
+    },
+    {
+      "id": "03015",
+      "name": "Lindenberg",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lindenberg+Brandenburg"
+    },
+    {
+      "id": "03028",
+      "name": "Lippspringe, Bad",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lippspringe%2C+Bad+Nordrhein-Westfalen"
+    },
+    {
+      "id": "03031",
+      "name": "Lippstadt-Bökenförde",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lippstadt-B%C3%B6kenf%C3%B6rde+Nordrhein-Westfalen"
+    },
+    {
+      "id": "03032",
+      "name": "List auf Sylt",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=List+auf+Sylt+Schleswig-Holstein"
+    },
+    {
+      "id": "03034",
+      "name": "Lobenstein, Bad",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lobenstein%2C+Bad+Th%C3%BCringen"
+    },
+    {
+      "id": "03042",
+      "name": "Löhnberg-Obershausen",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=L%C3%B6hnberg-Obershausen+Hessen"
+    },
+    {
+      "id": "03083",
+      "name": "Lübben-Blumenfelde",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=L%C3%BCbben-Blumenfelde+Brandenburg"
+    },
+    {
+      "id": "03086",
+      "name": "Lübeck-Blankensee",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=L%C3%BCbeck-Blankensee+Schleswig-Holstein"
+    },
+    {
+      "id": "03093",
+      "name": "Lüchow",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=L%C3%BCchow+Niedersachsen"
+    },
+    {
+      "id": "03098",
+      "name": "Lüdenscheid",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=L%C3%BCdenscheid+Nordrhein-Westfalen"
+    },
+    {
+      "id": "03126",
+      "name": "Magdeburg",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Magdeburg+Sachsen-Anhalt"
+    },
+    {
+      "id": "03137",
+      "name": "Mainz-Lerchenberg (ZDF)",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Mainz-Lerchenberg+%28ZDF%29+Rheinland-Pfalz"
+    },
+    {
+      "id": "03147",
+      "name": "Mallersdorf-Pfaffenberg-Oberlindhart",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Mallersdorf-Pfaffenberg-Oberlindhart+Bayern"
+    },
+    {
+      "id": "03155",
+      "name": "Manderscheid-Sonnenhof",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Manderscheid-Sonnenhof+Rheinland-Pfalz"
+    },
+    {
+      "id": "03158",
+      "name": "Manschnow",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Manschnow+Brandenburg"
+    },
+    {
+      "id": "03164",
+      "name": "Cölbe, Kr. Marburg-Biedenkopf",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=C%C3%B6lbe%2C+Kr.+Marburg-Biedenkopf+Hessen"
+    },
+    {
+      "id": "03166",
+      "name": "Marienberg",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Marienberg+Sachsen"
+    },
+    {
+      "id": "03167",
+      "name": "Marienberg, Bad",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Marienberg%2C+Bad+Rheinland-Pfalz"
+    },
+    {
+      "id": "03181",
+      "name": "Markt Erlbach-Hagenhofen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Markt+Erlbach-Hagenhofen+Bayern"
+    },
+    {
+      "id": "03196",
+      "name": "Marnitz",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Marnitz+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "03204",
+      "name": "Martinroda",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Martinroda+Th%C3%BCringen"
+    },
+    {
+      "id": "03226",
+      "name": "Aschersleben-Mehringen",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Aschersleben-Mehringen+Sachsen-Anhalt"
+    },
+    {
+      "id": "03231",
+      "name": "Meiningen",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Meiningen+Th%C3%BCringen"
+    },
+    {
+      "id": "03234",
+      "name": "Klipphausen-Garsebach",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Klipphausen-Garsebach+Sachsen"
+    },
+    {
+      "id": "03244",
+      "name": "Memmingen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Memmingen+Bayern"
+    },
+    {
+      "id": "03254",
+      "name": "Meppen",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Meppen+Niedersachsen"
+    },
+    {
+      "id": "03257",
+      "name": "Mergentheim, Bad",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Mergentheim%2C+Bad+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "03268",
+      "name": "Meßstetten-Appental",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Me%C3%9Fstetten-Appental+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "03271",
+      "name": "Metten",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Metten+Bayern"
+    },
+    {
+      "id": "03278",
+      "name": "Metzingen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Metzingen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "03284",
+      "name": "Michelstadt",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Michelstadt+Hessen"
+    },
+    {
+      "id": "03287",
+      "name": "Michelstadt-Vielbrunn",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Michelstadt-Vielbrunn+Hessen"
+    },
+    {
+      "id": "03289",
+      "name": "Schmieritz-Weltwitz",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schmieritz-Weltwitz+Th%C3%BCringen"
+    },
+    {
+      "id": "03307",
+      "name": "Mittenwald-Buckelwiesen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Mittenwald-Buckelwiesen+Bayern"
+    },
+    {
+      "id": "03319",
+      "name": "Röllbach",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=R%C3%B6llbach+Bayern"
+    },
+    {
+      "id": "03321",
+      "name": "Mönchengladbach-Hilderath",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=M%C3%B6nchengladbach-Hilderath+Nordrhein-Westfalen"
+    },
+    {
+      "id": "03340",
+      "name": "Montabaur",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Montabaur+Rheinland-Pfalz"
+    },
+    {
+      "id": "03348",
+      "name": "Moringen-Lutterbeck",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Moringen-Lutterbeck+Niedersachsen"
+    },
+    {
+      "id": "03362",
+      "name": "Mühlacker",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=M%C3%BChlacker+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "03366",
+      "name": "Mühldorf",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=M%C3%BChldorf+Bayern"
+    },
+    {
+      "id": "03376",
+      "name": "Müncheberg",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=M%C3%BCncheberg+Brandenburg"
+    },
+    {
+      "id": "03379",
+      "name": "München-Stadt",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=M%C3%BCnchen-Stadt+Bayern"
+    },
+    {
+      "id": "03402",
+      "name": "Münsingen-Apfelstetten",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=M%C3%BCnsingen-Apfelstetten+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "03426",
+      "name": "Muskau, Bad",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Muskau%2C+Bad+Sachsen"
+    },
+    {
+      "id": "03442",
+      "name": "Nauheim, Bad",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Nauheim%2C+Bad+Hessen"
+    },
+    {
+      "id": "03484",
+      "name": "Neuburg an der Donau",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Neuburg+an+der+Donau+Bayern"
+    },
+    {
+      "id": "03485",
+      "name": "Neuburg/Kammel-Langenhaslach",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Neuburg%2FKammel-Langenhaslach+Bayern"
+    },
+    {
+      "id": "03490",
+      "name": "Neuenahr, Bad-Ahrweiler",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Neuenahr%2C+Bad-Ahrweiler+Rheinland-Pfalz"
+    },
+    {
+      "id": "03509",
+      "name": "Stechlin-Menz",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Stechlin-Menz+Brandenburg"
+    },
+    {
+      "id": "03513",
+      "name": "Neuhaus am Rennweg",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Neuhaus+am+Rennweg+Th%C3%BCringen"
+    },
+    {
+      "id": "03527",
+      "name": "Neukirchen-Hauptschwenda",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Neukirchen-Hauptschwenda+Hessen"
+    },
+    {
+      "id": "03540",
+      "name": "Neunkirchen-Seelscheid-Krawinkel",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Neunkirchen-Seelscheid-Krawinkel+Nordrhein-Westfalen"
+    },
+    {
+      "id": "03545",
+      "name": "Neunkirchen-Wellesweiler",
+      "region": "Saarland",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Neunkirchen-Wellesweiler+Saarland"
+    },
+    {
+      "id": "03571",
+      "name": "Neustadt am Kulm-Filchendorf",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Neustadt+am+Kulm-Filchendorf+Bayern"
+    },
+    {
+      "id": "03591",
+      "name": "Nideggen-Schmidt",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Nideggen-Schmidt+Nordrhein-Westfalen"
+    },
+    {
+      "id": "03603",
+      "name": "Niederstetten",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Niederstetten+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "03612",
+      "name": "Nienburg",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Nienburg+Niedersachsen"
+    },
+    {
+      "id": "03621",
+      "name": "Reimlingen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Reimlingen+Bayern"
+    },
+    {
+      "id": "03623",
+      "name": "Nörvenich-Niederbolheim",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=N%C3%B6rvenich-Niederbolheim+Nordrhein-Westfalen"
+    },
+    {
+      "id": "03631",
+      "name": "Norderney",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Norderney+Niedersachsen"
+    },
+    {
+      "id": "03639",
+      "name": "Nordholz-Wanhöden",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Nordholz-Wanh%C3%B6den+Niedersachsen"
+    },
+    {
+      "id": "03660",
+      "name": "Nürburg-Barweiler",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=N%C3%BCrburg-Barweiler+Rheinland-Pfalz"
+    },
+    {
+      "id": "03667",
+      "name": "Nürnberg-Netzstall",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=N%C3%BCrnberg-Netzstall+Bayern"
+    },
+    {
+      "id": "03668",
+      "name": "Nürnberg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=N%C3%BCrnberg+Bayern"
+    },
+    {
+      "id": "03679",
+      "name": "Kiefersfelden-Gach",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kiefersfelden-Gach+Bayern"
+    },
+    {
+      "id": "03730",
+      "name": "Oberstdorf",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Oberstdorf+Bayern"
+    },
+    {
+      "id": "03734",
+      "name": "Obersulm-Willsbach",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Obersulm-Willsbach+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "03739",
+      "name": "Oberviechtach",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Oberviechtach+Bayern"
+    },
+    {
+      "id": "03761",
+      "name": "Öhringen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=%C3%96hringen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "03811",
+      "name": "Oschatz",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Oschatz+Sachsen"
+    },
+    {
+      "id": "03821",
+      "name": "Osterfeld",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Osterfeld+Sachsen-Anhalt"
+    },
+    {
+      "id": "03836",
+      "name": "Ostheim v.d. Rhön",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ostheim+v.d.+Rh%C3%B6n+Bayern"
+    },
+    {
+      "id": "03857",
+      "name": "Oy-Mittelberg-Petersthal",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Oy-Mittelberg-Petersthal+Bayern"
+    },
+    {
+      "id": "03875",
+      "name": "Parsberg/Oberpfalz-Eglwang",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Parsberg%2FOberpfalz-Eglwang+Bayern"
+    },
+    {
+      "id": "03897",
+      "name": "Pelzerhaken",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Pelzerhaken+Schleswig-Holstein"
+    },
+    {
+      "id": "03904",
+      "name": "Perl-Nennig",
+      "region": "Saarland",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Perl-Nennig+Saarland"
+    },
+    {
+      "id": "03925",
+      "name": "Pforzheim-Ispringen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Pforzheim-Ispringen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "03927",
+      "name": "Pfullendorf",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Pfullendorf+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "03939",
+      "name": "Pirmasens",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Pirmasens+Rheinland-Pfalz"
+    },
+    {
+      "id": "03946",
+      "name": "Plauen",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Plauen+Sachsen"
+    },
+    {
+      "id": "03975",
+      "name": "Pommelsbrunn-Mittelburg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Pommelsbrunn-Mittelburg+Bayern"
+    },
+    {
+      "id": "03987",
+      "name": "Potsdam",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Potsdam+Brandenburg"
+    },
+    {
+      "id": "04024",
+      "name": "Putbus",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Putbus+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "04032",
+      "name": "Quedlinburg",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Quedlinburg+Sachsen-Anhalt"
+    },
+    {
+      "id": "04036",
+      "name": "Querfurt-Mühle Lodersleben",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Querfurt-M%C3%BChle+Lodersleben+Sachsen-Anhalt"
+    },
+    {
+      "id": "04039",
+      "name": "Quickborn",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Quickborn+Schleswig-Holstein"
+    },
+    {
+      "id": "04063",
+      "name": "Rahden-Kleinendorf",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Rahden-Kleinendorf+Nordrhein-Westfalen"
+    },
+    {
+      "id": "04094",
+      "name": "Weingarten, Kr. Ravensburg",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Weingarten%2C+Kr.+Ravensburg+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "04104",
+      "name": "Regensburg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Regensburg+Bayern"
+    },
+    {
+      "id": "04127",
+      "name": "Reichshof-Eckenhagen",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Reichshof-Eckenhagen+Nordrhein-Westfalen"
+    },
+    {
+      "id": "04160",
+      "name": "Renningen-Ihinger Hof",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Renningen-Ihinger+Hof+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "04169",
+      "name": "Rheinau-Memprechtshofen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Rheinau-Memprechtshofen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "04175",
+      "name": "Rheinfelden",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Rheinfelden+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "04177",
+      "name": "Rheinstetten",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Rheinstetten+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "04189",
+      "name": "Altheim, Kreis Biberach",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Altheim%2C+Kreis+Biberach+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "04261",
+      "name": "Rosenheim",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Rosenheim+Bayern"
+    },
+    {
+      "id": "04271",
+      "name": "Rostock-Warnemünde",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Rostock-Warnem%C3%BCnde+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "04275",
+      "name": "Rotenburg (Wümme)",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Rotenburg+%28W%C3%BCmme%29+Niedersachsen"
+    },
+    {
+      "id": "04280",
+      "name": "Roth",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Roth+Bayern"
+    },
+    {
+      "id": "04287",
+      "name": "Rothenburg ob der Tauber",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Rothenburg+ob+der+Tauber+Bayern"
+    },
+    {
+      "id": "04300",
+      "name": "Rottweil",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Rottweil+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "04301",
+      "name": "Kreuznach, Bad",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kreuznach%2C+Bad+Rheinland-Pfalz"
+    },
+    {
+      "id": "04323",
+      "name": "Ruppertsecken",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ruppertsecken+Rheinland-Pfalz"
+    },
+    {
+      "id": "04336",
+      "name": "Saarbrücken-Ensheim",
+      "region": "Saarland",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Saarbr%C3%BCcken-Ensheim+Saarland"
+    },
+    {
+      "id": "04349",
+      "name": "Sachsenheim",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Sachsenheim+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "04354",
+      "name": "Saldenburg-Entschenreuth",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Saldenburg-Entschenreuth+Bayern"
+    },
+    {
+      "id": "04371",
+      "name": "Salzuflen, Bad",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Salzuflen%2C+Bad+Nordrhein-Westfalen"
+    },
+    {
+      "id": "04377",
+      "name": "Sandberg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Sandberg+Bayern"
+    },
+    {
+      "id": "04393",
+      "name": "Sankt Peter-Ording",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Sankt+Peter-Ording+Schleswig-Holstein"
+    },
+    {
+      "id": "04411",
+      "name": "Schaafheim-Schlierbach",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schaafheim-Schlierbach+Hessen"
+    },
+    {
+      "id": "04445",
+      "name": "Wernigerode-Schierke",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wernigerode-Schierke+Sachsen-Anhalt"
+    },
+    {
+      "id": "04464",
+      "name": "Schleiz",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schleiz+Th%C3%BCringen"
+    },
+    {
+      "id": "04466",
+      "name": "Schleswig",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schleswig+Schleswig-Holstein"
+    },
+    {
+      "id": "04480",
+      "name": "Schlüchtern-Herolz",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schl%C3%BCchtern-Herolz+Hessen"
+    },
+    {
+      "id": "04501",
+      "name": "Schmücke",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schm%C3%BCcke+Th%C3%BCringen"
+    },
+    {
+      "id": "04508",
+      "name": "Schneifelforsthaus",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schneifelforsthaus+Rheinland-Pfalz"
+    },
+    {
+      "id": "04548",
+      "name": "Schönwald/Ofr.-Brunn",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Sch%C3%B6nwald%2FOfr.-Brunn+Bayern"
+    },
+    {
+      "id": "04559",
+      "name": "Schorndorf-Knöbling",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schorndorf-Kn%C3%B6bling+Bayern"
+    },
+    {
+      "id": "04592",
+      "name": "Schwandorf",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schwandorf+Bayern"
+    },
+    {
+      "id": "04605",
+      "name": "Schwarzburg",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schwarzburg+Th%C3%BCringen"
+    },
+    {
+      "id": "04625",
+      "name": "Schwerin",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schwerin+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "04642",
+      "name": "Seehausen",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Seehausen+Sachsen-Anhalt"
+    },
+    {
+      "id": "04651",
+      "name": "Seesen",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Seesen+Niedersachsen"
+    },
+    {
+      "id": "04703",
+      "name": "Sigmaringen-Laiz",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Sigmaringen-Laiz+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "04704",
+      "name": "Sigmarszell-Zeisertsweiler",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Sigmarszell-Zeisertsweiler+Bayern"
+    },
+    {
+      "id": "04706",
+      "name": "Simbach/Inn",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Simbach%2FInn+Bayern"
+    },
+    {
+      "id": "04709",
+      "name": "Simmern-Wahlbach",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Simmern-Wahlbach+Rheinland-Pfalz"
+    },
+    {
+      "id": "04745",
+      "name": "Soltau",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Soltau+Niedersachsen"
+    },
+    {
+      "id": "04748",
+      "name": "Sondershausen",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Sondershausen+Th%C3%BCringen"
+    },
+    {
+      "id": "04763",
+      "name": "Sontra",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Sontra+Hessen"
+    },
+    {
+      "id": "04813",
+      "name": "Staffelstein, Bad-Stublang",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Staffelstein%2C+Bad-Stublang+Bayern"
+    },
+    {
+      "id": "04841",
+      "name": "Steinau, Kr. Cuxhaven",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Steinau%2C+Kr.+Cuxhaven+Niedersachsen"
+    },
+    {
+      "id": "04857",
+      "name": "Mittelnkirchen-Hohenfelde",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Mittelnkirchen-Hohenfelde+Niedersachsen"
+    },
+    {
+      "id": "04878",
+      "name": "Oberharz am Brocken-Stiege",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Oberharz+am+Brocken-Stiege+Sachsen-Anhalt"
+    },
+    {
+      "id": "04887",
+      "name": "Stötten",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=St%C3%B6tten+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "04911",
+      "name": "Straubing",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Straubing+Bayern"
+    },
+    {
+      "id": "04928",
+      "name": "Stuttgart (Schnarrenberg)",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Stuttgart+%28Schnarrenberg%29+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "04931",
+      "name": "Stuttgart-Echterdingen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Stuttgart-Echterdingen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "04978",
+      "name": "Tann/Rhön",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Tann%2FRh%C3%B6n+Hessen"
+    },
+    {
+      "id": "04997",
+      "name": "Starkenberg-Tegkwitz",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Starkenberg-Tegkwitz+Th%C3%BCringen"
+    },
+    {
+      "id": "05009",
+      "name": "Teterow",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Teterow+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "05014",
+      "name": "Worpswede-Hüttenbusch",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Worpswede-H%C3%BCttenbusch+Niedersachsen"
+    },
+    {
+      "id": "05017",
+      "name": "Teuschnitz",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Teuschnitz+Bayern"
+    },
+    {
+      "id": "05029",
+      "name": "Tholey",
+      "region": "Saarland",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Tholey+Saarland"
+    },
+    {
+      "id": "05046",
+      "name": "Tirschenreuth-Lodermühl",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Tirschenreuth-Loderm%C3%BChl+Bayern"
+    },
+    {
+      "id": "05064",
+      "name": "Tönisvorst",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=T%C3%B6nisvorst+Nordrhein-Westfalen"
+    },
+    {
+      "id": "05097",
+      "name": "Tribsees",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Tribsees+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "05099",
+      "name": "Trier-Zewen",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Trier-Zewen+Rheinland-Pfalz"
+    },
+    {
+      "id": "05100",
+      "name": "Trier-Petrisberg",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Trier-Petrisberg+Rheinland-Pfalz"
+    },
+    {
+      "id": "05109",
+      "name": "Trollenhagen",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Trollenhagen+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "05111",
+      "name": "Trostberg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Trostberg+Bayern"
+    },
+    {
+      "id": "05133",
+      "name": "Twistetal-Mühlhausen",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Twistetal-M%C3%BChlhausen+Hessen"
+    },
+    {
+      "id": "05142",
+      "name": "Ueckermünde",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ueckerm%C3%BCnde+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "05146",
+      "name": "Uelzen",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Uelzen+Niedersachsen"
+    },
+    {
+      "id": "05149",
+      "name": "Gollhofen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gollhofen+Bayern"
+    },
+    {
+      "id": "05158",
+      "name": "Ummendorf",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ummendorf+Sachsen-Anhalt"
+    },
+    {
+      "id": "05229",
+      "name": "Villingen-Schwenningen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Villingen-Schwenningen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "05275",
+      "name": "Waghäusel-Kirrlach",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wagh%C3%A4usel-Kirrlach+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "05279",
+      "name": "Wesertal-Lippoldsberg",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wesertal-Lippoldsberg+Hessen"
+    },
+    {
+      "id": "05280",
+      "name": "Wittenborn",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wittenborn+Schleswig-Holstein"
+    },
+    {
+      "id": "05300",
+      "name": "Waldems-Reinborn",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Waldems-Reinborn+Hessen"
+    },
+    {
+      "id": "05335",
+      "name": "Waltershausen",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Waltershausen+Th%C3%BCringen"
+    },
+    {
+      "id": "05347",
+      "name": "Warburg",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Warburg+Nordrhein-Westfalen"
+    },
+    {
+      "id": "05349",
+      "name": "Waren (Müritz)",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Waren+%28M%C3%BCritz%29+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "05371",
+      "name": "Wasserkuppe",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wasserkuppe+Hessen"
+    },
+    {
+      "id": "05397",
+      "name": "Weiden",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Weiden+Bayern"
+    },
+    {
+      "id": "05404",
+      "name": "Weihenstephan-Dürnast",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Weihenstephan-D%C3%BCrnast+Bayern"
+    },
+    {
+      "id": "05424",
+      "name": "Weimar-Schöndorf",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Weimar-Sch%C3%B6ndorf+Th%C3%BCringen"
+    },
+    {
+      "id": "05426",
+      "name": "Weinbiet",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Weinbiet+Rheinland-Pfalz"
+    },
+    {
+      "id": "05433",
+      "name": "Weiskirchen/Saar",
+      "region": "Saarland",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Weiskirchen%2FSaar+Saarland"
+    },
+    {
+      "id": "05440",
+      "name": "Weißenburg-Emetzheim",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wei%C3%9Fenburg-Emetzheim+Bayern"
+    },
+    {
+      "id": "05480",
+      "name": "Werl",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Werl+Nordrhein-Westfalen"
+    },
+    {
+      "id": "05490",
+      "name": "Wernigerode",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wernigerode+Sachsen-Anhalt"
+    },
+    {
+      "id": "05516",
+      "name": "Fehmarn",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Fehmarn+Schleswig-Holstein"
+    },
+    {
+      "id": "05538",
+      "name": "Wielenbach (Demollstr.)",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wielenbach+%28Demollstr.%29+Bayern"
+    },
+    {
+      "id": "05541",
+      "name": "Wiesbaden-Auringen",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wiesbaden-Auringen+Hessen"
+    },
+    {
+      "id": "05546",
+      "name": "Wiesenburg",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wiesenburg+Brandenburg"
+    },
+    {
+      "id": "05562",
+      "name": "Neubulach-Oberhaugstett",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Neubulach-Oberhaugstett+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "05629",
+      "name": "Wittenberg",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wittenberg+Sachsen-Anhalt"
+    },
+    {
+      "id": "05640",
+      "name": "Wittmundhafen",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wittmundhafen+Niedersachsen"
+    },
+    {
+      "id": "05643",
+      "name": "Wittstock-Rote Mühle",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wittstock-Rote+M%C3%BChle+Brandenburg"
+    },
+    {
+      "id": "05664",
+      "name": "Wolfach",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wolfach+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "05676",
+      "name": "Wolfsburg (Südwest)",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wolfsburg+%28S%C3%BCdwest%29+Niedersachsen"
+    },
+    {
+      "id": "05688",
+      "name": "Dachsberg-Wolpadingen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Dachsberg-Wolpadingen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "05692",
+      "name": "Worms",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Worms+Rheinland-Pfalz"
+    },
+    {
+      "id": "05705",
+      "name": "Würzburg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=W%C3%BCrzburg+Bayern"
+    },
+    {
+      "id": "05715",
+      "name": "Wunstorf",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wunstorf+Niedersachsen"
+    },
+    {
+      "id": "05717",
+      "name": "Wuppertal-Buchenhofen",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wuppertal-Buchenhofen+Nordrhein-Westfalen"
+    },
+    {
+      "id": "05731",
+      "name": "Wutöschingen-Ofteringen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wut%C3%B6schingen-Ofteringen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "05745",
+      "name": "Zehdenick",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Zehdenick+Brandenburg"
+    },
+    {
+      "id": "05750",
+      "name": "Zeitz",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Zeitz+Sachsen-Anhalt"
+    },
+    {
+      "id": "05779",
+      "name": "Zinnwald-Georgenfeld",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Zinnwald-Georgenfeld+Sachsen"
+    },
+    {
+      "id": "05792",
+      "name": "Zugspitze",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Zugspitze+Bayern"
+    },
+    {
+      "id": "05797",
+      "name": "Lichtentanne",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lichtentanne+Sachsen"
+    },
+    {
+      "id": "05800",
+      "name": "Zwiesel",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Zwiesel+Bayern"
+    },
+    {
+      "id": "05822",
+      "name": "Bassum",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bassum+Niedersachsen"
+    },
+    {
+      "id": "05825",
+      "name": "Nauen-Berge",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Nauen-Berge+Brandenburg"
+    },
+    {
+      "id": "05839",
+      "name": "Emden",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Emden+Niedersachsen"
+    },
+    {
+      "id": "05856",
+      "name": "Fürstenzell",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=F%C3%BCrstenzell+Bayern"
+    },
+    {
+      "id": "05871",
+      "name": "Hahn",
+      "region": "Rheinland-Pfalz",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hahn+Rheinland-Pfalz"
+    },
+    {
+      "id": "05906",
+      "name": "Mannheim",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Mannheim+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "05930",
+      "name": "Schönhagen (Ostseebad)",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Sch%C3%B6nhagen+%28Ostseebad%29+Schleswig-Holstein"
+    },
+    {
+      "id": "05941",
+      "name": "Reit im Winkl-Groißenbach",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Reit+im+Winkl-Groi%C3%9Fenbach+Bayern"
+    },
+    {
+      "id": "06093",
+      "name": "Wendisch Evern",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wendisch+Evern+Niedersachsen"
+    },
+    {
+      "id": "06105",
+      "name": "Ostenfeld (Rendsburg)",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ostenfeld+%28Rendsburg%29+Schleswig-Holstein"
+    },
+    {
+      "id": "06109",
+      "name": "Grambow-Schwennenz",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Grambow-Schwennenz+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "06129",
+      "name": "Sohland/Spree",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Sohland%2FSpree+Sachsen"
+    },
+    {
+      "id": "06157",
+      "name": "Wangerland-Hooksiel",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wangerland-Hooksiel+Niedersachsen"
+    },
+    {
+      "id": "06158",
+      "name": "Weidenbach-Weiherschneidbach",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Weidenbach-Weiherschneidbach+Bayern"
+    },
+    {
+      "id": "06159",
+      "name": "Dörpen",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=D%C3%B6rpen+Niedersachsen"
+    },
+    {
+      "id": "06163",
+      "name": "Dörnick",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=D%C3%B6rnick+Schleswig-Holstein"
+    },
+    {
+      "id": "06170",
+      "name": "Neißemünde-Coschen",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Nei%C3%9Fem%C3%BCnde-Coschen+Brandenburg"
+    },
+    {
+      "id": "06197",
+      "name": "Lügde-Paenbruch",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=L%C3%BCgde-Paenbruch+Nordrhein-Westfalen"
+    },
+    {
+      "id": "06199",
+      "name": "Steinhagen-Negast",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Steinhagen-Negast+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "06217",
+      "name": "Saarbrücken-Burbach",
+      "region": "Saarland",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Saarbr%C3%BCcken-Burbach+Saarland"
+    },
+    {
+      "id": "06258",
+      "name": "Friedrichshafen-Unterraderach",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Friedrichshafen-Unterraderach+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "06259",
+      "name": "Großerlach-Mannenweiler",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gro%C3%9Ferlach-Mannenweiler+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "06260",
+      "name": "Ingelfingen-Stachenhausen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ingelfingen-Stachenhausen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "06262",
+      "name": "Schwäbisch Gmünd-Weiler",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schw%C3%A4bisch+Gm%C3%BCnd-Weiler+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "06263",
+      "name": "Singen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Singen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "06264",
+      "name": "Brilon-Thülen",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Brilon-Th%C3%BClen+Nordrhein-Westfalen"
+    },
+    {
+      "id": "06265",
+      "name": "Wusterwitz",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wusterwitz+Brandenburg"
+    },
+    {
+      "id": "06266",
+      "name": "Huy-Pabstorf",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Huy-Pabstorf+Sachsen-Anhalt"
+    },
+    {
+      "id": "06272",
+      "name": "Salzungen, Bad-Gräfen-Nitzendorf",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Salzungen%2C+Bad-Gr%C3%A4fen-Nitzendorf+Th%C3%BCringen"
+    },
+    {
+      "id": "06273",
+      "name": "Demker",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Demker+Sachsen-Anhalt"
+    },
+    {
+      "id": "06275",
+      "name": "Notzingen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Notzingen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "06305",
+      "name": "Mühlhausen/Thüringen-Görmar",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=M%C3%BChlhausen%2FTh%C3%BCringen-G%C3%B6rmar+Th%C3%BCringen"
+    },
+    {
+      "id": "06310",
+      "name": "Karlshagen",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Karlshagen+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "06314",
+      "name": "Nossen",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Nossen+Sachsen"
+    },
+    {
+      "id": "06336",
+      "name": "Lohr/Main-Halsbach",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lohr%2FMain-Halsbach+Bayern"
+    },
+    {
+      "id": "06337",
+      "name": "Lüdinghausen-Brochtrup",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=L%C3%BCdinghausen-Brochtrup+Nordrhein-Westfalen"
+    },
+    {
+      "id": "06344",
+      "name": "Runkel-Ennerich",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Runkel-Ennerich+Hessen"
+    },
+    {
+      "id": "06346",
+      "name": "Maisach-Galgen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Maisach-Galgen+Bayern"
+    },
+    {
+      "id": "06347",
+      "name": "Schonungen-Mainberg",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schonungen-Mainberg+Bayern"
+    },
+    {
+      "id": "07075",
+      "name": "Elsendorf-Horneck",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Elsendorf-Horneck+Bayern"
+    },
+    {
+      "id": "07105",
+      "name": "Siegsdorf-Höll",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Siegsdorf-H%C3%B6ll+Bayern"
+    },
+    {
+      "id": "07106",
+      "name": "Bielefeld-Deppendorf",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bielefeld-Deppendorf+Nordrhein-Westfalen"
+    },
+    {
+      "id": "07187",
+      "name": "Freudenberg/Main-Boxtal",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Freudenberg%2FMain-Boxtal+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "07298",
+      "name": "Hattstedt",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hattstedt+Schleswig-Holstein"
+    },
+    {
+      "id": "07319",
+      "name": "Donauwörth-Osterweiler",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Donauw%C3%B6rth-Osterweiler+Bayern"
+    },
+    {
+      "id": "07321",
+      "name": "Olbersleben",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Olbersleben+Th%C3%BCringen"
+    },
+    {
+      "id": "07329",
+      "name": "Treuen",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Treuen+Sachsen"
+    },
+    {
+      "id": "07330",
+      "name": "Arnsberg-Neheim",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Arnsberg-Neheim+Nordrhein-Westfalen"
+    },
+    {
+      "id": "07331",
+      "name": "Hermaringen-Allewind",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hermaringen-Allewind+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "07341",
+      "name": "Offenbach-Wetterpark",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Offenbach-Wetterpark+Hessen"
+    },
+    {
+      "id": "07343",
+      "name": "Deutschneudorf-Brüderwiese",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Deutschneudorf-Br%C3%BCderwiese+Sachsen"
+    },
+    {
+      "id": "07350",
+      "name": "Prackenbach-Neuhäusl",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Prackenbach-Neuh%C3%A4usl+Bayern"
+    },
+    {
+      "id": "07351",
+      "name": "Feldberg/Mecklenburg",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Feldberg%2FMecklenburg+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "07364",
+      "name": "Jeßnitz",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Je%C3%9Fnitz+Sachsen-Anhalt"
+    },
+    {
+      "id": "07367",
+      "name": "Alfeld",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Alfeld+Niedersachsen"
+    },
+    {
+      "id": "07368",
+      "name": "Eisenach",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Eisenach+Th%C3%BCringen"
+    },
+    {
+      "id": "07369",
+      "name": "Feuchtwangen-Heilbronn",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Feuchtwangen-Heilbronn+Bayern"
+    },
+    {
+      "id": "07370",
+      "name": "Waldmünchen",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Waldm%C3%BCnchen+Bayern"
+    },
+    {
+      "id": "07373",
+      "name": "Borkum-Flugplatz",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Borkum-Flugplatz+Niedersachsen"
+    },
+    {
+      "id": "07374",
+      "name": "Ahaus",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ahaus+Nordrhein-Westfalen"
+    },
+    {
+      "id": "07389",
+      "name": "Heckelberg-Brunow",
+      "region": "Brandenburg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Heckelberg-Brunow+Brandenburg"
+    },
+    {
+      "id": "07393",
+      "name": "Hoyerswerda",
+      "region": "Sachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hoyerswerda+Sachsen"
+    },
+    {
+      "id": "07394",
+      "name": "Wunsiedel-Schönbrunn",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wunsiedel-Sch%C3%B6nbrunn+Bayern"
+    },
+    {
+      "id": "07395",
+      "name": "Gottfrieding",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gottfrieding+Bayern"
+    },
+    {
+      "id": "07396",
+      "name": "Hoherodskopf/Vogelsberg",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hoherodskopf%2FVogelsberg+Hessen"
+    },
+    {
+      "id": "07403",
+      "name": "Leutkirch-Herlazhofen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Leutkirch-Herlazhofen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "07410",
+      "name": "Neu-Ulrichstein",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Neu-Ulrichstein+Hessen"
+    },
+    {
+      "id": "07412",
+      "name": "Neuhütten/Spessart",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Neuh%C3%BCtten%2FSpessart+Bayern"
+    },
+    {
+      "id": "07419",
+      "name": "Langenwetzendorf-Göttendorf",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Langenwetzendorf-G%C3%B6ttendorf+Th%C3%BCringen"
+    },
+    {
+      "id": "07420",
+      "name": "Naumburg/Saale-Kreipitzsch",
+      "region": "Sachsen-Anhalt",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Naumburg%2FSaale-Kreipitzsch+Sachsen-Anhalt"
+    },
+    {
+      "id": "07424",
+      "name": "Piding",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Piding+Bayern"
+    },
+    {
+      "id": "07427",
+      "name": "Padenstedt (Pony-Park)",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Padenstedt+%28Pony-Park%29+Schleswig-Holstein"
+    },
+    {
+      "id": "07428",
+      "name": "Veilsdorf",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Veilsdorf+Th%C3%BCringen"
+    },
+    {
+      "id": "07431",
+      "name": "Oberhaching-Laufzorn",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Oberhaching-Laufzorn+Bayern"
+    },
+    {
+      "id": "07432",
+      "name": "Wittingen-Vorhop",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wittingen-Vorhop+Niedersachsen"
+    },
+    {
+      "id": "13670",
+      "name": "Duisburg-Baerl",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Duisburg-Baerl+Nordrhein-Westfalen"
+    },
+    {
+      "id": "13674",
+      "name": "Waibstadt",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Waibstadt+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "13675",
+      "name": "Hameln-Hastenbeck",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hameln-Hastenbeck+Niedersachsen"
+    },
+    {
+      "id": "13696",
+      "name": "Waltrop-Abdinghof",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Waltrop-Abdinghof+Nordrhein-Westfalen"
+    },
+    {
+      "id": "13700",
+      "name": "Gevelsberg-Oberbröking",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Gevelsberg-Oberbr%C3%B6king+Nordrhein-Westfalen"
+    },
+    {
+      "id": "13710",
+      "name": "Landshut-Reithof",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Landshut-Reithof+Bayern"
+    },
+    {
+      "id": "13711",
+      "name": "Krölpa-Rockendorf",
+      "region": "Thüringen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kr%C3%B6lpa-Rockendorf+Th%C3%BCringen"
+    },
+    {
+      "id": "13713",
+      "name": "Meinerzhagen-Redlendorf",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Meinerzhagen-Redlendorf+Nordrhein-Westfalen"
+    },
+    {
+      "id": "13777",
+      "name": "Helmstedt-Emmerstedt",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Helmstedt-Emmerstedt+Niedersachsen"
+    },
+    {
+      "id": "13965",
+      "name": "Balingen-Bronnhaupten",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Balingen-Bronnhaupten+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "15000",
+      "name": "Aachen-Orsbach",
+      "region": "Nordrhein-Westfalen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Aachen-Orsbach+Nordrhein-Westfalen"
+    },
+    {
+      "id": "15207",
+      "name": "Schauenburg-Elgershausen",
+      "region": "Hessen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Schauenburg-Elgershausen+Hessen"
+    },
+    {
+      "id": "15444",
+      "name": "Ulm-Mähringen",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Ulm-M%C3%A4hringen+Baden-W%C3%BCrttemberg"
+    },
+    {
+      "id": "15555",
+      "name": "Kaufbeuren-Oberbeuren",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Kaufbeuren-Oberbeuren+Bayern"
+    },
+    {
+      "id": "15813",
+      "name": "Lingen-Baccum",
+      "region": "Niedersachsen",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Lingen-Baccum+Niedersachsen"
+    },
+    {
+      "id": "19171",
+      "name": "Hasenkrug-Hardebek",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Hasenkrug-Hardebek+Schleswig-Holstein"
+    },
+    {
+      "id": "19172",
+      "name": "Wacken",
+      "region": "Schleswig-Holstein",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Wacken+Schleswig-Holstein"
+    },
+    {
+      "id": "19207",
+      "name": "Gülzow-Prüzen",
+      "region": "Mecklenburg-Vorpommern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=G%C3%BClzow-Pr%C3%BCzen+Mecklenburg-Vorpommern"
+    },
+    {
+      "id": "19856",
+      "name": "Schönau am Königssee",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Sch%C3%B6nau+am+K%C3%B6nigssee+Bayern"
+    },
+    {
+      "id": "19912",
+      "name": "Bichl",
+      "region": "Bayern",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Bichl+Bayern"
+    },
+    {
+      "id": "20098",
+      "name": "Seebach (Nationalpark Schwarzwald)",
+      "region": "Baden-Württemberg",
+      "country": "DE",
+      "url": "https://www.openstreetmap.org/search?query=Seebach+%28Nationalpark+Schwarzwald%29+Baden-W%C3%BCrttemberg"
+    }
+  ]
+}
