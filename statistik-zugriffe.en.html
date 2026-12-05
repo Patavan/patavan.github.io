@@ -30,7 +30,20 @@ body { font:1rem/1.6 system-ui,sans-serif; }
 .traffic-table td:first-child { overflow-wrap:anywhere; }
 .traffic-table td:last-child, .traffic-table th:last-child { text-align:end; }
 .traffic-table tbody tr:last-child td { border-block-end:0; }
-.traffic-table td > a { font-weight:650; text-underline-offset:.18em; }
+.traffic-table td > a {
+  display:inline-block;
+  color:light-dark(#263f67,#dce9ff);
+  font-weight:650;
+  text-decoration-color:light-dark(#9badca,#809cc6);
+  text-underline-offset:.21em;
+}
+.traffic-table td > a:is(:hover, :focus-visible) {
+  color:light-dark(#174bbb,#a4c8ff);
+  text-decoration-color:currentColor;
+}
+.traffic-table tbody tr:not([data-traffic-start]):is(:hover, :focus-within) {
+  background:light-dark(#e4eefb,#30445f);
+}
 .traffic-count {
   display:inline-block;
   min-inline-size:2.4em;
@@ -47,10 +60,25 @@ body { font:1rem/1.6 system-ui,sans-serif; }
   color:light-dark(#1d4d40,#ddf5eb);
 }
 .traffic-table details { margin-block-start:.25rem; font-size:.875rem; }
-.traffic-table summary { cursor:pointer; }
+.traffic-table summary {
+  display:list-item;
+  inline-size:fit-content;
+  padding:.15rem .65rem;
+  border:1px solid light-dark(#cbd8e9,#526982);
+  border-radius:.6rem;
+  background:light-dark(#f3f7fc,#263a54);
+  color:light-dark(#304869,#dce9ff);
+  cursor:pointer;
+}
+.traffic-table summary:is(:hover, :focus-visible) {
+  border-color:currentColor;
+}
+.traffic-table summary::marker { color:light-dark(#4268a2,#b1c9ee); }
 .traffic-table details ul {
   margin:.4rem 0 0;
   padding:.35rem .65rem;
+  border-radius:0 .4rem .4rem 0;
+  background:light-dark(#f4f8fc,#263a54);
   border-inline-start:2px solid light-dark(#a9bfdc,#607597);
   list-style:none;
 }
