@@ -41,7 +41,7 @@
   },
   {
     "id": "mac-and-i",
-    "name": "Mac & i",
+    "name": "Mac & i (heise)",
     "description": {
       "de": "Apple-Magazin für eine mögliche redaktionelle Vorstellung.",
       "en": "Apple magazine for possible editorial coverage."
@@ -108,5 +108,35 @@
     },
     "url": "https://appagg.com/add/?hl=en",
     "icon": "/app-channel-appagg.png"
+  },
+  {
+    "id": "macworld",
+    "name": "Macworld",
+    "description": {
+      "de": "Apps für einen redaktionellen Test vorschlagen.",
+      "en": "Suggest apps for editorial review."
+    },
+    "url": "https://www.macworld.com/about/contact",
+    "monogram": "MW"
+  },
+  {
+    "id": "9to5mac",
+    "name": "9to5Mac",
+    "description": {
+      "de": "Der Redaktion eine neue Apple-App oder ein größeres Update als Tipp melden.",
+      "en": "Tip the newsroom about a new Apple app or a major update."
+    },
+    "url": "https://9to5mac.com/contact/",
+    "monogram": "9M"
+  },
+  {
+    "id": "macrumors",
+    "name": "MacRumors",
+    "description": {
+      "de": "Eine relevante App-Neuigkeit als redaktionellen Tipp einreichen.",
+      "en": "Submit app news as an editorial tip."
+    },
+    "url": "https://feeds.macrumors.com/share.php",
+    "monogram": "MR"
   }
 ]
