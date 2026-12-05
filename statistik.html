@@ -10,6 +10,13 @@
 body { font: 1rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
 h1, h2 { line-height: 1.25; }
 h2 { margin-top: 1.65rem; }
+ .stats-totals { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.65rem; }
+.stats-totals div { padding:.85rem; border:1px solid light-dark(#c6d5bd,#56674d); border-radius:.7rem; background:light-dark(#edf4e8,#2c3b2b); }
+.stats-totals dd { margin:0; font-size:1.75rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.stats-bars { margin:0; padding:0; list-style:none; display:grid; gap:.75rem; }
+.stats-bars li div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem .75rem; }
+.stats-bars li span { margin-inline-start:auto; font-variant-numeric:tabular-nums; }
+.stats-bars progress { width:100%; height:.65rem; accent-color:light-dark(#557d38,#a4c783); }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
@@ -23,7 +30,26 @@ h2 { margin-top: 1.65rem; }
 <nav class="page-nav" aria-label="Seitennavigation"><a href="/">← Zur Startseite</a></nav>
 <main>
 <h1>Statistik</h1>
-<p>Hier erscheinen künftig Kennzahlen zur App-Entwicklung.</p>
+<section aria-labelledby="media-statistics">
+<h2 id="media-statistics">Medienverzeichnis</h2>
+<p>Datenstand 5. Dezember 2026. Die Balken zeigen den Bestand im Verhältnis zum geplanten Ausbauziel.</p>
+<dl class="stats-totals">
+<div><dt>Aktueller Bestand</dt><dd>8.982</dd></div>
+<div><dt>Vorgeschlagenes Ausbauziel</dt><dd>26.591</dd></div>
+<div><dt>Zusätzliche Einträge bis zum Ziel</dt><dd>17.609</dd></div>
+</dl>
+<h3>Bestand und Ziel je Bereich</h3>
+<ul class="stats-bars">
+<li><div><a href="/medienverzeichnis.html?bereich=web">Internetradio</a><span>7.041 / <strong>7.041</strong></span></div><progress aria-label="Internetradio" value="7041" max="7041">7.041 / 7.041</progress></li>
+<li><div><a href="/medienverzeichnis.html?bereich=dab">DAB+</a><span>632 / <strong>1.500</strong></span></div><progress aria-label="DAB+" value="632" max="1500">632 / 1.500</progress></li>
+<li><div><a href="/medienverzeichnis.html?bereich=library">Mediatheken</a><span>1.039 / <strong>4.000</strong></span></div><progress aria-label="Mediatheken" value="1039" max="4000">1.039 / 4.000</progress></li>
+<li><div><a href="/medienverzeichnis.html?bereich=tv">TV-Programm</a><span>111 / <strong>1.000</strong></span></div><progress aria-label="TV-Programm" value="111" max="1000">111 / 1.000</progress></li>
+<li><div><a href="/medienverzeichnis.html?bereich=radio">Radioprogramm</a><span>8 / <strong>500</strong></span></div><progress aria-label="Radioprogramm" value="8" max="500">8 / 500</progress></li>
+<li><div><a href="/medienverzeichnis.html?bereich=news">Nachrichten</a><span>27 / <strong>2.000</strong></span></div><progress aria-label="Nachrichten" value="27" max="2000">27 / 2.000</progress></li>
+<li><div><a href="/medienverzeichnis.html?bereich=rss">RSS &amp; Feeds</a><span>124 / <strong>10.550</strong></span></div><progress aria-label="RSS &amp; Feeds" value="124" max="10550">124 / 10.550</progress></li>
+</ul>
+<p>Die Summe zählt Einträge je Bereich. Ein Angebot kann in mehreren Bereichen vorkommen. Die Ausbauziele sind Richtwerte.</p>
+</section>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Seitennavigation unten"><a href="/">← Zur Startseite</a></nav>
 <footer class="site-footer">

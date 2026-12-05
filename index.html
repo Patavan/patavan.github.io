@@ -300,6 +300,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .link-group a[href*="austrocontrol.at"] { --card-icon-color: #c3323e; }
 .group-store a[href*="play.google.com"]::before { background: linear-gradient(140deg, #008dd2 20%, #13885e 46%, #f0ad00 62%, #e63840 82%); }
 
+.group-statistics { --accent: light-dark(#556b2f, #b5ce84); --tint: light-dark(#edf2df, #343e29); }
 .group-development { --accent: light-dark(#4e60a1, #a9b8ff); --tint: light-dark(#edf0ff, #2c3555); }
 .group-development li a::before { content: none; }
 .group-development .development-icon { display: block; color: var(--accent); font-size: 1.35rem; line-height: 1.25; }
@@ -540,7 +541,12 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <li><a href="/versionen.html"><span class="development-icon" aria-hidden="true">↻</span>Versionen</a></li>
       <li><a href="/zukunftsplanung.html"><span class="development-icon" aria-hidden="true">◇</span>Zukunftsplanung</a></li>
       <li><a href="/funktionsumfang.html"><span class="development-icon" aria-hidden="true">✓</span>Aktueller Funktionsumfang</a></li>
-      <li><a href="/statistik.html"><span class="development-icon" aria-hidden="true">▥</span>Statistik</a></li>
+    </ul>
+  </section>
+  <section class="link-group group-statistics" id="statistik" tabindex="-1" aria-labelledby="statistik-heading">
+    <h2 id="statistik-heading">Statistik</h2>
+    <ul>
+      <li><a href="/statistik.html"><span class="development-icon" aria-hidden="true">▥</span>Bestand und Ausbauziele</a></li>
     </ul>
   </section>
 </main>
