@@ -1,0 +1,93 @@
+[
+  {
+    "country": "DE",
+    "region": {
+      "de": "Bayern",
+      "en": "Bavaria"
+    },
+    "town": "Garmisch-Partenkirchen",
+    "name": {
+      "de": "Zugspitze",
+      "en": "Zugspitze"
+    },
+    "url": "https://zugspitze.de/de/Service-Informationen/Webcams"
+  },
+  {
+    "country": "AT",
+    "region": {
+      "de": "Salzburg",
+      "en": "Salzburg"
+    },
+    "town": "Zell am See",
+    "name": {
+      "de": "Schmittenhöhe",
+      "en": "Schmittenhöhe"
+    },
+    "url": "https://www.schmitten.at/de/Service/Webcams"
+  },
+  {
+    "country": "CH",
+    "region": {
+      "de": "Zentralschweiz",
+      "en": "Central Switzerland"
+    },
+    "town": "Pilatus",
+    "name": {
+      "de": "Pilatus-Panoramakameras",
+      "en": "Pilatus panoramic webcams"
+    },
+    "url": "https://pilatus.ch/live"
+  },
+  {
+    "country": "DE",
+    "region": {
+      "de": "Rheinland-Pfalz",
+      "en": "Rhineland-Palatinate"
+    },
+    "town": "Mainz",
+    "name": {
+      "de": "Webcams der Stadt Mainz",
+      "en": "Mainz city webcams"
+    },
+    "url": "https://www.mainz.de/angebote-entdecken/zu-gast-in-mainz/stadtportraet/webcams"
+  },
+  {
+    "country": "DE",
+    "region": {
+      "de": "Rheinland-Pfalz",
+      "en": "Rhineland-Palatinate"
+    },
+    "town": "Mainz",
+    "name": {
+      "de": "Mainzer Dom-Cam",
+      "en": "Mainz Cathedral webcam"
+    },
+    "url": "https://www.mainzer-dom-cam.de/"
+  },
+  {
+    "country": "DE",
+    "region": {
+      "de": "Rheinland-Pfalz",
+      "en": "Rhineland-Palatinate"
+    },
+    "town": "Mainz",
+    "name": {
+      "de": "Universitätscampus Mainz",
+      "en": "Mainz university campus"
+    },
+    "url": "https://www.ipa.uni-mainz.de/webcam/"
+  },
+  {
+    "country": "DE",
+    "region": {
+      "de": "Rheinland-Pfalz",
+      "en": "Rhineland-Palatinate"
+    },
+    "town": "Bingen am Rhein",
+    "name": {
+      "de": "PAPA RHEIN · Rheinpanorama",
+      "en": "PAPA RHEIN · Rhine panorama"
+    },
+    "url": "https://heimatzeithotels.panomax.com/bingen"
+  }
+]
