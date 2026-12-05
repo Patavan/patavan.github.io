@@ -57,3 +57,64 @@ a.stats-value:is(:hover, :focus-visible) .stats-value-count { text-decoration: u
 [data-station-browser] { margin-block-start: 1.25rem; }
 [data-station-browser] input { display: block; inline-size: min(100%, 28rem); box-sizing: border-box; padding: .5rem; margin-block: .35rem; font: inherit; }
 [data-station-browser] li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; }
+
+[data-inventory="vpn"] .stats-detail {
+  overflow: clip;
+  padding: 0;
+  border-color: light-dark(#cbd7e8, #465675);
+  background: light-dark(#fff, #202b3e);
+}
+[data-inventory="vpn"] .stats-detail summary {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .8rem 1rem;
+  background: light-dark(#eef3fb, #263752);
+}
+[data-inventory="vpn"] .stats-detail summary::before {
+  content: "";
+  inline-size: .45rem;
+  block-size: .45rem;
+  flex: 0 0 auto;
+  border-block-end: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+[data-inventory="vpn"] .stats-detail[open] summary::before { transform: rotate(45deg); }
+[data-inventory="vpn"] .stats-detail-count {
+  margin-inline-start: auto;
+  padding: .08rem .58rem;
+  border-radius: 999px;
+  background: light-dark(#dce7f8, #384c6e);
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+[data-inventory="vpn"] .stats-detail ul {
+  max-inline-size: none;
+  margin: 0;
+  padding: .35rem .75rem .65rem;
+}
+[data-inventory="vpn"] .stats-detail li {
+  align-items: center;
+  padding: .55rem .5rem;
+}
+[data-inventory="vpn"] .stats-detail li:nth-child(even) {
+  background: light-dark(#f5f8fc, #253247);
+}
+[data-inventory="vpn"] .stats-detail li a {
+  font-weight: 650;
+  text-decoration-color: light-dark(#a2b9e8, #91a7cf);
+  text-underline-offset: .15em;
+}
+[data-plan-cost] {
+  margin-inline-start: auto;
+  padding: .12rem .55rem;
+  border-radius: 999px;
+  color: light-dark(#4a3760, #f3e7ff);
+  background: light-dark(#f0e9fa, #49365c);
+  white-space: nowrap;
+}
+[data-plan-cost="free"] {
+  color: light-dark(#185742, #dcf7ed);
+  background: light-dark(#e2f4eb, #234e40);
+}

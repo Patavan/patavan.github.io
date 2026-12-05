@@ -14,9 +14,16 @@ function makeInventoryList(title, rows) {
   const section = document.createElement("details");
   section.className = "stats-detail";
   const summary = document.createElement("summary");
-  summary.textContent = `${title} · ${number.format(rows.length)}`;
+  const name = document.createElement("span");
+  name.className = "stats-detail-name";
+  name.textContent = title;
+  const count = document.createElement("span");
+  count.className = "stats-detail-count";
+  count.textContent = number.format(rows.length);
+  count.setAttribute("aria-label", `${count.textContent} ${statsEnglish ? "entries" : "Einträge"}`);
+  summary.append(name, document.createTextNode(" "), count);
   const list = document.createElement("ul");
-  for (const { label, href, note } of rows) {
+  for (const { label, href, note, cost } of rows) {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.textContent = label;
@@ -25,6 +32,7 @@ function makeInventoryList(title, rows) {
     if (note) {
       const description = document.createElement("span");
       description.textContent = note;
+      if (cost) description.dataset.planCost = cost;
       item.append(description);
     }
     list.append(item);
@@ -214,7 +222,7 @@ async function updateInventory() {
       planUrl.searchParams.set("tarif", title);
       const cost = plan.closest("[data-cost]").dataset.cost;
       return {
-        label: title, href: planUrl.href,
+        label: title, href: planUrl.href, cost,
         note: cost === "free" ? (statsEnglish ? "Free" : "Kostenlos") : (statsEnglish ? "Paid" : "Kostenpflichtig"),
       };
     }).sort((a, b) => a.label.localeCompare(b.label, language));
