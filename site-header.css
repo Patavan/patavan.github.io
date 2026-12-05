@@ -337,3 +337,42 @@
     font-size: .75rem;
   }
 }
+
+/* Keep both navigation actions distinct throughout the site. */
+nav.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .65rem .95rem;
+}
+
+nav.page-nav a[data-site-back],
+nav.page-nav a[data-site-home],
+nav.page-nav a[data-stats-back],
+nav.page-nav a[data-media-back],
+nav.page-nav a[data-media-home] {
+  margin-inline-start: 0;
+  padding: .55rem .85rem;
+}
+
+nav.page-nav a[data-site-back],
+nav.page-nav a[data-stats-back],
+nav.page-nav a[data-media-back] {
+  border-color: #9eafe0;
+  background: #e4ecff;
+  color: #23375e;
+  border-color: light-dark(#9eafe0, #677ba8);
+  background: light-dark(#e4ecff, #253451);
+  color: light-dark(#23375e, #e4ecff);
+}
+
+nav.page-nav a[data-site-home],
+nav.page-nav a[data-stats-back] + a,
+nav.page-nav a[data-media-home] {
+  border-color: #85b7a3;
+  background: #e2f2eb;
+  color: #184a38;
+  border-color: light-dark(#85b7a3, #609b85);
+  background: light-dark(#e2f2eb, #193c32);
+  color: light-dark(#184a38, #e2f2eb);
+}
