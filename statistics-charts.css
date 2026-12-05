@@ -239,3 +239,31 @@ a.stats-value:is(:hover, :focus-visible) .stats-value-count { text-decoration: u
   margin-block-start: .2rem;
   overflow-wrap: anywhere;
 }
+
+/* Alternating rows keep long statistical lists readable. */
+:is(.traffic-table, .flight-table) tbody > tr:nth-child(even of :not([hidden])),
+:is(.stats-detail ul, .station-link-list, .webcam-town ul, [data-weather-list], .stats-comparison-bars) > li:nth-child(even of :not([hidden])) {
+  background: #edf3fa;
+  background: light-dark(#edf3fa, #26354d);
+}
+:is(.stats-detail ul, .station-link-list, .webcam-town ul, [data-weather-list], .stats-comparison-bars) > li {
+  border-radius: .35rem;
+}
+.traffic-table {
+  border: 1px solid light-dark(#cbd4e4, #414b65);
+  border-radius: .75rem;
+}
+.traffic-table thead {
+  background: #e0eafb;
+  background: light-dark(#e0eafb, #304562);
+}
+.traffic-table tr[data-traffic-start] {
+  background: #dcebe8;
+  background: light-dark(#dcebe8, #29463f);
+  font-weight: 750;
+}
+
+.station-link-list > li:nth-child(even of :not([hidden])) > a {
+  background: #e3edf8;
+  background: light-dark(#e3edf8, #2d405b);
+}
