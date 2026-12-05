@@ -103,6 +103,7 @@
         }
       ],
       "advertising": {
+        "deliveryState": "confirmed",
         "description": {
           "de": "In der kostenlosen Edition teilen sich fünf Hauptseiten einen Bannerplatz. Lite werbefrei und Pro bleiben ohne Werbung.",
           "en": "Five main screens share a banner space in the free edition. Ad-free Lite and Pro remain ad-free."

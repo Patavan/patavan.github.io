@@ -152,7 +152,7 @@
       if (!response.ok) throw new Error("App catalog unavailable");
       return response.json();
     };
-    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=versions-without-dates")]);
+    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=ad-delivery-status")]);
     const app = catalog.apps.find(record => record.id === id);
     const profile = Object.hasOwn(data.apps, id) ? data.apps[id] : null;
     if (!app || !profile) {
@@ -249,9 +249,16 @@
     const provider = ads.provider[language];
     const placement = ads.description[language];
     const liveState = ads.adFree ? "excluded" : ads.deliveryState || "pending";
+    const deviceState = ads.adFree ? "excluded" : ads.deviceTestState || "pending";
     const delivery = {
       excluded: t("Entfällt laut Store-Angabe", "Not applicable according to the store"),
-      confirmed: t("Auf einem Gerät erfolgreich geprüft", "Successfully tested on a device"),
+      confirmed: t("Anzeigenimpressionen in AdMob bestätigt", "Ad impressions confirmed in AdMob"),
+      failed: t("Fehler bei der Auslieferung bestätigt", "Ad delivery issue confirmed"),
+      pending: t("Echte Anzeigeneinblendungen noch nicht bestätigt", "Live ad impressions not yet confirmed"),
+    };
+    const deviceTest = {
+      excluded: t("Entfällt laut Store-Angabe", "Not applicable according to the store"),
+      confirmed: t("Platzierung und Freigabe auf einem Gerät geprüft", "Placement and consent checked on a device"),
       failed: t("Bei der Geräteprüfung fehlgeschlagen", "Failed during device testing"),
       pending: t("Auf einem Gerät noch nicht geprüft", "Not yet tested on a device"),
     };
@@ -260,6 +267,7 @@
         ads.adFree ? "excluded" : ads.placementVerified ? "confirmed" : "pending"],
       [t("Werbeanbieter", "Ad provider"), provider || unknown,
         ads.adFree ? "excluded" : provider ? "confirmed" : "pending"],
+      [t("Gerätetest", "Device test"), deviceTest[deviceState], deviceState],
       [t("Live-Auslieferung", "Live ad delivery"), delivery[liveState], liveState],
     ]));
 
