@@ -82,6 +82,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (max-width: 40rem) { .hero-apps { width: 100%; } }
 .group-values { --accent: #a26d37; --tint: light-dark(#fff0db, #483720); }
 .external-notice { margin: 1rem 0 0; padding: .8rem 1rem; border: 1px solid light-dark(#e4bacb, #865d70); border-radius: .65rem; background: light-dark(#fff1f6, #382632); font-size: .95rem; }
+.group-paragliding { --accent: light-dark(#94601b, #f8c785); --tint: light-dark(#fff0d9, #493822); }
+.group-paragliding li a::before { content: none; }
 .group-maps { --accent: light-dark(#36746e, #7dcec3); --tint: light-dark(#dff4ef, #243e3b); }
 .group-maps li a::before { content: none; }
 .map-icon { font-size: 1.4rem; line-height: 1; }
@@ -350,6 +352,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <a href="#medien">Media</a>
       <a href="#quellen">Sources</a>
       <a href="#karten">Maps &amp; geography</a>
+      <a href="#paragliding">Paragliding</a>
       <a href="#medienverzeichnis">Media directory</a>
       <a href="#links">Links</a>
       <a href="#community">Community and forums</a>
@@ -463,7 +466,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="https://open-meteo.com/">Open-Meteo</a></li>
     <li><a href="https://www.geosphere.at/">GeoSphere Austria</a></li>
     <li><a href="https://www.ecmwf.int/">ECMWF</a></li>
-    <li><a href="https://www.dhv.de/">DHV</a></li>
       <li><a href="https://www.meteoschweiz.admin.ch/">MeteoSchweiz</a></li>
     <li><a href="https://www.rainviewer.com/">RainViewer</a></li>
     <li><a href="https://holfuy.com/">Holfuy</a></li>
@@ -481,6 +483,13 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <h2 id="maps-heading">Maps &amp; geography</h2>
     <ul>
       <li><a href="https://www.openstreetmap.org/"><span class="map-icon" aria-hidden="true">🗺️</span>OpenStreetMap</a></li>
+    </ul>
+  </section>
+  <section class="link-group group-paragliding" id="paragliding" tabindex="-1" aria-labelledby="paragliding-heading">
+    <h2 id="paragliding-heading">Paragliding</h2>
+    <ul>
+      <li><a href="https://www.dhv.de/"><span class="map-icon" aria-hidden="true">🪂</span>German Hang Gliding and Paragliding Association (DHV)</a></li>
+      <li><a href="https://service.dhv.de/db3/gelaende"><span class="map-icon" aria-hidden="true">📍</span>Launch and landing sites</a></li>
     </ul>
   </section>
   <section class="link-group group-media-directory" id="medienverzeichnis" tabindex="-1">
