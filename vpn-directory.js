@@ -33,3 +33,14 @@ form.hidden = false;
 form.addEventListener("input", filterPlans);
 form.addEventListener("change", filterPlans);
 form.addEventListener("submit", (event) => event.preventDefault());
+
+const vpnParams = new URLSearchParams(location.search);
+const requestedCountry = countries.find(country => country.dataset.vpnCountry === vpnParams.get("land"));
+const requestedPlan = vpnParams.get("tarif");
+if (requestedCountry) {
+  requestedCountry.open = true;
+  const targetPlan = requestedPlan && [...requestedCountry.querySelectorAll(".vpn-plan")].find(plan =>
+    plan.querySelector("summary strong").textContent.trim() === requestedPlan);
+  if (targetPlan) targetPlan.open = true;
+  (targetPlan || requestedCountry).scrollIntoView();
+}

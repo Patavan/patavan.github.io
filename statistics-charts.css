@@ -26,3 +26,9 @@
 [data-weather-list] details { border: 1px solid #becce1; border-radius: .65rem; padding: .7rem .85rem; }
 [data-weather-list] summary { cursor: pointer; font-weight: 700; }
 [data-weather-list] details p { margin-block: .6rem; }
+.stats-detail { border: 1px solid #becce1; border-radius: .65rem; margin-block: .6rem; padding: .65rem .85rem; }
+.stats-detail summary { cursor: pointer; font-weight: 700; }
+.stats-detail ul { margin-block: .55rem 0; padding: 0; list-style: none; }
+.stats-detail li, [data-weather-list] li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem .9rem; padding: .5rem .3rem; }
+.stats-detail li + li, [data-weather-list] li + li { border-block-start: 1px solid #dce5ef; }
+.stats-detail li span, [data-weather-list] li span { font-size: .9em; }
