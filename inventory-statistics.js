@@ -59,11 +59,14 @@ function renderWeatherStationList(stations, browser) {
   const more = browser.querySelector("button");
   const regionNames = new Intl.DisplayNames([language], { type: "region" });
   const normalize = value => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const displayName = station => /^\d+$/.test(station.name.trim())
+    ? (statsEnglish ? "Unnamed station" : "Station ohne Namen")
+    : station.name;
   const indexed = [...stations].sort((a, b) => a.name.localeCompare(b.name, language, { numeric: true }))
     .map(station => ({
       ...station,
       filter: /^[A-Z]{2}$/.test(station.country) ? station.country : "ZZ",
-      search: normalize(`${station.name} ${station.region ?? ""} ${station.id ?? ""} ${station.country ?? ""} ${/^[A-Z]{2}$/.test(station.country) ? regionNames.of(station.country) : ""} ${station.provider ?? ""}`),
+      search: normalize(`${displayName(station)} ${station.region ?? ""} ${station.country ?? ""} ${/^[A-Z]{2}$/.test(station.country) ? regionNames.of(station.country) : ""} ${station.provider ?? ""}`),
     }));
   const regions = [...new Set(indexed.map(station => station.filter).filter(Boolean))]
     .map(code => [code, code === "ZZ" ? (statsEnglish ? "Unknown country" : "Land unbekannt") : regionNames.of(code)])
@@ -86,16 +89,11 @@ function renderWeatherStationList(stations, browser) {
       const row = document.createElement("li");
       const link = document.createElement(station.url ? "a" : "span");
       if (station.url) link.href = station.url;
-      const hideId = station.providerSlug === "holfuy";
-      link.textContent = hideId && /^\d+$/.test(station.name.trim())
-        ? (statsEnglish ? "Unnamed station" : "Station ohne Namen")
-        : station.name;
+      link.textContent = displayName(station);
       const meta = document.createElement("small");
       meta.textContent = [
         station.filter !== "ZZ" && regionNames.of(station.filter),
         station.region && station.region !== regionNames.of(station.filter) && station.region,
-        station.provider,
-        !hideId && station.id,
       ].filter(Boolean).join(" · ");
       row.append(link, meta);
       return row;
@@ -222,7 +220,7 @@ async function updateInventory() {
         links.className = "station-link-list station-provider-list";
         const browser = inventory.querySelector("[data-station-browser]");
         const stations = stationRows.flatMap(row => stationInventory[row.slug].stations.map(station => ({
-          ...station, country: station.country || (row.slug === "dwd" ? "DE" : undefined), provider: row.label, providerSlug: row.slug,
+          ...station, country: station.country || (row.slug === "dwd" ? "DE" : undefined), provider: row.label,
         })));
         renderWeatherStationList(stations, browser);
         for (const row of rows.filter(row => stationInventory[row.slug]?.stations.length)) {
@@ -275,7 +273,7 @@ async function updateInventory() {
           description.after(credit);
         }
         const stations = stationData.stations.map(station => ({
-          country: slug === "dwd" ? "DE" : undefined, ...station, providerSlug: slug,
+          country: slug === "dwd" ? "DE" : undefined, ...station,
         }));
         renderWeatherStationList(stations, inventory.querySelector("[data-station-browser]"));
       }
