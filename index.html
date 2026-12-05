@@ -40,9 +40,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .link-group li a { background: var(--tint); }
 .link-group li a:hover { border-color: var(--accent); }
 .has-tile-count { position: relative; }
-.tile-count {
+.tile-count, .tile-edited {
   position: absolute;
-  inset-inline-end: .38rem;
   inset-block-end: .16rem;
   color: light-dark(#52617a, #c0c9df);
   font-size: .68rem;
@@ -50,6 +49,10 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
+
+.tile-count { inset-inline-end: .38rem; }
+.tile-edited { inset-inline-start: .38rem; white-space: nowrap; }
+.group-statistics li a { padding-block-end: 1.15rem; }
 
 .link-group li:only-child { grid-column: 1 / -1; }
 @media (min-width: 40.001rem) {
@@ -408,7 +411,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 </style>
 <script src="/site-footer.js?v=traffic-public-3" defer></script>
-<script src="/tile-counts.js?v=weather-provider-links" defer></script>
+<script src="/tile-counts.js?v=statistics-timestamps" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -687,13 +690,13 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   <section class="link-group group-statistics" id="statistik" tabindex="-1" aria-labelledby="statistik-heading">
     <h2 id="statistik-heading">Statistik</h2>
     <ul>
-      <li><a class="has-tile-count" href="/statistik.html#media-statistics"><span class="development-icon" aria-hidden="true">▥</span>Medienverzeichnis<span class="tile-count">9.792</span></a></li>
-      <li><a class="has-tile-count" href="/statistik-apps.html"><span class="development-icon" aria-hidden="true">▦</span>Apps<span class="tile-count">10</span></a></li>
-      <li><a class="has-tile-count" href="/statistik-wetter.html"><span class="development-icon" aria-hidden="true">☀</span>Wetter<span class="tile-count">2.997</span></a></li>
-      <li><a class="has-tile-count" href="/statistik-vpn.html"><span class="development-icon" aria-hidden="true">▣</span>VPN<span class="tile-count">50</span></a></li>
-      <li><a class="has-tile-count" href="/statistik-flugplaetze.html"><span aria-hidden="true">🪂</span>Start- und Landeplätze<span class="tile-count">10.255</span></a></li>
-      <li><a class="has-tile-count" href="/statistik-webcams.html"><span aria-hidden="true">📷</span>Webcams<span class="tile-count">7</span></a></li>
-      <li><a href="/statistik-zugriffe.html">Zugriffsstatistik</a></li>
+      <li><a class="has-tile-count" href="/statistik.html#media-statistics"><span class="development-icon" aria-hidden="true">▥</span>Medienverzeichnis<span class="tile-count">9.796</span><time class="tile-edited" datetime="2026-12-05T18:06:18+01:00" title="Zuletzt bearbeitet, Berliner Zeit">2026/12/05-18:06</time></a></li>
+      <li><a class="has-tile-count" href="/statistik-apps.html"><span class="development-icon" aria-hidden="true">▦</span>Apps<span class="tile-count">10</span><time class="tile-edited" datetime="2026-12-05T17:33:42+01:00" title="Zuletzt bearbeitet, Berliner Zeit">2026/12/05-17:33</time></a></li>
+      <li><a class="has-tile-count" href="/statistik-wetter.html"><span class="development-icon" aria-hidden="true">☀</span>Wetter<span class="tile-count">2.997</span><time class="tile-edited" datetime="2026-12-05T17:33:42+01:00" title="Zuletzt bearbeitet, Berliner Zeit">2026/12/05-17:33</time></a></li>
+      <li><a class="has-tile-count" href="/statistik-vpn.html"><span class="development-icon" aria-hidden="true">▣</span>VPN<span class="tile-count">50</span><time class="tile-edited" datetime="2026-12-05T17:33:42+01:00" title="Zuletzt bearbeitet, Berliner Zeit">2026/12/05-17:33</time></a></li>
+      <li><a class="has-tile-count" href="/statistik-flugplaetze.html"><span aria-hidden="true">🪂</span>Start- und Landeplätze<span class="tile-count">10.255</span><time class="tile-edited" datetime="2026-12-05T17:16:31+01:00" title="Zuletzt bearbeitet, Berliner Zeit">2026/12/05-17:16</time></a></li>
+      <li><a class="has-tile-count" href="/statistik-webcams.html"><span aria-hidden="true">📷</span>Webcams<span class="tile-count">7</span><time class="tile-edited" datetime="2026-12-05T17:33:42+01:00" title="Zuletzt bearbeitet, Berliner Zeit">2026/12/05-17:33</time></a></li>
+      <li><a class="has-tile-count" href="/statistik-zugriffe.html">Zugriffsstatistik<span class="tile-count">–</span><time class="tile-edited" datetime="2026-12-05T18:33:11+01:00" title="Zuletzt bearbeitet, Berliner Zeit">2026/12/05-18:33</time></a></li>
     </ul>
   </section>
 </main>

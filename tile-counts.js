@@ -70,7 +70,22 @@ if (directoryBadges.size || statisticsBadges.size) {
   }).catch(console.error);
 }
 
+async function loadTotalViews() {
+  const config = await fetch("/traffic-service.json", {cache: "no-cache"});
+  if (!config.ok) return;
+  const {base} = await config.json();
+  if (!base) return;
+  const service = new URL(base, location.origin);
+  if (service.protocol !== "https:" && service.origin !== location.origin) return;
+  const response = await fetch(new URL("summary", service), {cache: "no-cache"});
+  if (!response.ok) return;
+  const rows = await response.json();
+  const total = rows.reduce((sum, {count}) => sum + count, 0);
+  if (Number.isFinite(total)) setStatistic("/statistik-zugriffe", total);
+}
+
 if (statisticsBadges.size) {
+  if (statisticsBadges.has("/statistik-zugriffe")) loadTotalViews().catch(console.error);
   fetch("/webcam-standorte.json", { cache: "no-cache" }).then(async response => {
     if (!response.ok) return;
     setStatistic("/statistik-webcams", (await response.json()).length);
