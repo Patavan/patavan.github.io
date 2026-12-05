@@ -53,8 +53,8 @@ function renderStatisticsCharts(section, rows, caption, hasBars = false) {
   let start = 0;
   const stops = [];
 
-  rows.forEach(({ label, count, href }, index) => {
-    const color = statsColors[index % statsColors.length];
+  rows.forEach(({ label, count, href, color: rowColor }, index) => {
+    const color = rowColor || statsColors[index % statsColors.length];
     const end = start + count / sum * 100;
     if (count) stops.push(`${color} ${start}% ${end}%`);
     start = end;

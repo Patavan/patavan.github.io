@@ -21,6 +21,7 @@ function renderMediaStatistics(counts) {
     label: row.querySelector("a").textContent,
     href: row.querySelector("a").href,
     count: values[index],
+    color: getComputedStyle(row).getPropertyValue("--bar-color").trim(),
   })), statsEnglish ? "Share of all media entries" : "Anteile am Medienbestand", true);
 
 }
