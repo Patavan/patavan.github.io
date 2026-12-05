@@ -152,6 +152,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 if (document.querySelector("main")) {
   const traffic = document.createElement("script");
-  traffic.src = "/site-traffic.js";
+  traffic.src = "/site-traffic.js?v=traffic-sort-1";
   document.head.append(traffic);
 }
