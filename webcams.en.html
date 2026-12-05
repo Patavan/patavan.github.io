@@ -6,10 +6,10 @@
 <title>Webcams · MO Apps</title>
 <link rel="stylesheet" href="/site-header.css?v=desktop-footer-row-213efdb">
 <style>
-:root { color-scheme: light dark; }
-body { font: 1rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
-h1, h2 { line-height: 1.25; }
-h2 { margin-top: 1.65rem; }
+.directory-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; padding:0; list-style:none; }
+.directory-cards li { display:grid; align-content:start; gap:.55rem; padding:1rem; border:1px solid light-dark(#a6c4df,#527499); border-radius:.8rem; background:light-dark(#edf6fc,#24384c); }
+.directory-cards h2 { margin:0; font-size:1.15rem; }
+.directory-cards a { font-weight:650; }
 </style>
 <link rel="stylesheet" href="/information.css">
 <script src="/site-footer.js?v=language-text-review" defer></script>
@@ -23,7 +23,11 @@ h2 { margin-top: 1.65rem; }
 <nav class="page-nav" aria-label="Page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <main>
 <h1>Webcams</h1>
-<p>No webcams are listed yet.</p>
+<ul class="directory-cards">
+  <li><h2>Zugspitze</h2><span>Germany · Bavaria</span><a href="https://zugspitze.de/de/Service-Informationen/Webcams" aria-label="View webcams – Zugspitze">View webcams</a></li>
+  <li><h2>Schmittenhöhe</h2><span>Austria · Salzburg</span><a href="https://www.schmitten.at/en/Service/Webcams" aria-label="View webcams – Schmittenhöhe">View webcams</a></li>
+  <li><h2>Pilatus</h2><span>Switzerland · Central Switzerland</span><a href="https://pilatus.ch/en/live" aria-label="View webcams – Pilatus">View webcams</a></li>
+</ul>
 </main>
 <nav class="page-nav page-nav-bottom" aria-label="Bottom page navigation"><a href="/index.en.html">← Back to home</a></nav>
 <footer class="site-footer">

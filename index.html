@@ -321,6 +321,18 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .group-news { --accent: light-dark(#27734f, #8bd1ac); --tint: light-dark(#e2f4e9, #243e34); }
 .group-community { --accent: light-dark(#86436f, #e0a6ce); --tint: light-dark(#f7e9f2, #462d41); }
 .group-community ul { grid-template-columns: minmax(0, 1fr); }
+#quellen {
+  background: linear-gradient(135deg, light-dark(#dcefe1, #203b2e), light-dark(#f0f7df, #343d24));
+}
+#quellen [data-weather-sources] { --tint: light-dark(#d5ebdf, #285040); }
+#quellen [data-weather-sources] li:nth-child(even) { --tint: light-dark(#e4f2dc, #34482d); }
+#quellen #wikidata { --tint: light-dark(#e7efcc, #3c4929); }
+#quellen .telly-source { --tint: light-dark(#dcefe9, #2c4b43); }
+#karten {
+  --accent: light-dark(#436aa8, #a4c4fc);
+  --tint: light-dark(#dce8ff, #2f426b);
+  background: linear-gradient(135deg, light-dark(#e2ebff, #233453), light-dark(#f4f7ff, #303959));
+}
 </style>
 <script src="/site-footer.js?v=language-text-review" defer></script>
 <script src="/tile-counts.js?v=weather-countries" defer></script>
@@ -501,7 +513,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <h2 id="paragliding-heading">Paragliding</h2>
     <ul>
       <li><a href="https://www.dhv.de/"><span class="map-icon" aria-hidden="true">🪂</span>Deutscher Gleitschirm- und Drachenflugverband (DHV)</a></li>
-      <li><a href="https://service.dhv.de/db3/gelaende"><span class="map-icon" aria-hidden="true">📍</span>Start- und Landeplätze</a></li>
+      <li><a href="/statistik-flugplaetze.html"><span class="map-icon" aria-hidden="true">📍</span>Start- und Landeplätze</a></li>
     </ul>
   </section>
   <section class="link-group group-media-directory" id="medienverzeichnis" tabindex="-1">
@@ -589,6 +601,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       <li><a href="/statistik-apps.html"><span class="development-icon" aria-hidden="true">▦</span>Apps</a></li>
       <li><a href="/statistik-wetter.html"><span class="development-icon" aria-hidden="true">☀</span>Wetter</a></li>
       <li><a href="/statistik-vpn.html"><span class="development-icon" aria-hidden="true">▣</span>VPN</a></li>
+      <li><a href="/statistik-flugplaetze.html"><span aria-hidden="true">🪂</span>Start- und Landeplätze</a></li>
     </ul>
   </section>
 </main>
