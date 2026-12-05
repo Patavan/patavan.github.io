@@ -185,3 +185,53 @@
     grid-template-rows: subgrid;
   }
 }
+
+.app-profile > h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+.app-profile .app-profile-intro {
+  max-inline-size: 64ch;
+  font-size: clamp(1.13rem, 2.2vw, 1.34rem);
+  line-height: 1.55;
+}
+.app-profile-section[data-theme="features"] {
+  --panel-accent: light-dark(#267c83, #83d9d4);
+  --panel-start: light-dark(#dcefeb, #223e44);
+  --panel-end: light-dark(#edf7ff, #25324c);
+}
+.app-profile-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.app-profile-feature-grid > li,
+.app-profile-history > li {
+  border: 1px solid light-dark(#c6d6e5, #566682);
+  border-radius: .6rem;
+  padding: .8rem 1rem;
+  background: light-dark(#ffffffc9, #182738b8);
+}
+.app-profile-feature-grid h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.app-profile-feature-grid p { margin: 0; line-height: 1.55; }
+.app-profile-section[data-theme="history"] h3 { margin-block: 1.35rem .7rem; }
+.app-profile-history { padding: 0; list-style: none; }
+.app-profile-history > li p { margin: .4rem 0 0; }
+.app-profile-release-heading, .app-profile-history-links {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem .9rem;
+}
+.app-profile-release-heading time { font-size: .88rem; font-weight: 500; }
+.app-profile-release-current {
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  background: light-dark(#dceee0, #294a38);
+  color: light-dark(#245337, #c5f3d0);
+  font-size: .75rem;
+  font-weight: 700;
+}

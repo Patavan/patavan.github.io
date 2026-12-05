@@ -67,12 +67,10 @@
     return node;
   }
 
-  function item(date, caption) {
-    const node = element("li");
+  function dated(date) {
     const time = element("time", formatDate(date));
     time.dateTime = date;
-    node.append(time, " · ", caption);
-    return node;
+    return time;
   }
 
   try {
@@ -81,7 +79,7 @@
       if (!response.ok) throw new Error("App catalog unavailable");
       return response.json();
     };
-    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=2")]);
+    const [catalog, data] = await Promise.all([load("/app-katalog.json"), load("/app-profile-data.json?v=release-history")]);
     const app = catalog.apps.find(record => record.id === id);
     const profile = Object.hasOwn(data.apps, id) ? data.apps[id] : null;
     if (!app || !profile) {
@@ -92,6 +90,15 @@
     title.textContent = app.name;
     document.title = app.name + " · MO Apps";
     content.append(element("p", profile.description[language], "app-profile-intro"));
+
+    const features = section(t("Was steckt in der App?", "What’s in the app?"), "features");
+    const featureGrid = element("ul", "", "app-profile-feature-grid");
+    for (const feature of profile.features) {
+      const row = element("li");
+      row.append(element("h3", feature.title[language]), element("p", feature.description[language]));
+      featureGrid.append(row);
+    }
+    features.append(featureGrid);
 
     const details = section(t("Entwicklung und Veröffentlichung", "Development and release"), "release");
     details.append(fields([
@@ -149,18 +156,36 @@
       [t("Live-Auslieferung", "Live ad delivery"), delivery[liveState], liveState],
     ]));
 
-    const history = section(t("App-Historie", "App history"), "history");
+    const history = section(t("Erstveröffentlichung und App-Versionen", "First release and app versions"), "history");
+    history.append(element("p", t(
+      "Die folgenden Daten stammen aus dem öffentlichen Apple App Store. Ein Upload zu App Store Connect kann früher erfolgt sein.",
+      "These dates come from the public Apple App Store. The upload to App Store Connect may have happened earlier."
+    )));
+    history.append(fields([
+      [t("Erstmals im App Store veröffentlicht", "First published in the App Store"), formatDate(profile.release), "confirmed"],
+      [t("Upload-Datum zu App Store Connect", "Upload date to App Store Connect"),
+        profile.uploadDate ? formatDate(profile.uploadDate) : unknown, profile.uploadDate ? "confirmed" : "pending"],
+    ]));
+
+    const listHeading = element("h3", t("Versionen im Apple App Store", "Versions in the Apple App Store"));
+    history.append(listHeading);
     const timeline = element("ul", "", "app-profile-history");
-    if (profile.latestUpdate !== profile.release) {
-      const change = profile.latestChanges[language];
-      timeline.append(item(profile.latestUpdate, t("Version ", "Version ") + profile.version + (change ? " · " + change : "")));
+    for (const release of profile.releases) {
+      const entry = element("li");
+      const header = element("div", "", "app-profile-release-heading");
+      header.append(element("strong", "Version " + release.version), dated(release.date));
+      if (release.version === profile.version) header.append(element("span", t("Aktuell", "Current"), "app-profile-release-current"));
+      entry.append(header);
+      if (release.note) entry.append(element("p", release.note[language]));
+      timeline.append(entry);
     }
-    timeline.append(item(profile.release, t("Erstveröffentlichung im Apple App Store", "First release in the Apple App Store") +
-      (profile.latestUpdate === profile.release ? " · " + profile.version : "")));
     history.append(timeline);
-    const historyLink = element("p");
-    historyLink.append(link(t("Alle MO-Apps-Updates im Newsfeed", "All MO Apps updates in the newsfeed"),
-      english ? "/newsfeed.en.html" : "/newsfeed.html"));
+    const historyLink = element("p", "", "app-profile-history-links");
+    historyLink.append(
+      link(t("Versionsverlauf bei Apple ansehen", "View version history at Apple"), app.storeURL),
+      link(t("Updates im MO Apps Newsfeed", "Updates in the MO Apps newsfeed"),
+        english ? "/newsfeed.en.html" : "/newsfeed.html")
+    );
     history.append(historyLink);
 
     const verified = element("time", t("Store-Angaben geprüft am ", "Store details checked on ") +

@@ -8,7 +8,6 @@
       },
       "developer": "Michael Orend",
       "release": "2026-11-25",
-      "latestUpdate": "2026-11-25",
       "version": "1.0.0",
       "minimumOS": "17.0",
       "downloadPrice": 0.0,
@@ -29,11 +28,45 @@
         },
         "adFree": false
       },
-      "latestChanges": {
-        "de": "",
-        "en": ""
-      },
-      "projectSerial": "2026-0002 / IP"
+      "projectSerial": "2026-0002 / IP",
+      "features": [
+        {
+          "title": {
+            "de": "Schulaktionen prüfen",
+            "en": "Review school activities"
+          },
+          "description": {
+            "de": "Die App führt durch Fragen dazu, wer beteiligt ist, ob alle freiwillig mitmachen und welche Folgen eine Aktion haben kann.",
+            "en": "The guided questions cover who is involved, whether everyone can choose to take part and what the consequences might be."
+          }
+        },
+        {
+          "title": {
+            "de": "Beispiele und Alternativen",
+            "en": "Examples and alternatives"
+          },
+          "description": {
+            "de": "Eine Beispielsammlung hilft, Grenzen zu erkennen und eine faire Alternative zu überlegen.",
+            "en": "Examples help identify boundaries and think through fair alternatives."
+          }
+        },
+        {
+          "title": {
+            "de": "Abi-Check",
+            "en": "Graduation activity check"
+          },
+          "description": {
+            "de": "Ein eigener Check unterstützt die Vorbereitung von Abschlussaktionen und das Gespräch mit Lehrkräften oder anderen Vertrauenspersonen.",
+            "en": "A dedicated check helps plan graduation activities and discuss them with teachers or other trusted adults."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-25"
+        }
+      ]
     },
     "6838931323": {
       "description": {
@@ -42,7 +75,6 @@
       },
       "developer": "Michael Orend",
       "release": "2026-11-25",
-      "latestUpdate": "2026-12-03",
       "version": "1.1.166",
       "minimumOS": "17.0",
       "downloadPrice": 0.0,
@@ -74,20 +106,113 @@
       ],
       "advertising": {
         "description": {
-          "de": "Banner nach Freigabe in den Einstellungen.",
-          "en": "Banner after enabling ads in Settings."
+          "de": "In der kostenlosen Edition teilen sich fünf Hauptseiten einen Bannerplatz. Lite werbefrei und Pro bleiben ohne Werbung.",
+          "en": "Five main screens share a banner space in the free edition. Ad-free Lite and Pro remain ad-free."
         },
         "provider": {
           "de": "Google AdMob im geprüften Projekt.",
           "en": "Google AdMob in the inspected project."
         },
-        "adFree": false
+        "adFree": false,
+        "placementVerified": true
       },
-      "latestChanges": {
-        "de": "Update-Hinweise und Versionsanzeige ergänzt.",
-        "en": "Added update notices and version information."
-      },
-      "projectSerial": "2026-0006 / IP"
+      "projectSerial": "2026-0006 / IP",
+      "features": [
+        {
+          "title": {
+            "de": "Krankheitszeiten erfassen",
+            "en": "Record sick leave"
+          },
+          "description": {
+            "de": "Zeiträume mit Anfang und Ende eintragen und im Kalender wiederfinden. Die Übersicht zeigt ausgefallene Arbeitstage und den längsten zusammenhängenden Zeitraum.",
+            "en": "Enter start and end dates, find entries in the calendar and review missed workdays and the longest continuous period of leave."
+          }
+        },
+        {
+          "title": {
+            "de": "Arbeitszeiten berücksichtigen",
+            "en": "Account for working patterns"
+          },
+          "description": {
+            "de": "Beschäftigungsbeginn, reguläre Arbeitstage und einzelne Schichten lassen sich hinterlegen. Die Auswertung betrachtet die letzten zwölf Monate.",
+            "en": "Set an employment start date, normal working days and individual shifts. The overview covers the previous twelve months."
+          }
+        },
+        {
+          "title": {
+            "de": "Prognose und Szenarien",
+            "en": "Forecasts and scenarios"
+          },
+          "description": {
+            "de": "Die Prognose zeigt den Verlauf ohne weitere Ausfälle. Ein Szenario hilft einzuschätzen, wie zusätzliche Krankheitszeiten die Auswertung verändern könnten.",
+            "en": "See how figures change without more absences and model how additional sick leave could affect the overview."
+          }
+        },
+        {
+          "title": {
+            "de": "Lite und Pro",
+            "en": "Lite and Pro"
+          },
+          "description": {
+            "de": "Lite umfasst unter anderem Kalender, Prognose und ein einfaches Szenario. Pro ergänzt den Szenarienvergleich, eine längere Auswertung und PDF-Berichte.",
+            "en": "Lite includes a calendar, forecast and a basic scenario. Pro adds scenario comparisons, a longer reporting period and PDF reports."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.1.166",
+          "date": "2026-12-03",
+          "note": {
+            "de": "Update-Hinweise und Versionsanzeige ergänzt. Die kostenlose Edition nutzt einen gemeinsamen Bannerplatz in der Hauptnavigation.",
+            "en": "Added update notices and version information. The free edition uses a shared banner space across its main screens."
+          }
+        },
+        {
+          "version": "1.1.165",
+          "date": "2026-12-02",
+          "note": {
+            "de": "Übersicht für Editionen, Käufe und Werbeeinstellungen überarbeitet.",
+            "en": "Redesigned the edition, purchase and ad settings overview."
+          }
+        },
+        {
+          "version": "1.1.163",
+          "date": "2026-12-02",
+          "note": {
+            "de": "Lite- und Pro-Funktionen klarer aufgeteilt. Ohne verfügbares Google-Banner kann Lite einen MO-Apps-Flyer anzeigen.",
+            "en": "Clarified which features belong to Lite and Pro. Lite can display a MO Apps flyer when a Google banner is unavailable."
+          }
+        },
+        {
+          "version": "1.1.158",
+          "date": "2026-12-01",
+          "note": {
+            "de": "Prognose, Arbeitszeitmodelle und Berechnungsgrundlagen erweitert.",
+            "en": "Expanded forecasts, work patterns and calculation guidance."
+          }
+        },
+        {
+          "version": "1.0.7",
+          "date": "2026-11-28",
+          "note": {
+            "de": "Getrennte Verläufe für Arbeits- und Kalendertage in der Prognose.",
+            "en": "Added separate forecast charts for workdays and calendar days."
+          }
+        },
+        {
+          "version": "1.0.5",
+          "date": "2026-11-25",
+          "note": {
+            "de": "Einführung anhand des ersten Krankheitszeitraums überarbeitet.",
+            "en": "Updated onboarding using an example sick-leave period."
+          }
+        },
+        {
+          "version": "1.0.4",
+          "date": "2026-11-25"
+        }
+      ]
     },
     "6837663229": {
       "description": {
@@ -96,7 +221,6 @@
       },
       "developer": "Michael Orend",
       "release": "2026-11-24",
-      "latestUpdate": "2026-12-02",
       "version": "2.3.54",
       "minimumOS": "18.0",
       "downloadPrice": 0.0,
@@ -117,20 +241,79 @@
       ],
       "advertising": {
         "description": {
-          "de": "Der Store führt einen Kauf zum Entfernen von Werbung. Platzierung in der veröffentlichten Version offen.",
-          "en": "The store lists an ad removal purchase. Placement in the released version is unverified."
+          "de": "Banner in der Dokumentübersicht. Die Größe passt sich dem Fenster an, ein Einmalkauf entfernt Werbung.",
+          "en": "Banner in the document overview. The banner adapts to window width, and a one-time purchase removes ads."
         },
         "provider": {
           "de": "",
           "en": ""
         },
-        "adFree": false
+        "adFree": false,
+        "placementVerified": true
       },
-      "latestChanges": {
-        "de": "Apple-Kurzbefehle für Handschrift und PDF-Export.",
-        "en": "Added Apple Shortcuts for handwriting and PDF export."
-      },
-      "projectSerial": "2026-0011 / IMP"
+      "projectSerial": "2026-0011 / IMP",
+      "features": [
+        {
+          "title": {
+            "de": "Texte in Handschrift",
+            "en": "Handwritten text"
+          },
+          "description": {
+            "de": "Geschriebene oder eingefügte Texte gestalten und Papier, Größe und Farbe wählen.",
+            "en": "Format typed or pasted text and choose the paper, size and color."
+          }
+        },
+        {
+          "title": {
+            "de": "Handschrift trainieren",
+            "en": "Train handwriting"
+          },
+          "description": {
+            "de": "Eigene Buchstaben und Wörter mit Finger oder Pencil erfassen oder Handschriftproben aus Fotos und PDFs nutzen.",
+            "en": "Capture letters and words with a finger or Pencil, or use handwriting samples from photos and PDFs."
+          }
+        },
+        {
+          "title": {
+            "de": "Dokumente und Export",
+            "en": "Documents and export"
+          },
+          "description": {
+            "de": "Dokumente in Ordnern organisieren, Bilder oder Unterschriften ergänzen und als PDF, Bild, Text oder DOCX exportieren.",
+            "en": "Organize documents in folders, add images or signatures and export as PDF, image, text or DOCX."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "version": "2.3.54",
+          "date": "2026-12-02",
+          "note": {
+            "de": "Apple-Kurzbefehle für Handschrift und PDF-Export.",
+            "en": "Added Apple Shortcuts for handwriting and PDF export."
+          }
+        },
+        {
+          "version": "2.3.23",
+          "date": "2026-11-27",
+          "note": {
+            "de": "Einführung in Handschrift und PDF-Export überarbeitet.",
+            "en": "Reworked the handwriting and PDF export tutorial."
+          }
+        },
+        {
+          "version": "2.3.22",
+          "date": "2026-11-25",
+          "note": {
+            "de": "Banner in der Dokumentübersicht und Wiederherstellung des Werbefrei-Kaufs dokumentiert.",
+            "en": "Documented the banner in the document overview and restoration of the ad-free purchase."
+          }
+        },
+        {
+          "version": "2.3.21",
+          "date": "2026-11-24"
+        }
+      ]
     },
     "6838466351": {
       "description": {
@@ -139,7 +322,6 @@
       },
       "developer": "Michael Orend",
       "release": "2026-11-24",
-      "latestUpdate": "2026-12-02",
       "version": "1.0.9",
       "minimumOS": "16.0",
       "downloadPrice": 0.0,
@@ -169,11 +351,53 @@
         },
         "adFree": true
       },
-      "latestChanges": {
-        "de": "Lite-Edition, Einmalkauf und Spruchrangliste.",
-        "en": "Added a Lite edition, a one-time purchase and quote rankings."
-      },
-      "projectSerial": "2026-0020 / IMP"
+      "projectSerial": "2026-0020 / IMP",
+      "features": [
+        {
+          "title": {
+            "de": "Ziele und nächste Schritte",
+            "en": "Goals and next steps"
+          },
+          "description": {
+            "de": "Wünsche und Ziele in einer persönlichen Liste sammeln, priorisieren und mit Erinnerungen verfolgen.",
+            "en": "Collect goals and wishes in a personal list, prioritize them and follow up with reminders."
+          }
+        },
+        {
+          "title": {
+            "de": "Reflexion und Notizen",
+            "en": "Reflection and notes"
+          },
+          "description": {
+            "de": "Den Tag in privaten Notizen reflektieren und Sprüche oder Übungen für später merken.",
+            "en": "Reflect on the day in private notes and save quotes or exercises for later."
+          }
+        },
+        {
+          "title": {
+            "de": "Lite und Vollversion",
+            "en": "Lite and full version"
+          },
+          "description": {
+            "de": "Wichtige Funktionen sind kostenlos und offline nutzbar. Die vollständige Themenreihe lässt sich dauerhaft freischalten.",
+            "en": "Core features are free and available offline. The complete series can be unlocked permanently."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0.9",
+          "date": "2026-12-02",
+          "note": {
+            "de": "Lite-Edition, Einmalkauf und Spruchrangliste.",
+            "en": "Added a Lite edition, a one-time purchase and quote rankings."
+          }
+        },
+        {
+          "version": "1.0.6",
+          "date": "2026-11-24"
+        }
+      ]
     },
     "6832593111": {
       "description": {
@@ -182,7 +406,6 @@
       },
       "developer": "Michael Orend",
       "release": "2026-11-13",
-      "latestUpdate": "2026-11-24",
       "version": "1.2.10",
       "minimumOS": "17.0",
       "downloadPrice": 0.0,
@@ -204,11 +427,53 @@
         },
         "adFree": false
       },
-      "latestChanges": {
-        "de": "Kauf- und Abo-Hilfe in der App ergänzt.",
-        "en": "Added in-app purchase and subscription help."
-      },
-      "projectSerial": "2026-0036 / IMP"
+      "projectSerial": "2026-0036 / IMP",
+      "features": [
+        {
+          "title": {
+            "de": "Bestände und Lagerorte",
+            "en": "Stock and storage"
+          },
+          "description": {
+            "de": "Artikel, Mengen, Einheiten und Lagerorte pflegen und passende Zielmengen festlegen.",
+            "en": "Track items, amounts, units and locations, and set target quantities."
+          }
+        },
+        {
+          "title": {
+            "de": "Einkaufen und einlagern",
+            "en": "Shopping and restocking"
+          },
+          "description": {
+            "de": "Fehlendes auf die Einkaufsliste setzen und gekaufte Artikel erst nach bestätigter Einlagerung zum Bestand zählen.",
+            "en": "Add missing items to the shopping list and count purchases as stock once they have been put away."
+          }
+        },
+        {
+          "title": {
+            "de": "Haltbarkeit und Aufgaben",
+            "en": "Expiry dates and tasks"
+          },
+          "description": {
+            "de": "Datumsangaben, Prüfungen und offene Aufgaben für Haushalt und Vorsorge im Blick behalten.",
+            "en": "Keep track of dates, checks and tasks for household supplies and preparedness."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.2.10",
+          "date": "2026-11-24",
+          "note": {
+            "de": "Kauf- und Abo-Hilfe in der App ergänzt.",
+            "en": "Added in-app purchase and subscription help."
+          }
+        },
+        {
+          "version": "1.2.9",
+          "date": "2026-11-13"
+        }
+      ]
     },
     "6757447441": {
       "description": {
@@ -217,7 +482,6 @@
       },
       "developer": "Michael Orend",
       "release": "2026-01-19",
-      "latestUpdate": "2026-11-25",
       "version": "3.0.3",
       "minimumOS": "17",
       "downloadPrice": 0.0,
@@ -230,24 +494,67 @@
       "offers": [],
       "advertising": {
         "description": {
-          "de": "",
-          "en": ""
+          "de": "Ein Banner kann in den Einstellungen unter „Info“ erscheinen. Abfrage und Ergebnisse sind werbefrei.",
+          "en": "A banner may appear under Info in Settings. Questionnaires and results are ad-free."
         },
         "provider": {
           "de": "",
           "en": ""
         },
-        "adFree": false
-      },
-      "latestChanges": {
-        "de": "Support und Datenschutz zentral verlinkt.",
-        "en": "Centralized support and privacy links."
+        "adFree": false,
+        "placementVerified": true
       },
       "projectSerial": "2026-0030 / IMP",
       "projectBuild": {
         "version": "3.0.3",
         "number": "33"
-      }
+      },
+      "features": [
+        {
+          "title": {
+            "de": "Beschwerden erfassen",
+            "en": "Record symptoms"
+          },
+          "description": {
+            "de": "Eine geführte Abfrage hilft, eigene Beschwerden und ihre Dauer nachvollziehbar zu beschreiben.",
+            "en": "Guided questions help describe symptoms and how long they have lasted."
+          }
+        },
+        {
+          "title": {
+            "de": "Favoriten und lokale Nutzung",
+            "en": "Favorites and local use"
+          },
+          "description": {
+            "de": "Häufige Beschwerden können als Favoriten abgelegt werden. Die App ist ohne Benutzerkonto nutzbar.",
+            "en": "Save frequently reported symptoms as favorites. The app can be used without an account."
+          }
+        },
+        {
+          "title": {
+            "de": "Gespräch vorbereiten",
+            "en": "Prepare for an appointment"
+          },
+          "description": {
+            "de": "Die Angaben dienen der Orientierung und können ein ärztliches Gespräch vorbereiten.",
+            "en": "The information is for personal orientation and can help prepare for a medical appointment."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "version": "3.0.3",
+          "date": "2026-11-25",
+          "note": {
+            "de": "Zentrale Support- und Datenschutzseiten verlinkt. Optionales Werbebanner unter „Info“ dokumentiert.",
+            "en": "Linked central support and privacy pages and documented an optional ad banner under Info."
+          }
+        },
+        {
+          "version": "3.0.0",
+          "date": "2026-01-19"
+        }
+      ]
     },
     "6757167781": {
       "description": {
@@ -256,7 +563,6 @@
       },
       "developer": "Michael Orend",
       "release": "2026-01-12",
-      "latestUpdate": "2026-11-25",
       "version": "2.1.2",
       "minimumOS": "17.6",
       "downloadPrice": 0.0,
@@ -269,24 +575,67 @@
       "offers": [],
       "advertising": {
         "description": {
-          "de": "",
-          "en": ""
+          "de": "Eine gekennzeichnete Anzeige kann am Ende der Schlagzeilenliste erscheinen.",
+          "en": "A labeled ad may appear below the headline list."
         },
         "provider": {
           "de": "",
           "en": ""
         },
-        "adFree": false
-      },
-      "latestChanges": {
-        "de": "Supportkontakt und Datenschutz aktualisiert.",
-        "en": "Updated support and privacy information."
+        "adFree": false,
+        "placementVerified": true
       },
       "projectSerial": "2026-0019 / IP",
       "projectBuild": {
         "version": "2.1.2",
         "number": "29"
-      }
+      },
+      "features": [
+        {
+          "title": {
+            "de": "RSS-Schlagzeilen",
+            "en": "RSS headlines"
+          },
+          "description": {
+            "de": "Bis zu drei RSS-Quellen in einer kompakten Übersicht bündeln.",
+            "en": "Combine headlines from up to three RSS feeds in one compact view."
+          }
+        },
+        {
+          "title": {
+            "de": "Artikel beim Anbieter öffnen",
+            "en": "Open articles at the publisher"
+          },
+          "description": {
+            "de": "Ausgewählte Schlagzeilen führen zum jeweiligen Originalartikel.",
+            "en": "Selected headlines open the original article."
+          }
+        },
+        {
+          "title": {
+            "de": "Für später merken",
+            "en": "Save for later"
+          },
+          "description": {
+            "de": "Interessante Schlagzeilen speichern und später wiederfinden.",
+            "en": "Save interesting headlines and return to them later."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "version": "2.1.2",
+          "date": "2026-11-25",
+          "note": {
+            "de": "Support und Datenschutz aktualisiert. Gekennzeichnete Anzeige am Ende der Schlagzeilenliste dokumentiert.",
+            "en": "Updated support and privacy links and documented a labeled ad below the headline list."
+          }
+        },
+        {
+          "version": "2.1.1",
+          "date": "2026-01-12"
+        }
+      ]
     },
     "6756714261": {
       "description": {
@@ -295,7 +644,6 @@
       },
       "developer": "Michael Orend",
       "release": "2026-01-09",
-      "latestUpdate": "2026-11-24",
       "version": "2.6",
       "minimumOS": "16.0",
       "downloadPrice": 0.0,
@@ -308,24 +656,67 @@
       "offers": [],
       "advertising": {
         "description": {
-          "de": "",
-          "en": ""
+          "de": "Nach ausgewählten Runden kann auf der Ergebnisansicht ein Werbebanner erscheinen.",
+          "en": "A banner may appear on the results screen after selected rounds."
         },
         "provider": {
           "de": "",
           "en": ""
         },
-        "adFree": false
-      },
-      "latestChanges": {
-        "de": "Support- und Datenschutzlinks aktualisiert.",
-        "en": "Updated support and privacy links."
+        "adFree": false,
+        "placementVerified": true
       },
       "projectSerial": "2026-0032 / IP",
       "projectBuild": {
         "version": "2.6",
         "number": "17"
-      }
+      },
+      "features": [
+        {
+          "title": {
+            "de": "Zeitmodi wählen",
+            "en": "Choose a timed mode"
+          },
+          "description": {
+            "de": "Kurze Reaktionsrunden mit unterschiedlichen Zeitvorgaben spielen.",
+            "en": "Play short reaction rounds with different time settings."
+          }
+        },
+        {
+          "title": {
+            "de": "Zielbewegung einstellen",
+            "en": "Choose target movement"
+          },
+          "description": {
+            "de": "Zwischen statischen und beweglichen Zielen wechseln.",
+            "en": "Switch between stationary and moving targets."
+          }
+        },
+        {
+          "title": {
+            "de": "Highscores vergleichen",
+            "en": "Compare high scores"
+          },
+          "description": {
+            "de": "Jede Kombination aus Zeitmodus und Zielverhalten hat einen eigenen Bestwert.",
+            "en": "Each combination of timing and target movement has its own high score."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "version": "2.6",
+          "date": "2026-11-24",
+          "note": {
+            "de": "Support und Datenschutz aktualisiert. Ergebnisbanner nach ausgewählten Runden dokumentiert.",
+            "en": "Updated support and privacy links and documented an ad banner on selected round result screens."
+          }
+        },
+        {
+          "version": "2.3",
+          "date": "2026-01-09"
+        }
+      ]
     },
     "6757130543": {
       "description": {
@@ -334,7 +725,6 @@
       },
       "developer": "Michael Orend",
       "release": "2026-01-02",
-      "latestUpdate": "2026-11-24",
       "version": "2.2",
       "minimumOS": "16.6",
       "downloadPrice": 0.0,
@@ -347,25 +737,68 @@
       "offers": [],
       "advertising": {
         "description": {
-          "de": "Werbung ist im Änderungsverlauf dokumentiert. Das Fußbanner der Ausgabe 1.2.4 gehört zum separaten Store-Eintrag. Platzierung in 2.2 offen.",
-          "en": "The changelog documents advertising. The footer banner in version 1.2.4 belongs to a separate store listing. Placement in 2.2 is unverified."
+          "de": "Vollbildanzeigen zwischen Runden sind für Version 2.2 dokumentiert. Das Fußbanner der Version 1.2.4 gehört zur anderen Store-Ausgabe.",
+          "en": "Full-screen ads between rounds are documented for version 2.2. The footer banner in 1.2.4 belongs to the other store edition."
         },
         "provider": {
           "de": "",
           "en": ""
         },
-        "adFree": false
-      },
-      "latestChanges": {
-        "de": "Werbedatenschutz und Supportlinks aktualisiert.",
-        "en": "Updated advertising privacy information and support links."
+        "adFree": false,
+        "placementVerified": true
       },
       "relatedStore": "https://apps.apple.com/de/app/reaction-tap-duel/id6756740747",
       "projectSerial": "2026-0025 / IP",
       "projectBuild": {
         "version": "2.2",
         "number": "12"
-      }
+      },
+      "features": [
+        {
+          "title": {
+            "de": "Zu zweit auf einem Gerät",
+            "en": "Two players on one device"
+          },
+          "description": {
+            "de": "Beide Personen spielen am selben Bildschirm und warten auf das Startsignal.",
+            "en": "Both players share a screen and wait for the starting signal."
+          }
+        },
+        {
+          "title": {
+            "de": "Startsignal und Fehlstart",
+            "en": "Signal and false start"
+          },
+          "description": {
+            "de": "Ein zufälliger Countdown bestimmt den Start. Wer zu früh tippt, verliert die Runde.",
+            "en": "A random countdown determines the start. Tapping early loses the round."
+          }
+        },
+        {
+          "title": {
+            "de": "Runden und Punktestand",
+            "en": "Rounds and score"
+          },
+          "description": {
+            "de": "Das Spiel hält den Punktestand für beide Personen fest.",
+            "en": "The game keeps score for both players."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "version": "2.2",
+          "date": "2026-11-24",
+          "note": {
+            "de": "Vollbildanzeigen zwischen Runden und Optionen für den Werbedatenschutz ergänzt.",
+            "en": "Added full-screen ads between rounds and advertising privacy options."
+          }
+        },
+        {
+          "version": "2.1",
+          "date": "2026-01-02"
+        }
+      ]
     },
     "6756825494": {
       "description": {
@@ -374,7 +807,6 @@
       },
       "developer": "Michael Orend",
       "release": "2025-12-23",
-      "latestUpdate": "2026-12-03",
       "version": "2.3",
       "minimumOS": "17.0",
       "downloadPrice": 0.0,
@@ -418,11 +850,77 @@
         },
         "adFree": true
       },
-      "latestChanges": {
-        "de": "RSS-Liveticker und überarbeitete Einstellungen.",
-        "en": "Added an RSS live ticker and revised settings."
-      },
-      "projectSerial": "2026-0018 / IP"
+      "projectSerial": "2026-0018 / IP",
+      "features": [
+        {
+          "title": {
+            "de": "RSS-Quellen organisieren",
+            "en": "Organize RSS feeds"
+          },
+          "description": {
+            "de": "Quellen verwalten, Artikel merken und Originalbeiträge beim Anbieter öffnen.",
+            "en": "Manage feeds, save articles and open original posts at the publisher."
+          }
+        },
+        {
+          "title": {
+            "de": "LiveTicker gestalten",
+            "en": "Customize the LiveTicker"
+          },
+          "description": {
+            "de": "Bis zu drei Laufzeilen mit unterschiedlichen Quellen, Farben, Schriftgrößen und Geschwindigkeiten einstellen.",
+            "en": "Configure up to three ticker rows with independent feeds, colors, font sizes and speeds."
+          }
+        },
+        {
+          "title": {
+            "de": "Anzeigevarianten",
+            "en": "Display options"
+          },
+          "description": {
+            "de": "Schlagzeilen im Reader oder auf unterstützten Geräten in einer schwebenden Leiste anzeigen. Mit passender Quelle ist auch eine Bildkarte möglich.",
+            "en": "Display headlines in the reader or in a floating ticker on supported devices. An image card is available when the source provides a picture."
+          }
+        }
+      ],
+      "releases": [
+        {
+          "version": "2.3",
+          "date": "2026-12-03",
+          "note": {
+            "de": "RSS-Liveticker und überarbeitete Einstellungen.",
+            "en": "Added an RSS live ticker and revised settings."
+          }
+        },
+        {
+          "version": "2.2",
+          "date": "2026-01-02",
+          "note": {
+            "de": "Abonnement und Hinweise vor der Nutzung dokumentiert.",
+            "en": "Documented subscription terms and pre-use notices."
+          }
+        },
+        {
+          "version": "1.3.5",
+          "date": "2026-01-01",
+          "note": {
+            "de": "Pro-Zugang für RSS-Quellen und Verbesserungen bei der Feed-Verarbeitung.",
+            "en": "Pro access for RSS feeds and feed handling improvements."
+          }
+        },
+        {
+          "version": "1.3",
+          "date": "2025-12-30",
+          "note": {
+            "de": "Pro-Zugang und Verbesserungen für RSS-Feeds dokumentiert.",
+            "en": "Documented Pro access and RSS feed improvements."
+          }
+        },
+        {
+          "version": "1.2",
+          "date": "2025-12-21"
+        }
+      ]
     }
   }
 }
