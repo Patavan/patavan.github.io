@@ -380,12 +380,19 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   overflow-wrap: anywhere;
 }
 .account-preview-tools .quick-jump > summary {
+  position: relative;
   block-size: 100%;
-  gap: .35em;
+  padding-inline: 1.65rem;
 }
 .account-preview-tools .quick-jump > summary::-webkit-details-marker { display: none; }
-.account-preview-tools .quick-jump > summary::before { content: "▸" / ""; }
-.account-preview-tools .quick-jump[open] > summary::before { content: "▾" / ""; }
+.account-preview-tools .quick-jump > summary::before {
+  content: "▾" / "";
+  position: absolute;
+  inset-inline-start: .7rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+}
+.account-preview-tools .quick-jump[open] > summary::before { content: "▴" / ""; }
 
 .account-preview-bar > a:has(.patavan-banner) { grid-area:mascot; width:min(100%,17rem); justify-self:center; margin:0; }
 .home-traffic {
