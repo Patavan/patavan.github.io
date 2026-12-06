@@ -194,7 +194,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .account-preview-button {
   font: inherit; font-weight: 650; color: light-dark(#503477, #f3e5ff);
   background: light-dark(#f2e8fc, #403052); border: 1px solid light-dark(#ad92ca, #c5a9e3);
-  border-radius: .65rem; padding: .6rem 1rem; cursor: pointer;
+  border-radius: .65rem; padding: .6rem 1rem; cursor: pointer; text-decoration: none;
 }
 .account-preview {
   box-sizing: border-box; width: min(32rem, calc(100% - 2rem)); padding: clamp(1rem, 5vw, 2rem);
@@ -598,7 +598,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </section>
 <div class="account-preview-bar">
   <div class="account-preview-tools">
-  <button type="button" class="account-preview-button" id="account-preview-open" aria-haspopup="dialog">Mein Konto</button>
+  <a class="account-preview-button" id="account-preview-open" href="https://zaehler.patavan.de/mein-konto.php">Mein Konto</a>
   <details class="quick-jump">
     <summary>Schnellauswahl</summary>
     <nav aria-label="Schnellauswahl">
@@ -639,19 +639,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <button type="button" data-traffic-choice="allow">Erlauben</button>
   </div>
 </section>
-<dialog class="account-preview" id="account-preview" aria-labelledby="account-preview-title" aria-describedby="account-preview-note">
-  <header>
-    <h2 id="account-preview-title">Mein Konto</h2>
-    <form method="dialog"><button class="account-preview-button" autofocus>Schließen</button></form>
-  </header>
-  <p id="account-preview-note">Anmeldung derzeit nicht verfügbar.</p>
-</dialog>
-<script>
-  document.getElementById("account-preview-open").addEventListener("click", () => {
-    const preview = document.getElementById("account-preview");
-    preview.showModal();
-  });
-</script>
 <nav aria-label="Apps, Stores und Informationen">
   <section class="link-group group-introduction" id="wer-wir-sind" tabindex="-1">
   <h2>Wer wir sind und was wir machen</h2>
