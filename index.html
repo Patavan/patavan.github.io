@@ -569,6 +569,18 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .licence-tile > span { display: block; font-size: .85rem; font-weight: 500; }
 .licence-tile > .licence-tile-cta { margin-top: .35rem; font-weight: 650; }
 .link-group li a.licence-tile::before { color: light-dark(#744ca1, #d8b8ff); }
+#app-veroeffentlichung ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#app-veroeffentlichung li a { overflow-wrap: anywhere; }
+.patavan-main-link {
+  display: block;
+  margin-block: 1.25rem;
+  color: light-dark(#242356, #f8f4ff);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 750;
+  text-align: center;
+  text-decoration: none;
+}
+.patavan-main-link:hover { text-decoration: underline; }
 </style>
 <link rel="stylesheet" href="/home-tile-icons.css?v=2">
 <link rel="stylesheet" href="/home-tile-gradients.css">
@@ -595,8 +607,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </section>
 <div class="account-preview-bar">
   <div class="account-preview-tools">
-  <a class="account-preview-button" id="account-preview-open" href="https://patavan.de/">Zu patavan.de</a>
-  <details class="quick-jump">
+  <details class="quick-jump" id="account-preview-open">
     <summary>Schnellauswahl</summary>
     <nav aria-label="Schnellauswahl">
       <a href="#app-veroeffentlichung">App-Veröffentlichung und Support</a>
@@ -628,6 +639,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     <li><a href="/impressum.html">Impressum</a></li>
   </ul>
 </section>
+<a class="hero-title-card patavan-main-link" href="https://patavan.de/">Zu patavan.de <span aria-hidden="true">→</span></a>
 </main>
 <footer class="site-footer">
   <span>© 2025–<span data-copyright-year>2026</span> MO Apps · Designed and Developed by Michael Orend · Version 1.2.88 · Build 219</span>
